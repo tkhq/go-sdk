@@ -10588,6 +10588,10 @@
         "identifier": {
           "type": "string",
           "description": "Identifier for the Usage Control. Policies reference it as `controls.\u003cidentifier\u003e`. It must be unique within the Organization."
+        },
+        "appliesTo": {
+          "$ref": "#/definitions/v1UsageControlScope",
+          "description": "Scope of the Usage Control. Defines the boundaries within which the Usage Control operates."
         }
       },
       "required": ["name", "dataSource", "budget", "identifier"]
@@ -24781,6 +24785,98 @@
         }
       },
       "required": ["caip19", "decimals"]
+    },
+    "v1UsageControlScope": {
+      "type": "object",
+      "properties": {
+        "user": {
+          "$ref": "#/definitions/v1UsageControlScopeUser",
+          "description": "Limits the scope of the usage control to particular Users."
+        },
+        "wallet": {
+          "$ref": "#/definitions/v1UsageControlScopeWallet",
+          "description": "Limits the scope of the usage control to particular Wallets."
+        },
+        "walletAccount": {
+          "$ref": "#/definitions/v1UsageControlScopeWalletAccount",
+          "description": "Limits the scope of the usage control to particular Wallet Accounts."
+        },
+        "activity": {
+          "$ref": "#/definitions/v1UsageControlScopeActivity",
+          "description": "Limits the scope of the usage control to particular Activity Types."
+        }
+      }
+    },
+    "v1UsageControlScopeActivity": {
+      "type": "object",
+      "properties": {
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of Activity Types for which the control will capture the usage. If empty, the control will apply to all supported Activity Types."
+        }
+      },
+      "required": ["types"]
+    },
+    "v1UsageControlScopeAggregation": {
+      "type": "string",
+      "enum": [
+        "USAGE_CONTROL_SCOPE_AGGREGATION_SHARED",
+        "USAGE_CONTROL_SCOPE_AGGREGATION_PER"
+      ]
+    },
+    "v1UsageControlScopeUser": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of User IDs for which the control will capture the usage. If empty, the control will apply to all Users."
+        },
+        "aggregation": {
+          "$ref": "#/definitions/v1UsageControlScopeAggregation",
+          "description": "Defines how the usage control is aggregated for the specified Users."
+        }
+      },
+      "required": ["ids"]
+    },
+    "v1UsageControlScopeWallet": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of Wallet IDs for which the control will capture the usage. If empty, the control will apply to all Wallets."
+        },
+        "aggregation": {
+          "$ref": "#/definitions/v1UsageControlScopeAggregation",
+          "description": "Defines how the usage control is aggregated for the specified Wallets."
+        }
+      },
+      "required": ["ids"]
+    },
+    "v1UsageControlScopeWalletAccount": {
+      "type": "object",
+      "properties": {
+        "addresses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of Wallet Account addresses for which the control will capture the usage. If empty, the control will apply to all Wallet Accounts."
+        },
+        "aggregation": {
+          "$ref": "#/definitions/v1UsageControlScopeAggregation",
+          "description": "Defines how the usage control is aggregated for the specified Wallet Accounts."
+        }
+      },
+      "required": ["addresses"]
     },
     "v1UsageType": {
       "type": "string",

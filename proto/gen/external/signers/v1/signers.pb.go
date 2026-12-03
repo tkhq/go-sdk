@@ -498,6 +498,366 @@ func (x *ExternalSignerKeyAddress) GetAddress() string {
 	return ""
 }
 
+type ExternalSignerTaskResult struct {
+	state         protoimpl.MessageState             `protogen:"open.v1"`
+	Payload       *ExternalSignerTaskResultPayloadV1 `protobuf:"bytes,1,opt,name=payload,proto3" json:"payload,omitempty"`
+	Signature     *v1.Signature                      `protobuf:"bytes,2,opt,name=signature,proto3" json:"signature,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExternalSignerTaskResult) Reset() {
+	*x = ExternalSignerTaskResult{}
+	mi := &file_external_signers_v1_signers_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExternalSignerTaskResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExternalSignerTaskResult) ProtoMessage() {}
+
+func (x *ExternalSignerTaskResult) ProtoReflect() protoreflect.Message {
+	mi := &file_external_signers_v1_signers_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExternalSignerTaskResult.ProtoReflect.Descriptor instead.
+func (*ExternalSignerTaskResult) Descriptor() ([]byte, []int) {
+	return file_external_signers_v1_signers_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ExternalSignerTaskResult) GetPayload() *ExternalSignerTaskResultPayloadV1 {
+	if x != nil {
+		return x.Payload
+	}
+	return nil
+}
+
+func (x *ExternalSignerTaskResult) GetSignature() *v1.Signature {
+	if x != nil {
+		return x.Signature
+	}
+	return nil
+}
+
+type ExternalSignerTaskResultPayloadV1 struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	TaskId               string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	OrganizationId       string                 `protobuf:"bytes,2,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	ExternalSignerPubkey string                 `protobuf:"bytes,3,opt,name=external_signer_pubkey,json=externalSignerPubkey,proto3" json:"external_signer_pubkey,omitempty"`
+	Timestamp            uint64                 `protobuf:"varint,4,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	// Types that are valid to be assigned to Outcome:
+	//
+	//	*ExternalSignerTaskResultPayloadV1_Success
+	//	*ExternalSignerTaskResultPayloadV1_Failure
+	Outcome       isExternalSignerTaskResultPayloadV1_Outcome `protobuf_oneof:"outcome"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExternalSignerTaskResultPayloadV1) Reset() {
+	*x = ExternalSignerTaskResultPayloadV1{}
+	mi := &file_external_signers_v1_signers_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExternalSignerTaskResultPayloadV1) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExternalSignerTaskResultPayloadV1) ProtoMessage() {}
+
+func (x *ExternalSignerTaskResultPayloadV1) ProtoReflect() protoreflect.Message {
+	mi := &file_external_signers_v1_signers_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExternalSignerTaskResultPayloadV1.ProtoReflect.Descriptor instead.
+func (*ExternalSignerTaskResultPayloadV1) Descriptor() ([]byte, []int) {
+	return file_external_signers_v1_signers_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ExternalSignerTaskResultPayloadV1) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *ExternalSignerTaskResultPayloadV1) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+func (x *ExternalSignerTaskResultPayloadV1) GetExternalSignerPubkey() string {
+	if x != nil {
+		return x.ExternalSignerPubkey
+	}
+	return ""
+}
+
+func (x *ExternalSignerTaskResultPayloadV1) GetTimestamp() uint64 {
+	if x != nil {
+		return x.Timestamp
+	}
+	return 0
+}
+
+func (x *ExternalSignerTaskResultPayloadV1) GetOutcome() isExternalSignerTaskResultPayloadV1_Outcome {
+	if x != nil {
+		return x.Outcome
+	}
+	return nil
+}
+
+func (x *ExternalSignerTaskResultPayloadV1) GetSuccess() *ExternalSignerTaskSuccess {
+	if x != nil {
+		if x, ok := x.Outcome.(*ExternalSignerTaskResultPayloadV1_Success); ok {
+			return x.Success
+		}
+	}
+	return nil
+}
+
+func (x *ExternalSignerTaskResultPayloadV1) GetFailure() *ExternalSignerTaskFailure {
+	if x != nil {
+		if x, ok := x.Outcome.(*ExternalSignerTaskResultPayloadV1_Failure); ok {
+			return x.Failure
+		}
+	}
+	return nil
+}
+
+type isExternalSignerTaskResultPayloadV1_Outcome interface {
+	isExternalSignerTaskResultPayloadV1_Outcome()
+}
+
+type ExternalSignerTaskResultPayloadV1_Success struct {
+	Success *ExternalSignerTaskSuccess `protobuf:"bytes,5,opt,name=success,proto3,oneof"`
+}
+
+type ExternalSignerTaskResultPayloadV1_Failure struct {
+	Failure *ExternalSignerTaskFailure `protobuf:"bytes,6,opt,name=failure,proto3,oneof"`
+}
+
+func (*ExternalSignerTaskResultPayloadV1_Success) isExternalSignerTaskResultPayloadV1_Outcome() {}
+
+func (*ExternalSignerTaskResultPayloadV1_Failure) isExternalSignerTaskResultPayloadV1_Outcome() {}
+
+type ExternalSignerTaskSuccess struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Result:
+	//
+	//	*ExternalSignerTaskSuccess_CreatePrivateKeys
+	//	*ExternalSignerTaskSuccess_SignRawPayload
+	//	*ExternalSignerTaskSuccess_SignRawPayloads
+	Result        isExternalSignerTaskSuccess_Result `protobuf_oneof:"result"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExternalSignerTaskSuccess) Reset() {
+	*x = ExternalSignerTaskSuccess{}
+	mi := &file_external_signers_v1_signers_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExternalSignerTaskSuccess) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExternalSignerTaskSuccess) ProtoMessage() {}
+
+func (x *ExternalSignerTaskSuccess) ProtoReflect() protoreflect.Message {
+	mi := &file_external_signers_v1_signers_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExternalSignerTaskSuccess.ProtoReflect.Descriptor instead.
+func (*ExternalSignerTaskSuccess) Descriptor() ([]byte, []int) {
+	return file_external_signers_v1_signers_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *ExternalSignerTaskSuccess) GetResult() isExternalSignerTaskSuccess_Result {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+func (x *ExternalSignerTaskSuccess) GetCreatePrivateKeys() *ExternalSignerCreatePrivateKeysResult {
+	if x != nil {
+		if x, ok := x.Result.(*ExternalSignerTaskSuccess_CreatePrivateKeys); ok {
+			return x.CreatePrivateKeys
+		}
+	}
+	return nil
+}
+
+func (x *ExternalSignerTaskSuccess) GetSignRawPayload() *v11.SignRawPayloadResult {
+	if x != nil {
+		if x, ok := x.Result.(*ExternalSignerTaskSuccess_SignRawPayload); ok {
+			return x.SignRawPayload
+		}
+	}
+	return nil
+}
+
+func (x *ExternalSignerTaskSuccess) GetSignRawPayloads() *v11.SignRawPayloadsResult {
+	if x != nil {
+		if x, ok := x.Result.(*ExternalSignerTaskSuccess_SignRawPayloads); ok {
+			return x.SignRawPayloads
+		}
+	}
+	return nil
+}
+
+type isExternalSignerTaskSuccess_Result interface {
+	isExternalSignerTaskSuccess_Result()
+}
+
+type ExternalSignerTaskSuccess_CreatePrivateKeys struct {
+	CreatePrivateKeys *ExternalSignerCreatePrivateKeysResult `protobuf:"bytes,1,opt,name=create_private_keys,json=createPrivateKeys,proto3,oneof"`
+}
+
+type ExternalSignerTaskSuccess_SignRawPayload struct {
+	SignRawPayload *v11.SignRawPayloadResult `protobuf:"bytes,2,opt,name=sign_raw_payload,json=signRawPayload,proto3,oneof"`
+}
+
+type ExternalSignerTaskSuccess_SignRawPayloads struct {
+	SignRawPayloads *v11.SignRawPayloadsResult `protobuf:"bytes,3,opt,name=sign_raw_payloads,json=signRawPayloads,proto3,oneof"`
+}
+
+func (*ExternalSignerTaskSuccess_CreatePrivateKeys) isExternalSignerTaskSuccess_Result() {}
+
+func (*ExternalSignerTaskSuccess_SignRawPayload) isExternalSignerTaskSuccess_Result() {}
+
+func (*ExternalSignerTaskSuccess_SignRawPayloads) isExternalSignerTaskSuccess_Result() {}
+
+type ExternalSignerCreatePrivateKeysResult struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	KeyRecordSignatures []*v1.Signature        `protobuf:"bytes,1,rep,name=key_record_signatures,json=keyRecordSignatures,proto3" json:"key_record_signatures,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *ExternalSignerCreatePrivateKeysResult) Reset() {
+	*x = ExternalSignerCreatePrivateKeysResult{}
+	mi := &file_external_signers_v1_signers_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExternalSignerCreatePrivateKeysResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExternalSignerCreatePrivateKeysResult) ProtoMessage() {}
+
+func (x *ExternalSignerCreatePrivateKeysResult) ProtoReflect() protoreflect.Message {
+	mi := &file_external_signers_v1_signers_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExternalSignerCreatePrivateKeysResult.ProtoReflect.Descriptor instead.
+func (*ExternalSignerCreatePrivateKeysResult) Descriptor() ([]byte, []int) {
+	return file_external_signers_v1_signers_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ExternalSignerCreatePrivateKeysResult) GetKeyRecordSignatures() []*v1.Signature {
+	if x != nil {
+		return x.KeyRecordSignatures
+	}
+	return nil
+}
+
+type ExternalSignerTaskFailure struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ResultCode    int32                  `protobuf:"varint,1,opt,name=result_code,json=resultCode,proto3" json:"result_code,omitempty"`
+	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExternalSignerTaskFailure) Reset() {
+	*x = ExternalSignerTaskFailure{}
+	mi := &file_external_signers_v1_signers_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExternalSignerTaskFailure) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExternalSignerTaskFailure) ProtoMessage() {}
+
+func (x *ExternalSignerTaskFailure) ProtoReflect() protoreflect.Message {
+	mi := &file_external_signers_v1_signers_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExternalSignerTaskFailure.ProtoReflect.Descriptor instead.
+func (*ExternalSignerTaskFailure) Descriptor() ([]byte, []int) {
+	return file_external_signers_v1_signers_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ExternalSignerTaskFailure) GetResultCode() int32 {
+	if x != nil {
+		return x.ResultCode
+	}
+	return 0
+}
+
+func (x *ExternalSignerTaskFailure) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
 var File_external_signers_v1_signers_proto protoreflect.FileDescriptor
 
 const file_external_signers_v1_signers_proto_rawDesc = "" +
@@ -536,7 +896,29 @@ const file_external_signers_v1_signers_proto_rawDesc = "" +
 	"\x13wrapped_private_key\x18\b \x01(\tR\x11wrappedPrivateKey\"p\n" +
 	"\x18ExternalSignerKeyAddress\x12:\n" +
 	"\x06format\x18\x01 \x01(\x0e2\".immutable.common.v1.AddressFormatR\x06format\x12\x18\n" +
-	"\aaddress\x18\x02 \x01(\tR\aaddressB6Z4github.com/tkhq/go-sdk/proto/gen/external/signers/v1b\x06proto3"
+	"\aaddress\x18\x02 \x01(\tR\aaddress\"\xae\x01\n" +
+	"\x18ExternalSignerTaskResult\x12R\n" +
+	"\apayload\x18\x01 \x01(\v26.external.signers.v1.ExternalSignerTaskResultPayloadV1B\x00R\apayload\x12>\n" +
+	"\tsignature\x18\x02 \x01(\v2\x1e.immutable.models.v1.SignatureB\x00R\tsignature\"\xdc\x02\n" +
+	"!ExternalSignerTaskResultPayloadV1\x12\x17\n" +
+	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12'\n" +
+	"\x0forganization_id\x18\x02 \x01(\tR\x0eorganizationId\x124\n" +
+	"\x16external_signer_pubkey\x18\x03 \x01(\tR\x14externalSignerPubkey\x12\x1c\n" +
+	"\ttimestamp\x18\x04 \x01(\x04R\ttimestamp\x12J\n" +
+	"\asuccess\x18\x05 \x01(\v2..external.signers.v1.ExternalSignerTaskSuccessH\x00R\asuccess\x12J\n" +
+	"\afailure\x18\x06 \x01(\v2..external.signers.v1.ExternalSignerTaskFailureH\x00R\afailureB\t\n" +
+	"\aoutcome\"\xc8\x02\n" +
+	"\x19ExternalSignerTaskSuccess\x12l\n" +
+	"\x13create_private_keys\x18\x01 \x01(\v2:.external.signers.v1.ExternalSignerCreatePrivateKeysResultH\x00R\x11createPrivateKeys\x12W\n" +
+	"\x10sign_raw_payload\x18\x02 \x01(\v2+.immutable.activity.v1.SignRawPayloadResultH\x00R\x0esignRawPayload\x12Z\n" +
+	"\x11sign_raw_payloads\x18\x03 \x01(\v2,.immutable.activity.v1.SignRawPayloadsResultH\x00R\x0fsignRawPayloadsB\b\n" +
+	"\x06result\"{\n" +
+	"%ExternalSignerCreatePrivateKeysResult\x12R\n" +
+	"\x15key_record_signatures\x18\x01 \x03(\v2\x1e.immutable.models.v1.SignatureR\x13keyRecordSignatures\"V\n" +
+	"\x19ExternalSignerTaskFailure\x12\x1f\n" +
+	"\vresult_code\x18\x01 \x01(\x05R\n" +
+	"resultCode\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessageB6Z4github.com/tkhq/go-sdk/proto/gen/external/signers/v1b\x06proto3"
 
 var (
 	file_external_signers_v1_signers_proto_rawDescOnce sync.Once
@@ -550,35 +932,50 @@ func file_external_signers_v1_signers_proto_rawDescGZIP() []byte {
 	return file_external_signers_v1_signers_proto_rawDescData
 }
 
-var file_external_signers_v1_signers_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_external_signers_v1_signers_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_external_signers_v1_signers_proto_goTypes = []any{
-	(*ExternalSignerProof)(nil),             // 0: external.signers.v1.ExternalSignerProof
-	(*ExternalSignerProofPayloadV1)(nil),    // 1: external.signers.v1.ExternalSignerProofPayloadV1
-	(*ExternalSignerEthTransaction)(nil),    // 2: external.signers.v1.ExternalSignerEthTransaction
-	(*ExternalSignerSolanaTransaction)(nil), // 3: external.signers.v1.ExternalSignerSolanaTransaction
-	(*ExternalSignerKeyRecord)(nil),         // 4: external.signers.v1.ExternalSignerKeyRecord
-	(*ExternalSignerKeyRecordV1)(nil),       // 5: external.signers.v1.ExternalSignerKeyRecordV1
-	(*ExternalSignerKeyAddress)(nil),        // 6: external.signers.v1.ExternalSignerKeyAddress
-	(*v1.Signature)(nil),                    // 7: immutable.models.v1.Signature
-	(*v11.Intent)(nil),                      // 8: immutable.activity.v1.Intent
-	(v12.Curve)(0),                          // 9: immutable.common.v1.Curve
-	(v12.AddressFormat)(0),                  // 10: immutable.common.v1.AddressFormat
+	(*ExternalSignerProof)(nil),                   // 0: external.signers.v1.ExternalSignerProof
+	(*ExternalSignerProofPayloadV1)(nil),          // 1: external.signers.v1.ExternalSignerProofPayloadV1
+	(*ExternalSignerEthTransaction)(nil),          // 2: external.signers.v1.ExternalSignerEthTransaction
+	(*ExternalSignerSolanaTransaction)(nil),       // 3: external.signers.v1.ExternalSignerSolanaTransaction
+	(*ExternalSignerKeyRecord)(nil),               // 4: external.signers.v1.ExternalSignerKeyRecord
+	(*ExternalSignerKeyRecordV1)(nil),             // 5: external.signers.v1.ExternalSignerKeyRecordV1
+	(*ExternalSignerKeyAddress)(nil),              // 6: external.signers.v1.ExternalSignerKeyAddress
+	(*ExternalSignerTaskResult)(nil),              // 7: external.signers.v1.ExternalSignerTaskResult
+	(*ExternalSignerTaskResultPayloadV1)(nil),     // 8: external.signers.v1.ExternalSignerTaskResultPayloadV1
+	(*ExternalSignerTaskSuccess)(nil),             // 9: external.signers.v1.ExternalSignerTaskSuccess
+	(*ExternalSignerCreatePrivateKeysResult)(nil), // 10: external.signers.v1.ExternalSignerCreatePrivateKeysResult
+	(*ExternalSignerTaskFailure)(nil),             // 11: external.signers.v1.ExternalSignerTaskFailure
+	(*v1.Signature)(nil),                          // 12: immutable.models.v1.Signature
+	(*v11.Intent)(nil),                            // 13: immutable.activity.v1.Intent
+	(v12.Curve)(0),                                // 14: immutable.common.v1.Curve
+	(v12.AddressFormat)(0),                        // 15: immutable.common.v1.AddressFormat
+	(*v11.SignRawPayloadResult)(nil),              // 16: immutable.activity.v1.SignRawPayloadResult
+	(*v11.SignRawPayloadsResult)(nil),             // 17: immutable.activity.v1.SignRawPayloadsResult
 }
 var file_external_signers_v1_signers_proto_depIdxs = []int32{
 	1,  // 0: external.signers.v1.ExternalSignerProof.payload:type_name -> external.signers.v1.ExternalSignerProofPayloadV1
-	7,  // 1: external.signers.v1.ExternalSignerProof.signature:type_name -> immutable.models.v1.Signature
-	8,  // 2: external.signers.v1.ExternalSignerProofPayloadV1.intent:type_name -> immutable.activity.v1.Intent
+	12, // 1: external.signers.v1.ExternalSignerProof.signature:type_name -> immutable.models.v1.Signature
+	13, // 2: external.signers.v1.ExternalSignerProofPayloadV1.intent:type_name -> immutable.activity.v1.Intent
 	2,  // 3: external.signers.v1.ExternalSignerProofPayloadV1.eth_transaction:type_name -> external.signers.v1.ExternalSignerEthTransaction
 	3,  // 4: external.signers.v1.ExternalSignerProofPayloadV1.solana_transaction:type_name -> external.signers.v1.ExternalSignerSolanaTransaction
 	5,  // 5: external.signers.v1.ExternalSignerKeyRecord.external_signer_key_record_v1:type_name -> external.signers.v1.ExternalSignerKeyRecordV1
-	9,  // 6: external.signers.v1.ExternalSignerKeyRecordV1.curve:type_name -> immutable.common.v1.Curve
+	14, // 6: external.signers.v1.ExternalSignerKeyRecordV1.curve:type_name -> immutable.common.v1.Curve
 	6,  // 7: external.signers.v1.ExternalSignerKeyRecordV1.addresses:type_name -> external.signers.v1.ExternalSignerKeyAddress
-	10, // 8: external.signers.v1.ExternalSignerKeyAddress.format:type_name -> immutable.common.v1.AddressFormat
-	9,  // [9:9] is the sub-list for method output_type
-	9,  // [9:9] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	15, // 8: external.signers.v1.ExternalSignerKeyAddress.format:type_name -> immutable.common.v1.AddressFormat
+	8,  // 9: external.signers.v1.ExternalSignerTaskResult.payload:type_name -> external.signers.v1.ExternalSignerTaskResultPayloadV1
+	12, // 10: external.signers.v1.ExternalSignerTaskResult.signature:type_name -> immutable.models.v1.Signature
+	9,  // 11: external.signers.v1.ExternalSignerTaskResultPayloadV1.success:type_name -> external.signers.v1.ExternalSignerTaskSuccess
+	11, // 12: external.signers.v1.ExternalSignerTaskResultPayloadV1.failure:type_name -> external.signers.v1.ExternalSignerTaskFailure
+	10, // 13: external.signers.v1.ExternalSignerTaskSuccess.create_private_keys:type_name -> external.signers.v1.ExternalSignerCreatePrivateKeysResult
+	16, // 14: external.signers.v1.ExternalSignerTaskSuccess.sign_raw_payload:type_name -> immutable.activity.v1.SignRawPayloadResult
+	17, // 15: external.signers.v1.ExternalSignerTaskSuccess.sign_raw_payloads:type_name -> immutable.activity.v1.SignRawPayloadsResult
+	12, // 16: external.signers.v1.ExternalSignerCreatePrivateKeysResult.key_record_signatures:type_name -> immutable.models.v1.Signature
+	17, // [17:17] is the sub-list for method output_type
+	17, // [17:17] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_external_signers_v1_signers_proto_init() }
@@ -589,13 +986,22 @@ func file_external_signers_v1_signers_proto_init() {
 	file_external_signers_v1_signers_proto_msgTypes[4].OneofWrappers = []any{
 		(*ExternalSignerKeyRecord_ExternalSignerKeyRecordV1)(nil),
 	}
+	file_external_signers_v1_signers_proto_msgTypes[8].OneofWrappers = []any{
+		(*ExternalSignerTaskResultPayloadV1_Success)(nil),
+		(*ExternalSignerTaskResultPayloadV1_Failure)(nil),
+	}
+	file_external_signers_v1_signers_proto_msgTypes[9].OneofWrappers = []any{
+		(*ExternalSignerTaskSuccess_CreatePrivateKeys)(nil),
+		(*ExternalSignerTaskSuccess_SignRawPayload)(nil),
+		(*ExternalSignerTaskSuccess_SignRawPayloads)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_external_signers_v1_signers_proto_rawDesc), len(file_external_signers_v1_signers_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
