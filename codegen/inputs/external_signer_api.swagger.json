@@ -43,6 +43,38 @@
         ],
         "tags": ["ExternalSigner"]
       }
+    },
+    "/external_signer/v1/submit/post_external_signer_task_result": {
+      "post": {
+        "summary": "Post External Signer Task Result",
+        "description": "Post the signed result of an external signer task.",
+        "operationId": "ExternalSignerApiService_PostExternalSignerTaskResult",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1PostExternalSignerTaskResultResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1PostExternalSignerTaskResultRequest"
+            }
+          }
+        ],
+        "tags": ["ExternalSigner"]
+      }
     }
   },
   "definitions": {
@@ -714,6 +746,20 @@
         }
       },
       "required": ["invitations"]
+    },
+    "v1CreateIpAllowlistsIntent": {
+      "type": "object",
+      "properties": {
+        "allowlists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1IpAllowlistParams"
+          },
+          "description": "Policies to create."
+        }
+      },
+      "required": ["allowlists"]
     },
     "v1CreateMfaPolicyIntent": {
       "type": "object",
@@ -1988,6 +2034,19 @@
       },
       "required": ["invitationId"]
     },
+    "v1DeleteIpAllowlistsIntent": {
+      "type": "object",
+      "properties": {
+        "allowlistIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Policies to delete, with their CIDRs."
+        }
+      },
+      "required": ["allowlistIds"]
+    },
     "v1DeleteMfaPolicyIntent": {
       "type": "object",
       "properties": {
@@ -3231,6 +3290,18 @@
       },
       "required": ["walletId", "targetPublicKey"]
     },
+    "v1ExternalSignerCreatePrivateKeysResult": {
+      "type": "object",
+      "properties": {
+        "keyRecordSignatures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1Signature"
+          }
+        }
+      }
+    },
     "v1ExternalSignerEthTransaction": {
       "type": "object",
       "properties": {
@@ -3296,6 +3367,70 @@
         },
         "recentBlockhash": {
           "type": "string"
+        }
+      }
+    },
+    "v1ExternalSignerTaskFailure": {
+      "type": "object",
+      "properties": {
+        "resultCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "v1ExternalSignerTaskResult": {
+      "type": "object",
+      "properties": {
+        "payload": {
+          "$ref": "#/definitions/v1ExternalSignerTaskResultPayloadV1",
+          "description": "ExternalSignerTaskResultPayloadV1."
+        },
+        "signature": {
+          "$ref": "#/definitions/v1Signature",
+          "description": "External signer signature over the payload."
+        }
+      },
+      "required": ["payload", "signature"]
+    },
+    "v1ExternalSignerTaskResultPayloadV1": {
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "string"
+        },
+        "organizationId": {
+          "type": "string"
+        },
+        "externalSignerPubkey": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "success": {
+          "$ref": "#/definitions/v1ExternalSignerTaskSuccess"
+        },
+        "failure": {
+          "$ref": "#/definitions/v1ExternalSignerTaskFailure"
+        }
+      }
+    },
+    "v1ExternalSignerTaskSuccess": {
+      "type": "object",
+      "properties": {
+        "createPrivateKeys": {
+          "$ref": "#/definitions/v1ExternalSignerCreatePrivateKeysResult"
+        },
+        "signRawPayload": {
+          "$ref": "#/definitions/v1SignRawPayloadResult"
+        },
+        "signRawPayloads": {
+          "$ref": "#/definitions/v1SignRawPayloadsResult"
         }
       }
     },
@@ -4653,6 +4788,18 @@
         },
         "oauth2AuthenticateIntentV2": {
           "$ref": "#/definitions/v1Oauth2AuthenticateIntentV2"
+        },
+        "createIpAllowlistsIntent": {
+          "$ref": "#/definitions/v1CreateIpAllowlistsIntent"
+        },
+        "updateIpAllowlistRulesIntent": {
+          "$ref": "#/definitions/v1UpdateIpAllowlistRulesIntent"
+        },
+        "setIpAllowlistEnforcementIntent": {
+          "$ref": "#/definitions/v1SetIpAllowlistEnforcementIntent"
+        },
+        "deleteIpAllowlistsIntent": {
+          "$ref": "#/definitions/v1DeleteIpAllowlistsIntent"
         }
       }
     },
@@ -4704,6 +4851,32 @@
         }
       },
       "required": ["cidr"]
+    },
+    "v1IpAllowlistParams": {
+      "type": "object",
+      "properties": {
+        "allowlistType": {
+          "type": "string",
+          "description": "An organization policy applies to that organization only. An API key policy applies to the organization family."
+        },
+        "publicKey": {
+          "type": "string",
+          "description": "Set for an API key policy. Absent for an organization policy."
+        },
+        "enforced": {
+          "type": "boolean",
+          "description": "Whether the policy is enforced."
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1IpAllowlistIntentRule"
+          },
+          "description": "CIDRs for this policy."
+        }
+      },
+      "required": ["allowlistType", "enforced", "rules"]
     },
     "v1JwtProfile": {
       "type": "string",
@@ -5030,6 +5203,34 @@
         "PAYLOAD_ENCODING_EIP712",
         "PAYLOAD_ENCODING_EIP7702_AUTHORIZATION"
       ]
+    },
+    "v1PostExternalSignerTaskResultRequest": {
+      "type": "object",
+      "properties": {
+        "organizationId": {
+          "type": "string",
+          "description": "Unique identifier for a given organization."
+        },
+        "result": {
+          "$ref": "#/definitions/v1ExternalSignerTaskResult",
+          "description": "Signed result of the external signer task."
+        }
+      },
+      "required": ["organizationId", "result"]
+    },
+    "v1PostExternalSignerTaskResultResponse": {
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "description": "Unique identifier of the finalized task."
+        },
+        "activityId": {
+          "type": "string",
+          "description": "Unique identifier of the activity the task belongs to."
+        }
+      },
+      "required": ["taskId", "activityId"]
     },
     "v1PostTvcQuorumKeyShareIntent": {
       "type": "object",
@@ -5512,6 +5713,20 @@
         }
       }
     },
+    "v1SetIpAllowlistEnforcementIntent": {
+      "type": "object",
+      "properties": {
+        "allowlistId": {
+          "type": "string",
+          "description": "Policy to update."
+        },
+        "enforced": {
+          "type": "boolean",
+          "description": "Whether the policy is enforced."
+        }
+      },
+      "required": ["allowlistId", "enforced"]
+    },
     "v1SetIpAllowlistIntent": {
       "type": "object",
       "properties": {
@@ -5599,6 +5814,24 @@
       },
       "required": ["signWith", "payload", "encoding", "hashFunction"]
     },
+    "v1SignRawPayloadResult": {
+      "type": "object",
+      "properties": {
+        "r": {
+          "type": "string",
+          "description": "Component of a cryptographic signature, meaning varies based on signing scheme."
+        },
+        "s": {
+          "type": "string",
+          "description": "Component of a cryptographic signature, meaning varies based on signing scheme."
+        },
+        "v": {
+          "type": "string",
+          "description": "Recovery ID for ECDSA signatures, \"00\" otherwise."
+        }
+      },
+      "required": ["r", "s", "v"]
+    },
     "v1SignRawPayloadsIntent": {
       "type": "object",
       "properties": {
@@ -5627,6 +5860,18 @@
         }
       },
       "required": ["signWith", "payloads", "encoding", "hashFunction"]
+    },
+    "v1SignRawPayloadsResult": {
+      "type": "object",
+      "properties": {
+        "signatures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1SignRawPayloadResult"
+          }
+        }
+      }
     },
     "v1SignTransactionIntent": {
       "type": "object",
@@ -6402,6 +6647,31 @@
         }
       },
       "required": ["credentialId", "provider", "apiKey", "encryptedSecret"]
+    },
+    "v1UpdateIpAllowlistRulesIntent": {
+      "type": "object",
+      "properties": {
+        "allowlistId": {
+          "type": "string",
+          "description": "Policy to update."
+        },
+        "addRules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1IpAllowlistIntentRule"
+          },
+          "description": "CIDRs to add. May be empty."
+        },
+        "removeRules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "CIDRs to remove. May be empty."
+        }
+      },
+      "required": ["allowlistId", "addRules", "removeRules"]
     },
     "v1UpdateMfaPolicyIntent": {
       "type": "object",

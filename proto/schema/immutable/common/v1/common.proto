@@ -430,3 +430,10 @@ enum JwtProfile {
   JWT_PROFILE_UNSPECIFIED = 0;
   JWT_PROFILE_HTTP_AUTHZ_V1 = 1; // turnkey.io/http-authz/v1
 }
+
+// Whether an IP allowlist policy applies to one organization or to one API key.
+enum IpAllowlistType {
+  IP_ALLOWLIST_TYPE_UNSPECIFIED = 0;
+  IP_ALLOWLIST_TYPE_ORGANIZATION = 1;
+  IP_ALLOWLIST_TYPE_API_KEY = 2;
+}

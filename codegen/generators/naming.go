@@ -144,6 +144,14 @@ func exportedName(raw string) string {
 	return exportedNameFromParts(splitIdentifier(raw))
 }
 
+// definitionNameOverrides pins the Go base name of a definition that protoc-gen-openapiv2
+// qualified with its proto package because another package has a message of the same name.
+var definitionNameOverrides = map[string]string{
+	// immutable.models.v1.SignatureScheme, qualified to tell it apart from
+	// external.data.v1.SignatureScheme.
+	"immutablemodelsv1SignatureScheme": "SignatureScheme",
+}
+
 func normalizeProtoPackagePrefixes(raw string) string {
 	replacer := strings.NewReplacer(
 		"externalDataV1", "external_data_v1_",
