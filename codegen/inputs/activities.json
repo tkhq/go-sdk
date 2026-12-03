@@ -779,6 +779,22 @@
     "ACTIVITY_TYPE_UPSERT_SWAP_FIXED_RATE_LIMIT_CONFIG": {
       "intentType": "UpsertSwapFixedRateLimitConfigIntent",
       "resultType": "UpsertSwapFixedRateLimitConfigResult"
+    },
+    "ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS": {
+      "intentType": "CreateIpAllowlistsIntent",
+      "resultType": "CreateIpAllowlistsResult"
+    },
+    "ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES": {
+      "intentType": "UpdateIpAllowlistRulesIntent",
+      "resultType": "UpdateIpAllowlistRulesResult"
+    },
+    "ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT": {
+      "intentType": "SetIpAllowlistEnforcementIntent",
+      "resultType": "SetIpAllowlistEnforcementResult"
+    },
+    "ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS": {
+      "intentType": "DeleteIpAllowlistsIntent",
+      "resultType": "DeleteIpAllowlistsResult"
     }
   }
 }

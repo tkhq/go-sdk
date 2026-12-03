@@ -1964,6 +1964,55 @@ func (JwtProfile) EnumDescriptor() ([]byte, []int) {
 	return file_immutable_common_v1_common_proto_rawDescGZIP(), []int{28}
 }
 
+type IpAllowlistType int32
+
+const (
+	IpAllowlistType_IP_ALLOWLIST_TYPE_UNSPECIFIED  IpAllowlistType = 0
+	IpAllowlistType_IP_ALLOWLIST_TYPE_ORGANIZATION IpAllowlistType = 1
+	IpAllowlistType_IP_ALLOWLIST_TYPE_API_KEY      IpAllowlistType = 2
+)
+
+// Enum value maps for IpAllowlistType.
+var (
+	IpAllowlistType_name = map[int32]string{
+		0: "IP_ALLOWLIST_TYPE_UNSPECIFIED",
+		1: "IP_ALLOWLIST_TYPE_ORGANIZATION",
+		2: "IP_ALLOWLIST_TYPE_API_KEY",
+	}
+	IpAllowlistType_value = map[string]int32{
+		"IP_ALLOWLIST_TYPE_UNSPECIFIED":  0,
+		"IP_ALLOWLIST_TYPE_ORGANIZATION": 1,
+		"IP_ALLOWLIST_TYPE_API_KEY":      2,
+	}
+)
+
+func (x IpAllowlistType) Enum() *IpAllowlistType {
+	p := new(IpAllowlistType)
+	*p = x
+	return p
+}
+
+func (x IpAllowlistType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (IpAllowlistType) Descriptor() protoreflect.EnumDescriptor {
+	return file_immutable_common_v1_common_proto_enumTypes[29].Descriptor()
+}
+
+func (IpAllowlistType) Type() protoreflect.EnumType {
+	return &file_immutable_common_v1_common_proto_enumTypes[29]
+}
+
+func (x IpAllowlistType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use IpAllowlistType.Descriptor instead.
+func (IpAllowlistType) EnumDescriptor() ([]byte, []int) {
+	return file_immutable_common_v1_common_proto_rawDescGZIP(), []int{29}
+}
+
 type PolicyEvaluation struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PolicyId      string                 `protobuf:"bytes,1,opt,name=policy_id,json=policyId,proto3" json:"policy_id,omitempty"`
@@ -2324,7 +2373,11 @@ const file_immutable_common_v1_common_proto_rawDesc = "" +
 	"\n" +
 	"JwtProfile\x12\x1b\n" +
 	"\x17JWT_PROFILE_UNSPECIFIED\x10\x00\x12\x1d\n" +
-	"\x19JWT_PROFILE_HTTP_AUTHZ_V1\x10\x01B6Z4github.com/tkhq/go-sdk/proto/gen/immutable/common/v1b\x06proto3"
+	"\x19JWT_PROFILE_HTTP_AUTHZ_V1\x10\x01*w\n" +
+	"\x0fIpAllowlistType\x12!\n" +
+	"\x1dIP_ALLOWLIST_TYPE_UNSPECIFIED\x10\x00\x12\"\n" +
+	"\x1eIP_ALLOWLIST_TYPE_ORGANIZATION\x10\x01\x12\x1d\n" +
+	"\x19IP_ALLOWLIST_TYPE_API_KEY\x10\x02B6Z4github.com/tkhq/go-sdk/proto/gen/immutable/common/v1b\x06proto3"
 
 var (
 	file_immutable_common_v1_common_proto_rawDescOnce sync.Once
@@ -2338,7 +2391,7 @@ func file_immutable_common_v1_common_proto_rawDescGZIP() []byte {
 	return file_immutable_common_v1_common_proto_rawDescData
 }
 
-var file_immutable_common_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 29)
+var file_immutable_common_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 30)
 var file_immutable_common_v1_common_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_immutable_common_v1_common_proto_goTypes = []any{
 	(PathFormat)(0),                  // 0: immutable.common.v1.PathFormat
@@ -2370,7 +2423,8 @@ var file_immutable_common_v1_common_proto_goTypes = []any{
 	(WalletAuthenticatorType)(0),     // 26: immutable.common.v1.WalletAuthenticatorType
 	(AuthenticationType)(0),          // 27: immutable.common.v1.AuthenticationType
 	(JwtProfile)(0),                  // 28: immutable.common.v1.JwtProfile
-	(*PolicyEvaluation)(nil),         // 29: immutable.common.v1.PolicyEvaluation
+	(IpAllowlistType)(0),             // 29: immutable.common.v1.IpAllowlistType
+	(*PolicyEvaluation)(nil),         // 30: immutable.common.v1.PolicyEvaluation
 }
 var file_immutable_common_v1_common_proto_depIdxs = []int32{
 	22, // 0: immutable.common.v1.PolicyEvaluation.outcome:type_name -> immutable.common.v1.Outcome
@@ -2391,7 +2445,7 @@ func file_immutable_common_v1_common_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_immutable_common_v1_common_proto_rawDesc), len(file_immutable_common_v1_common_proto_rawDesc)),
-			NumEnums:      29,
+			NumEnums:      30,
 			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,
