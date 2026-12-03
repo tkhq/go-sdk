@@ -36,7 +36,11 @@ func Generate(opts Options) ([]string, error) {
 		return nil, fmt.Errorf("failed to read activities config: %w", err)
 	}
 
-	g := newGenerator(specs, cfg, opts.AllVersions)
+	g, err := newGenerator(specs, cfg, opts.AllVersions)
+	if err != nil {
+		return nil, fmt.Errorf("failed to build generator: %w", err)
+	}
+
 	g.collectOperations()
 
 	if err := os.MkdirAll(opts.OutDir, fileperms.Dir); err != nil {

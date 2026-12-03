@@ -19,13 +19,17 @@ var activityWireBodyRE = regexp.MustCompile(`Request(V\d+)?$`)
 
 const typeObject = "object"
 
-func (g *generator) buildNameMap() {
+func (g *generator) buildNameMap() error {
 	names := sortedKeys(g.definitions)
 	for _, raw := range names {
 		nameSource := strings.TrimPrefix(raw, authProxyOnlyPrefix)
 		nameSource = strings.TrimPrefix(nameSource, externalSignerOnlyPrefix)
 
 		base := exportedName(stripLeadingVersion(normalizeProtoPackagePrefixes(nameSource)))
+		if override, ok := definitionNameOverrides[nameSource]; ok {
+			base = override
+		}
+
 		if base == "" {
 			continue
 		}
@@ -39,25 +43,17 @@ func (g *generator) buildNameMap() {
 		}
 
 		name := base
-		if owner, exists := g.usedNames[name]; exists && owner != raw {
-			name = g.defNamePrefix[raw] + exportedName(stripLeadingVersion(nameSource))
-
-			for i := 2; ; i++ {
-				if _, taken := g.usedNames[name]; !taken {
-					break
-				}
-
-				name = fmt.Sprintf("%s%d", base, i)
-			}
+		if owner, exists := g.usedNames[name]; exists {
+			return fmt.Errorf("definitions %q and %q both map to Go type %s; add one to definitionNameOverrides", owner, raw, name)
 		}
 
 		g.usedNames[name] = raw
 
 		g.nameByRef[raw] = name
-		if _, exists := g.rawByGoName[name]; !exists {
-			g.rawByGoName[name] = raw
-		}
+		g.rawByGoName[name] = raw
 	}
+
+	return nil
 }
 
 func isActivityWireBody(def *schema) bool {

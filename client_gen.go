@@ -517,6 +517,35 @@ func (c *Client) StampCreateFiatRampCredential(ctx context.Context, input Create
 	return c.signedRequest(ctx, c.config.urls.baseURL, "/public/v1/submit/create_fiat_ramp_credential", body, true)
 }
 
+// Create IP allowlist policies. An API key policy replaces the organization policy for that key.
+func (c *Client) CreateIPAllowlists(ctx context.Context, input CreateIPAllowlistsRequest) (*CreateIPAllowlistsResponse, error) {
+	body, err := c.activityEnvelope(input)
+	if err != nil {
+		return nil, err
+	}
+	var raw map[string]any
+	if err := c.postJSON(ctx, c.config.urls.baseURL, "/public/v1/submit/create_ip_allowlists", body, &raw, true, nil); err != nil {
+		return nil, err
+	}
+	out := new(ActivityResult[CreateIPAllowlistsResult])
+	if err := decodeActivityResponse(raw, "CreateIPAllowlistsResult", out); err != nil {
+		return nil, err
+	}
+	result, activity, err := activityAndWait(ctx, c, out, func(r Result) *CreateIPAllowlistsResult { return r.CreateIPAllowlistsResult })
+	if err != nil {
+		return nil, err
+	}
+	return &CreateIPAllowlistsResponse{Activity: *activity, CreateIPAllowlistsResult: *result}, nil
+}
+
+func (c *Client) StampCreateIPAllowlists(ctx context.Context, input CreateIPAllowlistsRequest) (*SignedRequest, error) {
+	body, err := c.activityEnvelope(input)
+	if err != nil {
+		return nil, err
+	}
+	return c.signedRequest(ctx, c.config.urls.baseURL, "/public/v1/submit/create_ip_allowlists", body, true)
+}
+
 // Create invitations to join an existing organization.
 func (c *Client) CreateInvitations(ctx context.Context, input CreateInvitationsRequest) (*CreateInvitationsResponse, error) {
 	body, err := c.activityEnvelope(input)
@@ -1356,6 +1385,35 @@ func (c *Client) StampDeleteFiatOnRampCredential(ctx context.Context, input Dele
 		return nil, err
 	}
 	return c.signedRequest(ctx, c.config.urls.baseURL, "/public/v1/submit/delete_fiat_on_ramp_credential", body, true)
+}
+
+// Delete IP allowlist policies and their CIDRs.
+func (c *Client) DeleteIPAllowlists(ctx context.Context, input DeleteIPAllowlistsRequest) (*DeleteIPAllowlistsResponse, error) {
+	body, err := c.activityEnvelope(input)
+	if err != nil {
+		return nil, err
+	}
+	var raw map[string]any
+	if err := c.postJSON(ctx, c.config.urls.baseURL, "/public/v1/submit/delete_ip_allowlists", body, &raw, true, nil); err != nil {
+		return nil, err
+	}
+	out := new(ActivityResult[DeleteIPAllowlistsResult])
+	if err := decodeActivityResponse(raw, "DeleteIPAllowlistsResult", out); err != nil {
+		return nil, err
+	}
+	result, activity, err := activityAndWait(ctx, c, out, func(r Result) *DeleteIPAllowlistsResult { return r.DeleteIPAllowlistsResult })
+	if err != nil {
+		return nil, err
+	}
+	return &DeleteIPAllowlistsResponse{Activity: *activity, DeleteIPAllowlistsResult: *result}, nil
+}
+
+func (c *Client) StampDeleteIPAllowlists(ctx context.Context, input DeleteIPAllowlistsRequest) (*SignedRequest, error) {
+	body, err := c.activityEnvelope(input)
+	if err != nil {
+		return nil, err
+	}
+	return c.signedRequest(ctx, c.config.urls.baseURL, "/public/v1/submit/delete_ip_allowlists", body, true)
 }
 
 // Delete an existing invitation.
@@ -3858,6 +3916,20 @@ func (c *Client) StampOTPLogin(ctx context.Context, input OTPLoginRequest) (*Sig
 	return c.signedRequest(ctx, c.config.urls.baseURL, "/public/v1/submit/otp_login", body, true)
 }
 
+// Post the signed result of an external signer task.
+func (c *Client) PostExternalSignerTaskResult(ctx context.Context, input PostExternalSignerTaskResultRequest) (*PostExternalSignerTaskResultResponse, error) {
+	organizationID, err := c.organizationID(input.OrganizationID)
+	if err != nil {
+		return nil, err
+	}
+	input.OrganizationID = organizationID
+	out := new(PostExternalSignerTaskResultResponse)
+	if err := c.postJSON(ctx, c.config.urls.baseURL, "/external_signer/v1/submit/post_external_signer_task_result", input, out, true, nil); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // Post re-encrypted Quorum Key share for a TVC deployment.
 func (c *Client) PostTVCQuorumKeyShare(ctx context.Context, input PostTVCQuorumKeyShareRequest) (*PostTVCQuorumKeyShareResponse, error) {
 	body, err := c.activityEnvelope(input)
@@ -4088,6 +4160,35 @@ func (c *Client) StampSetIPAllowlist(ctx context.Context, input SetIPAllowlistRe
 		return nil, err
 	}
 	return c.signedRequest(ctx, c.config.urls.baseURL, "/public/v1/submit/set_ip_allowlist", body, true)
+}
+
+// Set whether an IP allowlist policy is enforced.
+func (c *Client) SetIPAllowlistEnforcement(ctx context.Context, input SetIPAllowlistEnforcementRequest) (*SetIPAllowlistEnforcementResponse, error) {
+	body, err := c.activityEnvelope(input)
+	if err != nil {
+		return nil, err
+	}
+	var raw map[string]any
+	if err := c.postJSON(ctx, c.config.urls.baseURL, "/public/v1/submit/set_ip_allowlist_enforcement", body, &raw, true, nil); err != nil {
+		return nil, err
+	}
+	out := new(ActivityResult[SetIPAllowlistEnforcementResult])
+	if err := decodeActivityResponse(raw, "SetIPAllowlistEnforcementResult", out); err != nil {
+		return nil, err
+	}
+	result, activity, err := activityAndWait(ctx, c, out, func(r Result) *SetIPAllowlistEnforcementResult { return r.SetIPAllowlistEnforcementResult })
+	if err != nil {
+		return nil, err
+	}
+	return &SetIPAllowlistEnforcementResponse{Activity: *activity, SetIPAllowlistEnforcementResult: *result}, nil
+}
+
+func (c *Client) StampSetIPAllowlistEnforcement(ctx context.Context, input SetIPAllowlistEnforcementRequest) (*SignedRequest, error) {
+	body, err := c.activityEnvelope(input)
+	if err != nil {
+		return nil, err
+	}
+	return c.signedRequest(ctx, c.config.urls.baseURL, "/public/v1/submit/set_ip_allowlist_enforcement", body, true)
 }
 
 // Set an organization feature. This activity must be approved by the current root quorum.
@@ -4437,6 +4538,35 @@ func (c *Client) StampUpdateFiatRampCredential(ctx context.Context, input Update
 		return nil, err
 	}
 	return c.signedRequest(ctx, c.config.urls.baseURL, "/public/v1/submit/update_fiat_ramp_credential", body, true)
+}
+
+// Add and remove CIDRs on an IP allowlist policy.
+func (c *Client) UpdateIPAllowlistRules(ctx context.Context, input UpdateIPAllowlistRulesRequest) (*UpdateIPAllowlistRulesResponse, error) {
+	body, err := c.activityEnvelope(input)
+	if err != nil {
+		return nil, err
+	}
+	var raw map[string]any
+	if err := c.postJSON(ctx, c.config.urls.baseURL, "/public/v1/submit/update_ip_allowlist_rules", body, &raw, true, nil); err != nil {
+		return nil, err
+	}
+	out := new(ActivityResult[UpdateIPAllowlistRulesResult])
+	if err := decodeActivityResponse(raw, "UpdateIPAllowlistRulesResult", out); err != nil {
+		return nil, err
+	}
+	result, activity, err := activityAndWait(ctx, c, out, func(r Result) *UpdateIPAllowlistRulesResult { return r.UpdateIPAllowlistRulesResult })
+	if err != nil {
+		return nil, err
+	}
+	return &UpdateIPAllowlistRulesResponse{Activity: *activity, UpdateIPAllowlistRulesResult: *result}, nil
+}
+
+func (c *Client) StampUpdateIPAllowlistRules(ctx context.Context, input UpdateIPAllowlistRulesRequest) (*SignedRequest, error) {
+	body, err := c.activityEnvelope(input)
+	if err != nil {
+		return nil, err
+	}
+	return c.signedRequest(ctx, c.config.urls.baseURL, "/public/v1/submit/update_ip_allowlist_rules", body, true)
 }
 
 // Update an MFA policy for a user.

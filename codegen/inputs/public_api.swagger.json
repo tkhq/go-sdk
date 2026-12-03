@@ -2897,6 +2897,38 @@
         "tags": ["Invitations"]
       }
     },
+    "/public/v1/submit/create_ip_allowlists": {
+      "post": {
+        "summary": "Create IP Allowlists",
+        "description": "Create IP allowlist policies. An API key policy replaces the organization policy for that key.",
+        "operationId": "PublicApiService_CreateIpAllowlists",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ActivityResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1CreateIpAllowlistsRequest"
+            }
+          }
+        ],
+        "tags": ["IP Allowlist"]
+      }
+    },
     "/public/v1/submit/create_mfa_policy": {
       "post": {
         "summary": "Create MFA policy",
@@ -3823,6 +3855,38 @@
           }
         ],
         "tags": ["Invitations"]
+      }
+    },
+    "/public/v1/submit/delete_ip_allowlists": {
+      "post": {
+        "summary": "Delete IP Allowlists",
+        "description": "Delete IP allowlist policies and their CIDRs.",
+        "operationId": "PublicApiService_DeleteIpAllowlists",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ActivityResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1DeleteIpAllowlistsRequest"
+            }
+          }
+        ],
+        "tags": ["IP Allowlist"]
       }
     },
     "/public/v1/submit/delete_mfa_policy": {
@@ -5618,6 +5682,38 @@
         "tags": ["IP Allowlist"]
       }
     },
+    "/public/v1/submit/set_ip_allowlist_enforcement": {
+      "post": {
+        "summary": "Set IP Allowlist Enforcement",
+        "description": "Set whether an IP allowlist policy is enforced.",
+        "operationId": "PublicApiService_SetIpAllowlistEnforcement",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ActivityResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1SetIpAllowlistEnforcementRequest"
+            }
+          }
+        ],
+        "tags": ["IP Allowlist"]
+      }
+    },
     "/public/v1/submit/set_organization_feature": {
       "post": {
         "summary": "Set organization feature",
@@ -6033,6 +6129,38 @@
           }
         ],
         "tags": ["On Ramp"]
+      }
+    },
+    "/public/v1/submit/update_ip_allowlist_rules": {
+      "post": {
+        "summary": "Update IP Allowlist Rules",
+        "description": "Add and remove CIDRs on an IP allowlist policy.",
+        "operationId": "PublicApiService_UpdateIpAllowlistRules",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ActivityResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1UpdateIpAllowlistRulesRequest"
+            }
+          }
+        ],
+        "tags": ["IP Allowlist"]
       }
     },
     "/public/v1/submit/update_mfa_policy": {
@@ -6986,6 +7114,21 @@
         }
       }
     },
+    "immutablemodelsv1SignatureScheme": {
+      "type": "string",
+      "enum": [
+        "SIGNATURE_SCHEME_TK_API_P256",
+        "SIGNATURE_SCHEME_TK_WEBAUTHN",
+        "SIGNATURE_SCHEME_TK_QUORUM_P256",
+        "SIGNATURE_SCHEME_TK_API_SECP256K1",
+        "SIGNATURE_SCHEME_TK_API_ED25519",
+        "SIGNATURE_SCHEME_TK_API_SECP256K1_EIP191",
+        "SIGNATURE_SCHEME_TK_ATTESTED_P256",
+        "SIGNATURE_SCHEME_TK_QUORUM_P256_SIGNING_KEY",
+        "SIGNATURE_SCHEME_TK_SIGNED_BLOB_P256",
+        "SIGNATURE_SCHEME_EXTERNAL_SIGNER_P256"
+      ]
+    },
     "protobufAny": {
       "type": "object",
       "properties": {
@@ -7387,7 +7530,11 @@
         "ACTIVITY_TYPE_ADD_NOTIFICATION_DOMAINS",
         "ACTIVITY_TYPE_DELETE_NOTIFICATION_DOMAINS",
         "ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE",
-        "ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2"
+        "ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2",
+        "ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS",
+        "ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES",
+        "ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT",
+        "ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS"
       ]
     },
     "v1AddNotificationDomainsIntent": {
@@ -8591,6 +8738,57 @@
       },
       "required": ["invitationIds"]
     },
+    "v1CreateIpAllowlistsIntent": {
+      "type": "object",
+      "properties": {
+        "allowlists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1IpAllowlistParams"
+          },
+          "description": "Policies to create."
+        }
+      },
+      "required": ["allowlists"]
+    },
+    "v1CreateIpAllowlistsRequest": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS"]
+        },
+        "timestampMs": {
+          "type": "string",
+          "description": "Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+        },
+        "organizationId": {
+          "type": "string",
+          "description": "Unique identifier for a given Organization."
+        },
+        "parameters": {
+          "$ref": "#/definitions/v1CreateIpAllowlistsIntent"
+        },
+        "generateAppProofs": {
+          "type": "boolean"
+        }
+      },
+      "required": ["type", "timestampMs", "organizationId", "parameters"]
+    },
+    "v1CreateIpAllowlistsResult": {
+      "type": "object",
+      "properties": {
+        "allowlistIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Identifiers of the created policies."
+        }
+      },
+      "required": ["allowlistIds"]
+    },
     "v1CreateMfaPolicyIntent": {
       "type": "object",
       "properties": {
@@ -9161,6 +9359,14 @@
             "$ref": "#/definitions/v1PrivateKeyResult"
           },
           "description": "A list of Private Key IDs and addresses."
+        },
+        "externalSignerEncryptedPrivateKeys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1ExternalSignerEncryptedPrivateKey"
+          },
+          "description": "For keys created by an external signer, the encrypted private keys the signer returned, in the same order as private_keys, so the signer's operator can back them up. Empty for keys Turnkey creates."
         }
       },
       "required": ["privateKeys"]
@@ -11275,6 +11481,46 @@
         }
       },
       "required": ["invitationId"]
+    },
+    "v1DeleteIpAllowlistsIntent": {
+      "type": "object",
+      "properties": {
+        "allowlistIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Policies to delete, with their CIDRs."
+        }
+      },
+      "required": ["allowlistIds"]
+    },
+    "v1DeleteIpAllowlistsRequest": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS"]
+        },
+        "timestampMs": {
+          "type": "string",
+          "description": "Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+        },
+        "organizationId": {
+          "type": "string",
+          "description": "Unique identifier for a given Organization."
+        },
+        "parameters": {
+          "$ref": "#/definitions/v1DeleteIpAllowlistsIntent"
+        },
+        "generateAppProofs": {
+          "type": "boolean"
+        }
+      },
+      "required": ["type", "timestampMs", "organizationId", "parameters"]
+    },
+    "v1DeleteIpAllowlistsResult": {
+      "type": "object"
     },
     "v1DeleteMfaPolicyIntent": {
       "type": "object",
@@ -14325,6 +14571,33 @@
         }
       },
       "required": ["walletId", "exportBundle"]
+    },
+    "v1ExternalSignerEncryptedPrivateKey": {
+      "type": "object",
+      "properties": {
+        "privateKeyId": {
+          "type": "string",
+          "description": "Unique identifier for the Private Key."
+        },
+        "wrappingKeyId": {
+          "type": "string",
+          "description": "Identifier of the external signer's key that wraps the private key."
+        },
+        "wrappedPrivateKey": {
+          "type": "string",
+          "description": "The private key, encrypted under the wrapping key, as the external signer encoded it."
+        },
+        "signedKeyRecord": {
+          "$ref": "#/definitions/v1Signature",
+          "description": "The key record signed by the external signer, which holds the wrapping key ID and the wrapped private key. Verify it with the signer's public key before trusting the plain fields."
+        }
+      },
+      "required": [
+        "privateKeyId",
+        "wrappingKeyId",
+        "wrappedPrivateKey",
+        "signedKeyRecord"
+      ]
     },
     "v1Feature": {
       "type": "object",
@@ -18320,6 +18593,18 @@
         },
         "oauth2AuthenticateIntentV2": {
           "$ref": "#/definitions/v1Oauth2AuthenticateIntentV2"
+        },
+        "createIpAllowlistsIntent": {
+          "$ref": "#/definitions/v1CreateIpAllowlistsIntent"
+        },
+        "updateIpAllowlistRulesIntent": {
+          "$ref": "#/definitions/v1UpdateIpAllowlistRulesIntent"
+        },
+        "setIpAllowlistEnforcementIntent": {
+          "$ref": "#/definitions/v1SetIpAllowlistEnforcementIntent"
+        },
+        "deleteIpAllowlistsIntent": {
+          "$ref": "#/definitions/v1DeleteIpAllowlistsIntent"
         }
       }
     },
@@ -18401,6 +18686,32 @@
         }
       },
       "required": ["cidr"]
+    },
+    "v1IpAllowlistParams": {
+      "type": "object",
+      "properties": {
+        "allowlistType": {
+          "type": "string",
+          "description": "An organization policy applies to that organization only. An API key policy applies to the organization family."
+        },
+        "publicKey": {
+          "type": "string",
+          "description": "Set for an API key policy. Absent for an organization policy."
+        },
+        "enforced": {
+          "type": "boolean",
+          "description": "Whether the policy is enforced."
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1IpAllowlistIntentRule"
+          },
+          "description": "CIDRs for this policy."
+        }
+      },
+      "required": ["allowlistType", "enforced", "rules"]
     },
     "v1IpAllowlistRule": {
       "type": "object",
@@ -20771,6 +21082,18 @@
         },
         "initOauth2AuthenticateResult": {
           "$ref": "#/definitions/v1InitOauth2AuthenticateResult"
+        },
+        "createIpAllowlistsResult": {
+          "$ref": "#/definitions/v1CreateIpAllowlistsResult"
+        },
+        "updateIpAllowlistRulesResult": {
+          "$ref": "#/definitions/v1UpdateIpAllowlistRulesResult"
+        },
+        "setIpAllowlistEnforcementResult": {
+          "$ref": "#/definitions/v1SetIpAllowlistEnforcementResult"
+        },
+        "deleteIpAllowlistsResult": {
+          "$ref": "#/definitions/v1DeleteIpAllowlistsResult"
         }
       }
     },
@@ -21145,6 +21468,47 @@
         "updatedAt"
       ]
     },
+    "v1SetIpAllowlistEnforcementIntent": {
+      "type": "object",
+      "properties": {
+        "allowlistId": {
+          "type": "string",
+          "description": "Policy to update."
+        },
+        "enforced": {
+          "type": "boolean",
+          "description": "Whether the policy is enforced."
+        }
+      },
+      "required": ["allowlistId", "enforced"]
+    },
+    "v1SetIpAllowlistEnforcementRequest": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT"]
+        },
+        "timestampMs": {
+          "type": "string",
+          "description": "Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+        },
+        "organizationId": {
+          "type": "string",
+          "description": "Unique identifier for a given Organization."
+        },
+        "parameters": {
+          "$ref": "#/definitions/v1SetIpAllowlistEnforcementIntent"
+        },
+        "generateAppProofs": {
+          "type": "boolean"
+        }
+      },
+      "required": ["type", "timestampMs", "organizationId", "parameters"]
+    },
+    "v1SetIpAllowlistEnforcementResult": {
+      "type": "object"
+    },
     "v1SetIpAllowlistIntent": {
       "type": "object",
       "properties": {
@@ -21474,6 +21838,23 @@
         }
       },
       "required": ["signedTransaction"]
+    },
+    "v1Signature": {
+      "type": "object",
+      "properties": {
+        "scheme": {
+          "$ref": "#/definitions/immutablemodelsv1SignatureScheme"
+        },
+        "publicKey": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "string"
+        }
+      }
     },
     "v1SignupUsage": {
       "type": "object",
@@ -23644,6 +24025,58 @@
         }
       },
       "required": ["credentialId"]
+    },
+    "v1UpdateIpAllowlistRulesIntent": {
+      "type": "object",
+      "properties": {
+        "allowlistId": {
+          "type": "string",
+          "description": "Policy to update."
+        },
+        "addRules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1IpAllowlistIntentRule"
+          },
+          "description": "CIDRs to add. May be empty."
+        },
+        "removeRules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "CIDRs to remove. May be empty."
+        }
+      },
+      "required": ["allowlistId", "addRules", "removeRules"]
+    },
+    "v1UpdateIpAllowlistRulesRequest": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES"]
+        },
+        "timestampMs": {
+          "type": "string",
+          "description": "Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+        },
+        "organizationId": {
+          "type": "string",
+          "description": "Unique identifier for a given Organization."
+        },
+        "parameters": {
+          "$ref": "#/definitions/v1UpdateIpAllowlistRulesIntent"
+        },
+        "generateAppProofs": {
+          "type": "boolean"
+        }
+      },
+      "required": ["type", "timestampMs", "organizationId", "parameters"]
+    },
+    "v1UpdateIpAllowlistRulesResult": {
+      "type": "object"
     },
     "v1UpdateMfaPolicyIntent": {
       "type": "object",

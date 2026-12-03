@@ -53,7 +53,7 @@ const (
 	goTypeString               = "string"
 )
 
-func newGenerator(specs []*swaggerSpec, cfg *activitiesConfig, allVersions bool) *generator {
+func newGenerator(specs []*swaggerSpec, cfg *activitiesConfig, allVersions bool) (*generator, error) {
 	g := &generator{
 		specs:                  specs,
 		definitions:            map[string]*schema{},
@@ -82,9 +82,11 @@ func newGenerator(specs []*swaggerSpec, cfg *activitiesConfig, allVersions bool)
 	canonicalizeAliasedDefs(specs[2], specs[0])
 	g.externalSignerRefRemap = g.mergeSecondarySpec(specs[2], "ExternalSigner", externalSignerOnlyPrefix, false)
 
-	g.buildNameMap()
+	if err := g.buildNameMap(); err != nil {
+		return nil, err
+	}
 
-	return g
+	return g, nil
 }
 
 // mergeSecondarySpec merges a non-public spec's definitions into the generator.
