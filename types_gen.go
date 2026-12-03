@@ -648,6 +648,13 @@ const (
 	UsageControlAggregationMethodCount UsageControlAggregationMethod = "USAGE_CONTROL_AGGREGATION_METHOD_COUNT"
 )
 
+type UsageControlScopeAggregation string
+
+const (
+	UsageControlScopeAggregationShared UsageControlScopeAggregation = "USAGE_CONTROL_SCOPE_AGGREGATION_SHARED"
+	UsageControlScopeAggregationPer    UsageControlScopeAggregation = "USAGE_CONTROL_SCOPE_AGGREGATION_PER"
+)
+
 type UsageType string
 
 const (
@@ -2001,6 +2008,8 @@ type CreateTVCQuorumKeyResult struct {
 }
 
 type CreateUsageControlIntent struct {
+	// Scope of the Usage Control. Defines the boundaries within which the Usage Control operates.
+	AppliesTo *UsageControlScope `json:"appliesTo,omitempty"`
 	// Aggregation expression that the Usage Control evaluates.
 	Budget UsageControlBudget `json:"budget"`
 	// Data source for the Usage Control.
@@ -3200,6 +3209,10 @@ type ExportWalletResult struct {
 	WalletID string `json:"walletId"`
 }
 
+type ExternalSignerCreatePrivateKeysResult struct {
+	KeyRecordSignatures []Signature `json:"keyRecordSignatures,omitempty"`
+}
+
 type ExternalSignerETHTransaction struct {
 	ConstructedTransaction *string `json:"constructedTransaction,omitempty"`
 }
@@ -3225,6 +3238,33 @@ type ExternalSignerSolanaTransaction struct {
 	ConstructedMessage *string `json:"constructedMessage,omitempty"`
 	FeePayer           *string `json:"feePayer,omitempty"`
 	RecentBlockhash    *string `json:"recentBlockhash,omitempty"`
+}
+
+type ExternalSignerTaskFailure struct {
+	Message    *string `json:"message,omitempty"`
+	ResultCode *int    `json:"resultCode,omitempty"`
+}
+
+type ExternalSignerTaskResult struct {
+	// ExternalSignerTaskResultPayloadV1.
+	Payload ExternalSignerTaskResultPayloadV1 `json:"payload"`
+	// External signer signature over the payload.
+	Signature Signature `json:"signature"`
+}
+
+type ExternalSignerTaskResultPayloadV1 struct {
+	ExternalSignerPubkey *string                    `json:"externalSignerPubkey,omitempty"`
+	Failure              *ExternalSignerTaskFailure `json:"failure,omitempty"`
+	OrganizationID       *string                    `json:"organizationId,omitempty"`
+	Success              *ExternalSignerTaskSuccess `json:"success,omitempty"`
+	TaskID               *string                    `json:"taskId,omitempty"`
+	Timestamp            *string                    `json:"timestamp,omitempty"`
+}
+
+type ExternalSignerTaskSuccess struct {
+	CreatePrivateKeys *ExternalSignerCreatePrivateKeysResult `json:"createPrivateKeys,omitempty"`
+	SignRawPayload    *SignRawPayloadResult                  `json:"signRawPayload,omitempty"`
+	SignRawPayloads   *SignRawPayloadsResult                 `json:"signRawPayloads,omitempty"`
 }
 
 type Feature struct {
@@ -5414,6 +5454,20 @@ type Policy struct {
 	UpdatedAt ExternalDataV1Timestamp `json:"updatedAt"`
 }
 
+type PostExternalSignerTaskResultRequest struct {
+	// Unique identifier for a given organization.
+	OrganizationID string `json:"organizationId"`
+	// Signed result of the external signer task.
+	Result ExternalSignerTaskResult `json:"result"`
+}
+
+type PostExternalSignerTaskResultResponse struct {
+	// Unique identifier of the activity the task belongs to.
+	ActivityID string `json:"activityId"`
+	// Unique identifier of the finalized task.
+	TaskID string `json:"taskId"`
+}
+
 type PostTVCQuorumKeyShareIntent struct {
 	// Unique identifier of the TVC deployment receiving quorum key share
 	DeploymentID string `json:"deploymentId"`
@@ -7213,6 +7267,43 @@ type UsageControlDataSourceChainAssetTransferDefinition struct {
 	Caip19 string `json:"caip19"`
 	// Integer between 0 and 32 (inclusive) that specifies the number of decimal places for the asset.
 	Decimals int64 `json:"decimals"`
+}
+
+type UsageControlScope struct {
+	// Limits the scope of the usage control to particular Activity Types.
+	Activity *UsageControlScopeActivity `json:"activity,omitempty"`
+	// Limits the scope of the usage control to particular Users.
+	User *UsageControlScopeUser `json:"user,omitempty"`
+	// Limits the scope of the usage control to particular Wallets.
+	Wallet *UsageControlScopeWallet `json:"wallet,omitempty"`
+	// Limits the scope of the usage control to particular Wallet Accounts.
+	WalletAccount *UsageControlScopeWalletAccount `json:"walletAccount,omitempty"`
+}
+
+type UsageControlScopeActivity struct {
+	// List of Activity Types for which the control will capture the usage. If empty, the control will apply to all supported Activity Types.
+	Types []string `json:"types"`
+}
+
+type UsageControlScopeUser struct {
+	// Defines how the usage control is aggregated for the specified Users.
+	Aggregation *UsageControlScopeAggregation `json:"aggregation,omitempty"`
+	// List of User IDs for which the control will capture the usage. If empty, the control will apply to all Users.
+	Ids []string `json:"ids"`
+}
+
+type UsageControlScopeWallet struct {
+	// Defines how the usage control is aggregated for the specified Wallets.
+	Aggregation *UsageControlScopeAggregation `json:"aggregation,omitempty"`
+	// List of Wallet IDs for which the control will capture the usage. If empty, the control will apply to all Wallets.
+	Ids []string `json:"ids"`
+}
+
+type UsageControlScopeWalletAccount struct {
+	// List of Wallet Account addresses for which the control will capture the usage. If empty, the control will apply to all Wallet Accounts.
+	Addresses []string `json:"addresses"`
+	// Defines how the usage control is aggregated for the specified Wallet Accounts.
+	Aggregation *UsageControlScopeAggregation `json:"aggregation,omitempty"`
 }
 
 type User struct {

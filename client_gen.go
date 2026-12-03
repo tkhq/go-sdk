@@ -3858,6 +3858,20 @@ func (c *Client) StampOTPLogin(ctx context.Context, input OTPLoginRequest) (*Sig
 	return c.signedRequest(ctx, c.config.urls.baseURL, "/public/v1/submit/otp_login", body, true)
 }
 
+// Post the signed result of an external signer task.
+func (c *Client) PostExternalSignerTaskResult(ctx context.Context, input PostExternalSignerTaskResultRequest) (*PostExternalSignerTaskResultResponse, error) {
+	organizationID, err := c.organizationID(input.OrganizationID)
+	if err != nil {
+		return nil, err
+	}
+	input.OrganizationID = organizationID
+	out := new(PostExternalSignerTaskResultResponse)
+	if err := c.postJSON(ctx, c.config.urls.baseURL, "/external_signer/v1/submit/post_external_signer_task_result", input, out, true, nil); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // Post re-encrypted Quorum Key share for a TVC deployment.
 func (c *Client) PostTVCQuorumKeyShare(ctx context.Context, input PostTVCQuorumKeyShareRequest) (*PostTVCQuorumKeyShareResponse, error) {
 	body, err := c.activityEnvelope(input)

@@ -43,6 +43,38 @@
         ],
         "tags": ["ExternalSigner"]
       }
+    },
+    "/external_signer/v1/submit/post_external_signer_task_result": {
+      "post": {
+        "summary": "Post External Signer Task Result",
+        "description": "Post the signed result of an external signer task.",
+        "operationId": "ExternalSignerApiService_PostExternalSignerTaskResult",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1PostExternalSignerTaskResultResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1PostExternalSignerTaskResultRequest"
+            }
+          }
+        ],
+        "tags": ["ExternalSigner"]
+      }
     }
   },
   "definitions": {
@@ -1741,6 +1773,10 @@
         "identifier": {
           "type": "string",
           "description": "Identifier for the Usage Control. Policies reference it as `controls.\u003cidentifier\u003e`. It must be unique within the Organization."
+        },
+        "appliesTo": {
+          "$ref": "#/definitions/v1UsageControlScope",
+          "description": "Scope of the Usage Control. Defines the boundaries within which the Usage Control operates."
         }
       },
       "required": ["name", "dataSource", "budget", "identifier"]
@@ -3227,6 +3263,18 @@
       },
       "required": ["walletId", "targetPublicKey"]
     },
+    "v1ExternalSignerCreatePrivateKeysResult": {
+      "type": "object",
+      "properties": {
+        "keyRecordSignatures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1Signature"
+          }
+        }
+      }
+    },
     "v1ExternalSignerEthTransaction": {
       "type": "object",
       "properties": {
@@ -3289,6 +3337,70 @@
         },
         "recentBlockhash": {
           "type": "string"
+        }
+      }
+    },
+    "v1ExternalSignerTaskFailure": {
+      "type": "object",
+      "properties": {
+        "resultCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "v1ExternalSignerTaskResult": {
+      "type": "object",
+      "properties": {
+        "payload": {
+          "$ref": "#/definitions/v1ExternalSignerTaskResultPayloadV1",
+          "description": "ExternalSignerTaskResultPayloadV1."
+        },
+        "signature": {
+          "$ref": "#/definitions/v1Signature",
+          "description": "External signer signature over the payload."
+        }
+      },
+      "required": ["payload", "signature"]
+    },
+    "v1ExternalSignerTaskResultPayloadV1": {
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "string"
+        },
+        "organizationId": {
+          "type": "string"
+        },
+        "externalSignerPubkey": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "success": {
+          "$ref": "#/definitions/v1ExternalSignerTaskSuccess"
+        },
+        "failure": {
+          "$ref": "#/definitions/v1ExternalSignerTaskFailure"
+        }
+      }
+    },
+    "v1ExternalSignerTaskSuccess": {
+      "type": "object",
+      "properties": {
+        "createPrivateKeys": {
+          "$ref": "#/definitions/v1ExternalSignerCreatePrivateKeysResult"
+        },
+        "signRawPayload": {
+          "$ref": "#/definitions/v1SignRawPayloadResult"
+        },
+        "signRawPayloads": {
+          "$ref": "#/definitions/v1SignRawPayloadsResult"
         }
       }
     },
@@ -5024,6 +5136,34 @@
         "PAYLOAD_ENCODING_EIP7702_AUTHORIZATION"
       ]
     },
+    "v1PostExternalSignerTaskResultRequest": {
+      "type": "object",
+      "properties": {
+        "organizationId": {
+          "type": "string",
+          "description": "Unique identifier for a given organization."
+        },
+        "result": {
+          "$ref": "#/definitions/v1ExternalSignerTaskResult",
+          "description": "Signed result of the external signer task."
+        }
+      },
+      "required": ["organizationId", "result"]
+    },
+    "v1PostExternalSignerTaskResultResponse": {
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "description": "Unique identifier of the finalized task."
+        },
+        "activityId": {
+          "type": "string",
+          "description": "Unique identifier of the activity the task belongs to."
+        }
+      },
+      "required": ["taskId", "activityId"]
+    },
     "v1PostTvcQuorumKeyShareIntent": {
       "type": "object",
       "properties": {
@@ -5592,6 +5732,24 @@
       },
       "required": ["signWith", "payload", "encoding", "hashFunction"]
     },
+    "v1SignRawPayloadResult": {
+      "type": "object",
+      "properties": {
+        "r": {
+          "type": "string",
+          "description": "Component of a cryptographic signature, meaning varies based on signing scheme."
+        },
+        "s": {
+          "type": "string",
+          "description": "Component of a cryptographic signature, meaning varies based on signing scheme."
+        },
+        "v": {
+          "type": "string",
+          "description": "Recovery ID for ECDSA signatures, \"00\" otherwise."
+        }
+      },
+      "required": ["r", "s", "v"]
+    },
     "v1SignRawPayloadsIntent": {
       "type": "object",
       "properties": {
@@ -5620,6 +5778,18 @@
         }
       },
       "required": ["signWith", "payloads", "encoding", "hashFunction"]
+    },
+    "v1SignRawPayloadsResult": {
+      "type": "object",
+      "properties": {
+        "signatures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1SignRawPayloadResult"
+          }
+        }
+      }
     },
     "v1SignTransactionIntent": {
       "type": "object",
@@ -6947,6 +7117,98 @@
         }
       },
       "required": ["caip19", "decimals"]
+    },
+    "v1UsageControlScope": {
+      "type": "object",
+      "properties": {
+        "user": {
+          "$ref": "#/definitions/v1UsageControlScopeUser",
+          "description": "Limits the scope of the usage control to particular Users."
+        },
+        "wallet": {
+          "$ref": "#/definitions/v1UsageControlScopeWallet",
+          "description": "Limits the scope of the usage control to particular Wallets."
+        },
+        "walletAccount": {
+          "$ref": "#/definitions/v1UsageControlScopeWalletAccount",
+          "description": "Limits the scope of the usage control to particular Wallet Accounts."
+        },
+        "activity": {
+          "$ref": "#/definitions/v1UsageControlScopeActivity",
+          "description": "Limits the scope of the usage control to particular Activity Types."
+        }
+      }
+    },
+    "v1UsageControlScopeActivity": {
+      "type": "object",
+      "properties": {
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of Activity Types for which the control will capture the usage. If empty, the control will apply to all supported Activity Types."
+        }
+      },
+      "required": ["types"]
+    },
+    "v1UsageControlScopeAggregation": {
+      "type": "string",
+      "enum": [
+        "USAGE_CONTROL_SCOPE_AGGREGATION_SHARED",
+        "USAGE_CONTROL_SCOPE_AGGREGATION_PER"
+      ]
+    },
+    "v1UsageControlScopeUser": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of User IDs for which the control will capture the usage. If empty, the control will apply to all Users."
+        },
+        "aggregation": {
+          "$ref": "#/definitions/v1UsageControlScopeAggregation",
+          "description": "Defines how the usage control is aggregated for the specified Users."
+        }
+      },
+      "required": ["ids"]
+    },
+    "v1UsageControlScopeWallet": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of Wallet IDs for which the control will capture the usage. If empty, the control will apply to all Wallets."
+        },
+        "aggregation": {
+          "$ref": "#/definitions/v1UsageControlScopeAggregation",
+          "description": "Defines how the usage control is aggregated for the specified Wallets."
+        }
+      },
+      "required": ["ids"]
+    },
+    "v1UsageControlScopeWalletAccount": {
+      "type": "object",
+      "properties": {
+        "addresses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of Wallet Account addresses for which the control will capture the usage. If empty, the control will apply to all Wallet Accounts."
+        },
+        "aggregation": {
+          "$ref": "#/definitions/v1UsageControlScopeAggregation",
+          "description": "Defines how the usage control is aggregated for the specified Wallet Accounts."
+        }
+      },
+      "required": ["addresses"]
     },
     "v1UserParams": {
       "type": "object",
