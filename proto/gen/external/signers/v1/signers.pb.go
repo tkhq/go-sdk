@@ -28,6 +28,7 @@ type ExternalSignerProof struct {
 	state         protoimpl.MessageState        `protogen:"open.v1"`
 	Payload       *ExternalSignerProofPayloadV1 `protobuf:"bytes,1,opt,name=payload,proto3" json:"payload,omitempty"`
 	Signature     *v1.Signature                 `protobuf:"bytes,2,opt,name=signature,proto3" json:"signature,omitempty"`
+	KeyRecord     *v1.Signature                 `protobuf:"bytes,3,opt,name=key_record,json=keyRecord,proto3,oneof" json:"key_record,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -72,6 +73,13 @@ func (x *ExternalSignerProof) GetPayload() *ExternalSignerProofPayloadV1 {
 func (x *ExternalSignerProof) GetSignature() *v1.Signature {
 	if x != nil {
 		return x.Signature
+	}
+	return nil
+}
+
+func (x *ExternalSignerProof) GetKeyRecord() *v1.Signature {
+	if x != nil {
+		return x.KeyRecord
 	}
 	return nil
 }
@@ -502,10 +510,13 @@ var File_external_signers_v1_signers_proto protoreflect.FileDescriptor
 
 const file_external_signers_v1_signers_proto_rawDesc = "" +
 	"\n" +
-	"!external/signers/v1/signers.proto\x12\x13external.signers.v1\x1a$immutable/activity/v1/activity.proto\x1a immutable/common/v1/common.proto\x1a immutable/models/v1/models.proto\"\xa2\x01\n" +
+	"!external/signers/v1/signers.proto\x12\x13external.signers.v1\x1a$immutable/activity/v1/activity.proto\x1a immutable/common/v1/common.proto\x1a immutable/models/v1/models.proto\"\xf5\x01\n" +
 	"\x13ExternalSignerProof\x12M\n" +
 	"\apayload\x18\x01 \x01(\v21.external.signers.v1.ExternalSignerProofPayloadV1B\x00R\apayload\x12<\n" +
-	"\tsignature\x18\x02 \x01(\v2\x1e.immutable.models.v1.SignatureR\tsignature\"\xdd\x03\n" +
+	"\tsignature\x18\x02 \x01(\v2\x1e.immutable.models.v1.SignatureR\tsignature\x12B\n" +
+	"\n" +
+	"key_record\x18\x03 \x01(\v2\x1e.immutable.models.v1.SignatureH\x00R\tkeyRecord\x88\x01\x01B\r\n" +
+	"\v_key_record\"\xdd\x03\n" +
 	"\x1cExternalSignerProofPayloadV1\x125\n" +
 	"\x06intent\x18\x01 \x01(\v2\x1d.immutable.activity.v1.IntentR\x06intent\x12\x1c\n" +
 	"\ttimestamp\x18\x02 \x01(\x04R\ttimestamp\x12/\n" +
@@ -567,18 +578,19 @@ var file_external_signers_v1_signers_proto_goTypes = []any{
 var file_external_signers_v1_signers_proto_depIdxs = []int32{
 	1,  // 0: external.signers.v1.ExternalSignerProof.payload:type_name -> external.signers.v1.ExternalSignerProofPayloadV1
 	7,  // 1: external.signers.v1.ExternalSignerProof.signature:type_name -> immutable.models.v1.Signature
-	8,  // 2: external.signers.v1.ExternalSignerProofPayloadV1.intent:type_name -> immutable.activity.v1.Intent
-	2,  // 3: external.signers.v1.ExternalSignerProofPayloadV1.eth_transaction:type_name -> external.signers.v1.ExternalSignerEthTransaction
-	3,  // 4: external.signers.v1.ExternalSignerProofPayloadV1.solana_transaction:type_name -> external.signers.v1.ExternalSignerSolanaTransaction
-	5,  // 5: external.signers.v1.ExternalSignerKeyRecord.external_signer_key_record_v1:type_name -> external.signers.v1.ExternalSignerKeyRecordV1
-	9,  // 6: external.signers.v1.ExternalSignerKeyRecordV1.curve:type_name -> immutable.common.v1.Curve
-	6,  // 7: external.signers.v1.ExternalSignerKeyRecordV1.addresses:type_name -> external.signers.v1.ExternalSignerKeyAddress
-	10, // 8: external.signers.v1.ExternalSignerKeyAddress.format:type_name -> immutable.common.v1.AddressFormat
-	9,  // [9:9] is the sub-list for method output_type
-	9,  // [9:9] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	7,  // 2: external.signers.v1.ExternalSignerProof.key_record:type_name -> immutable.models.v1.Signature
+	8,  // 3: external.signers.v1.ExternalSignerProofPayloadV1.intent:type_name -> immutable.activity.v1.Intent
+	2,  // 4: external.signers.v1.ExternalSignerProofPayloadV1.eth_transaction:type_name -> external.signers.v1.ExternalSignerEthTransaction
+	3,  // 5: external.signers.v1.ExternalSignerProofPayloadV1.solana_transaction:type_name -> external.signers.v1.ExternalSignerSolanaTransaction
+	5,  // 6: external.signers.v1.ExternalSignerKeyRecord.external_signer_key_record_v1:type_name -> external.signers.v1.ExternalSignerKeyRecordV1
+	9,  // 7: external.signers.v1.ExternalSignerKeyRecordV1.curve:type_name -> immutable.common.v1.Curve
+	6,  // 8: external.signers.v1.ExternalSignerKeyRecordV1.addresses:type_name -> external.signers.v1.ExternalSignerKeyAddress
+	10, // 9: external.signers.v1.ExternalSignerKeyAddress.format:type_name -> immutable.common.v1.AddressFormat
+	10, // [10:10] is the sub-list for method output_type
+	10, // [10:10] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_external_signers_v1_signers_proto_init() }
@@ -586,6 +598,7 @@ func file_external_signers_v1_signers_proto_init() {
 	if File_external_signers_v1_signers_proto != nil {
 		return
 	}
+	file_external_signers_v1_signers_proto_msgTypes[0].OneofWrappers = []any{}
 	file_external_signers_v1_signers_proto_msgTypes[4].OneofWrappers = []any{
 		(*ExternalSignerKeyRecord_ExternalSignerKeyRecordV1)(nil),
 	}

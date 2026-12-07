@@ -648,6 +648,13 @@ const (
 	UsageControlAggregationMethodCount UsageControlAggregationMethod = "USAGE_CONTROL_AGGREGATION_METHOD_COUNT"
 )
 
+type UsageControlScopeAggregation string
+
+const (
+	UsageControlScopeAggregationShared UsageControlScopeAggregation = "USAGE_CONTROL_SCOPE_AGGREGATION_SHARED"
+	UsageControlScopeAggregationPer    UsageControlScopeAggregation = "USAGE_CONTROL_SCOPE_AGGREGATION_PER"
+)
+
 type UsageType string
 
 const (
@@ -2001,6 +2008,8 @@ type CreateTVCQuorumKeyResult struct {
 }
 
 type CreateUsageControlIntent struct {
+	// Scope of the Usage Control. Defines the boundaries within which the Usage Control operates.
+	AppliesTo *UsageControlScope `json:"appliesTo,omitempty"`
 	// Aggregation expression that the Usage Control evaluates.
 	Budget UsageControlBudget `json:"budget"`
 	// Data source for the Usage Control.
@@ -3205,6 +3214,7 @@ type ExternalSignerETHTransaction struct {
 }
 
 type ExternalSignerProof struct {
+	KeyRecord *Signature `json:"keyRecord,omitempty"`
 	// ExternalSignerPayloadV1.
 	Payload   ExternalSignerProofPayloadV1 `json:"payload"`
 	Signature *Signature                   `json:"signature,omitempty"`
@@ -3526,7 +3536,7 @@ type GetExternalSignerTasksRequest struct {
 }
 
 type GetExternalSignerTasksResponse struct {
-	// List of external signer tasks.
+	// Tasks to sign. Only raw-signing tasks carry a key record.
 	Tasks []ExternalSignerProof `json:"tasks"`
 }
 
@@ -6614,8 +6624,10 @@ type TVCApp struct {
 	// region this TVC App is deployed in, e.g. us-east-1 or ap-southeast-1. Set at app creation.
 	Region string `json:"region"`
 	// Share Set (people who have a share of the Quorum Key)
-	ShareSet  TVCOperatorSet          `json:"shareSet"`
-	UpdatedAt ExternalDataV1Timestamp `json:"updatedAt"`
+	ShareSet TVCOperatorSet `json:"shareSet"`
+	// All possible shared static egress addresses for this TVC app's environment and region, if app has static IP enabled.
+	StaticEgressIps []string                `json:"staticEgressIps"`
+	UpdatedAt       ExternalDataV1Timestamp `json:"updatedAt"`
 }
 
 type TVCContainerSpec struct {
@@ -7213,6 +7225,43 @@ type UsageControlDataSourceChainAssetTransferDefinition struct {
 	Caip19 string `json:"caip19"`
 	// Integer between 0 and 32 (inclusive) that specifies the number of decimal places for the asset.
 	Decimals int64 `json:"decimals"`
+}
+
+type UsageControlScope struct {
+	// Limits the scope of the usage control to particular Activity Types.
+	Activity *UsageControlScopeActivity `json:"activity,omitempty"`
+	// Limits the scope of the usage control to particular Users.
+	User *UsageControlScopeUser `json:"user,omitempty"`
+	// Limits the scope of the usage control to particular Wallets.
+	Wallet *UsageControlScopeWallet `json:"wallet,omitempty"`
+	// Limits the scope of the usage control to particular Wallet Accounts.
+	WalletAccount *UsageControlScopeWalletAccount `json:"walletAccount,omitempty"`
+}
+
+type UsageControlScopeActivity struct {
+	// List of Activity Types for which the control will capture the usage. If empty, the control will apply to all supported Activity Types.
+	Types []string `json:"types"`
+}
+
+type UsageControlScopeUser struct {
+	// Defines how the usage control is aggregated for the specified Users.
+	Aggregation *UsageControlScopeAggregation `json:"aggregation,omitempty"`
+	// List of User IDs for which the control will capture the usage. If empty, the control will apply to all Users.
+	Ids []string `json:"ids"`
+}
+
+type UsageControlScopeWallet struct {
+	// Defines how the usage control is aggregated for the specified Wallets.
+	Aggregation *UsageControlScopeAggregation `json:"aggregation,omitempty"`
+	// List of Wallet IDs for which the control will capture the usage. If empty, the control will apply to all Wallets.
+	Ids []string `json:"ids"`
+}
+
+type UsageControlScopeWalletAccount struct {
+	// List of Wallet Account addresses for which the control will capture the usage. If empty, the control will apply to all Wallet Accounts.
+	Addresses []string `json:"addresses"`
+	// Defines how the usage control is aggregated for the specified Wallet Accounts.
+	Aggregation *UsageControlScopeAggregation `json:"aggregation,omitempty"`
 }
 
 type User struct {

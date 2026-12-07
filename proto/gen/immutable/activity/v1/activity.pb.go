@@ -29110,6 +29110,7 @@ type CreateUsageControlIntent struct {
 	DataSource    *v14.UsageControlDataSource `protobuf:"bytes,2,opt,name=data_source,json=dataSource,proto3" json:"data_source,omitempty"`
 	Budget        *v14.UsageControlBudget     `protobuf:"bytes,3,opt,name=budget,proto3" json:"budget,omitempty"`
 	Identifier    string                      `protobuf:"bytes,4,opt,name=identifier,proto3" json:"identifier,omitempty"`
+	AppliesTo     *v14.UsageControlScope      `protobuf:"bytes,5,opt,name=applies_to,json=appliesTo,proto3,oneof" json:"applies_to,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -29170,6 +29171,13 @@ func (x *CreateUsageControlIntent) GetIdentifier() string {
 		return x.Identifier
 	}
 	return ""
+}
+
+func (x *CreateUsageControlIntent) GetAppliesTo() *v14.UsageControlScope {
+	if x != nil {
+		return x.AppliesTo
+	}
+	return nil
 }
 
 type CreateUsageControlResult struct {
@@ -33906,7 +33914,7 @@ const file_immutable_activity_v1_activity_proto_rawDesc = "" +
 	"\x10encryption_suite\x18\x03 \x01(\x0e2-.immutable.models.v1.TransportEncryptionSuiteB\x00R\x0fencryptionSuite\x12H\n" +
 	"\x0frequest_context\x18\x04 \x03(\v2\x1d.immutable.models.v1.KeyValueB\x00R\x0erequestContext\"@\n" +
 	"\x13ExportSecretsResult\x12)\n" +
-	"\x0fsecret_payloads\x18\x01 \x03(\tB\x00R\x0esecretPayloads\"\xdf\x01\n" +
+	"\x0fsecret_payloads\x18\x01 \x03(\tB\x00R\x0esecretPayloads\"\xb9\x02\n" +
 	"\x18CreateUsageControlIntent\x12\x14\n" +
 	"\x04name\x18\x01 \x01(\tB\x00R\x04name\x12K\n" +
 	"\vdata_source\x18\x02 \x01(\v2(.external.data.v1.UsageControlDataSourceB\x00R\n" +
@@ -33914,7 +33922,10 @@ const file_immutable_activity_v1_activity_proto_rawDesc = "" +
 	"\x06budget\x18\x03 \x01(\v2$.external.data.v1.UsageControlBudgetB\x00R\x06budget\x12 \n" +
 	"\n" +
 	"identifier\x18\x04 \x01(\tB\x00R\n" +
-	"identifier\"F\n" +
+	"identifier\x12I\n" +
+	"\n" +
+	"applies_to\x18\x05 \x01(\v2#.external.data.v1.UsageControlScopeB\x00H\x00R\tappliesTo\x88\x01\x01B\r\n" +
+	"\v_applies_to\"F\n" +
 	"\x18CreateUsageControlResult\x12*\n" +
 	"\x10usage_control_id\x18\x01 \x01(\tB\x00R\x0eusageControlId\"I\n" +
 	"\x19DeleteUsageControlsIntent\x12,\n" +
@@ -34829,8 +34840,9 @@ var file_immutable_activity_v1_activity_proto_goTypes = []any{
 	(*v11.KeyValue)(nil),                              // 463: immutable.models.v1.KeyValue
 	(*v14.UsageControlDataSource)(nil),                // 464: external.data.v1.UsageControlDataSource
 	(*v14.UsageControlBudget)(nil),                    // 465: external.data.v1.UsageControlBudget
-	(v1.ClientSignatureScheme)(0),                     // 466: immutable.common.v1.ClientSignatureScheme
-	(v1.AuthenticationType)(0),                        // 467: immutable.common.v1.AuthenticationType
+	(*v14.UsageControlScope)(nil),                     // 466: external.data.v1.UsageControlScope
+	(v1.ClientSignatureScheme)(0),                     // 467: immutable.common.v1.ClientSignatureScheme
+	(v1.AuthenticationType)(0),                        // 468: immutable.common.v1.AuthenticationType
 }
 var file_immutable_activity_v1_activity_proto_depIdxs = []int32{
 	11,  // 0: immutable.activity.v1.Intent.create_organization_intent:type_name -> immutable.activity.v1.CreateOrganizationIntent
@@ -35391,24 +35403,25 @@ var file_immutable_activity_v1_activity_proto_depIdxs = []int32{
 	463, // 555: immutable.activity.v1.ExportSecretParams.request_context:type_name -> immutable.models.v1.KeyValue
 	464, // 556: immutable.activity.v1.CreateUsageControlIntent.data_source:type_name -> external.data.v1.UsageControlDataSource
 	465, // 557: immutable.activity.v1.CreateUsageControlIntent.budget:type_name -> external.data.v1.UsageControlBudget
-	466, // 558: immutable.activity.v1.ClientSignature.scheme:type_name -> immutable.common.v1.ClientSignatureScheme
-	400, // 559: immutable.activity.v1.RequiredAuthenticationMethodParams.any:type_name -> immutable.activity.v1.AuthenticationMethodParams
-	467, // 560: immutable.activity.v1.AuthenticationMethodParams.type:type_name -> immutable.common.v1.AuthenticationType
-	402, // 561: immutable.activity.v1.SparkKeyDerivation.identity:type_name -> immutable.activity.v1.SparkIdentityDerivation
-	403, // 562: immutable.activity.v1.SparkKeyDerivation.signing_leaf:type_name -> immutable.activity.v1.SparkSigningLeafDerivation
-	404, // 563: immutable.activity.v1.SparkKeyDerivation.deposit:type_name -> immutable.activity.v1.SparkDepositDerivation
-	405, // 564: immutable.activity.v1.SparkKeyDerivation.static_deposit:type_name -> immutable.activity.v1.SparkStaticDepositDerivation
-	406, // 565: immutable.activity.v1.SparkKeyDerivation.htlc_preimage:type_name -> immutable.activity.v1.SparkHtlcPreimageDerivation
-	416, // 566: immutable.activity.v1.SwapQuoteV2.estimated_charges:type_name -> immutable.activity.v1.SwapCharges
-	415, // 567: immutable.activity.v1.SwapQuoteV2.transactions:type_name -> immutable.activity.v1.SwapExecutionCall
-	414, // 568: immutable.activity.v1.CreateSwapQuoteResultV2.quotes:type_name -> immutable.activity.v1.SwapQuoteV2
-	419, // 569: immutable.activity.v1.ExecuteSwapIntentV4.bound_quote:type_name -> immutable.activity.v1.ExecuteSwapBoundQuote
-	420, // 570: immutable.activity.v1.ExecuteSwapIntentV4.market:type_name -> immutable.activity.v1.ExecuteSwapMarketTerms
-	571, // [571:571] is the sub-list for method output_type
-	571, // [571:571] is the sub-list for method input_type
-	571, // [571:571] is the sub-list for extension type_name
-	571, // [571:571] is the sub-list for extension extendee
-	0,   // [0:571] is the sub-list for field type_name
+	466, // 558: immutable.activity.v1.CreateUsageControlIntent.applies_to:type_name -> external.data.v1.UsageControlScope
+	467, // 559: immutable.activity.v1.ClientSignature.scheme:type_name -> immutable.common.v1.ClientSignatureScheme
+	400, // 560: immutable.activity.v1.RequiredAuthenticationMethodParams.any:type_name -> immutable.activity.v1.AuthenticationMethodParams
+	468, // 561: immutable.activity.v1.AuthenticationMethodParams.type:type_name -> immutable.common.v1.AuthenticationType
+	402, // 562: immutable.activity.v1.SparkKeyDerivation.identity:type_name -> immutable.activity.v1.SparkIdentityDerivation
+	403, // 563: immutable.activity.v1.SparkKeyDerivation.signing_leaf:type_name -> immutable.activity.v1.SparkSigningLeafDerivation
+	404, // 564: immutable.activity.v1.SparkKeyDerivation.deposit:type_name -> immutable.activity.v1.SparkDepositDerivation
+	405, // 565: immutable.activity.v1.SparkKeyDerivation.static_deposit:type_name -> immutable.activity.v1.SparkStaticDepositDerivation
+	406, // 566: immutable.activity.v1.SparkKeyDerivation.htlc_preimage:type_name -> immutable.activity.v1.SparkHtlcPreimageDerivation
+	416, // 567: immutable.activity.v1.SwapQuoteV2.estimated_charges:type_name -> immutable.activity.v1.SwapCharges
+	415, // 568: immutable.activity.v1.SwapQuoteV2.transactions:type_name -> immutable.activity.v1.SwapExecutionCall
+	414, // 569: immutable.activity.v1.CreateSwapQuoteResultV2.quotes:type_name -> immutable.activity.v1.SwapQuoteV2
+	419, // 570: immutable.activity.v1.ExecuteSwapIntentV4.bound_quote:type_name -> immutable.activity.v1.ExecuteSwapBoundQuote
+	420, // 571: immutable.activity.v1.ExecuteSwapIntentV4.market:type_name -> immutable.activity.v1.ExecuteSwapMarketTerms
+	572, // [572:572] is the sub-list for method output_type
+	572, // [572:572] is the sub-list for method input_type
+	572, // [572:572] is the sub-list for extension type_name
+	572, // [572:572] is the sub-list for extension extendee
+	0,   // [0:572] is the sub-list for field type_name
 }
 
 func init() { file_immutable_activity_v1_activity_proto_init() }
@@ -35895,6 +35908,7 @@ func file_immutable_activity_v1_activity_proto_init() {
 	file_immutable_activity_v1_activity_proto_msgTypes[355].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[361].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[375].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[382].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[396].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[397].OneofWrappers = []any{
 		(*SparkKeyDerivation_Identity)(nil),
