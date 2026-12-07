@@ -8505,6 +8505,11 @@ message CreateUsageControlIntent {
     (google.api.field_behavior) = REQUIRED,
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Identifier for the Usage Control. Policies reference it as `controls.<identifier>`. It must be unique within the Organization."}
   ];
+  // Scope of the Usage Control. Defines the boundaries within which the Usage Control operates.
+  optional external.data.v1.UsageControlScope applies_to = 5 [
+    (google.api.field_behavior) = OPTIONAL,
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Scope of the Usage Control. Defines the boundaries within which the Usage Control operates."}
+  ];
 }
 
 message CreateUsageControlResult {

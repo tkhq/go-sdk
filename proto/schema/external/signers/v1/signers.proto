@@ -17,6 +17,10 @@ message ExternalSignerProof {
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "ExternalSignerPayloadV1."}
   ];
   immutable.models.v1.Signature signature = 2;
+  // Populated at poll time for signing intents; not part of the Ump-signed payload.
+  // The daemon must check record org == proof org, record signer == self, and
+  // proof signWith is the record private key ID or one of its addresses.
+  optional immutable.models.v1.Signature key_record = 3;
 }
 
 message ExternalSignerProofPayloadV1 {
