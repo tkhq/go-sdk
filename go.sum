@@ -617,8 +617,8 @@ github.com/timakin/bodyclose v0.0.0-20260723120731-857993a2939c h1:d/FUP8GD4QiY/
 github.com/timakin/bodyclose v0.0.0-20260723120731-857993a2939c/go.mod h1:sDHLK7rb/59v/ZxZ7KtymgcoxuUMxjXq8gtu9VMOK8M=
 github.com/timonwong/loggercheck v0.12.0 h1:7Cb9XGLJZSWYNjgL459DIhpSiEHupD+MLQ6vaN2Pl3g=
 github.com/timonwong/loggercheck v0.12.0/go.mod h1:Wa6Y+SJHQR01mViZlLLY5GAZVOWOLNMbkXddMjFWQCs=
-github.com/tkhq/go-sdk/crypto v0.3.0 h1:Ty9z2AoOFLTSCbLh3TMqJIwyoC74+RzT3t5VvSCQxv8=
-github.com/tkhq/go-sdk/crypto v0.3.0/go.mod h1:HppPMXpRFBYyLxIcVDpQNeB4k0FiYbv4DzX+f4Z6Wks=
+github.com/tkhq/go-sdk/crypto v0.4.0 h1:rsyMeg3nroDoYwsHiWrVFgVIGvhv4cPiGOL4pVbgXCA=
+github.com/tkhq/go-sdk/crypto v0.4.0/go.mod h1:HppPMXpRFBYyLxIcVDpQNeB4k0FiYbv4DzX+f4Z6Wks=
 github.com/tkhq/go-sdk/encoding v0.2.0 h1:XwjWT96FR1L4bFd8YlPC4S7ZZrfpv4xUfrFFsybN/t8=
 github.com/tkhq/go-sdk/encoding v0.2.0/go.mod h1:KaRprd2ebFZms+VfzX3eODw/SAOqcxzjnjOcEBHgaZ8=
 github.com/tomarrell/wrapcheck/v2 v2.12.0 h1:H/qQ1aNWz/eeIhxKAFvkfIA+N7YDvq6TWVFL27Of9is=
