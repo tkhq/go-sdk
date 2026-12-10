@@ -21,6 +21,9 @@ const (
 	SchemeP256        = SignatureScheme("SIGNATURE_SCHEME_TK_API_P256")
 	SchemeSECP256K1   = SignatureScheme("SIGNATURE_SCHEME_TK_API_SECP256K1")
 	SchemeED25519     = SignatureScheme("SIGNATURE_SCHEME_TK_API_ED25519")
+	// SchemeExternalSignerP256 is a P-256 key whose stamps identify an external signer.
+	// Signing is identical to SchemeP256.
+	SchemeExternalSignerP256 = SignatureScheme("SIGNATURE_SCHEME_EXTERNAL_SIGNER_P256")
 
 	defaultSignatureScheme = SchemeP256
 )
@@ -103,7 +106,7 @@ func NewAPIKey(opts ...APIKeyOptionFunc) (*APIKey, error) {
 
 	// generate key pair data
 	switch apiKey.scheme {
-	case SchemeP256:
+	case SchemeP256, SchemeExternalSignerP256:
 		apiKey, err = newECDSAKey(apiKey.scheme)
 		if err != nil {
 			return nil, fmt.Errorf("failed to generate p256 key pair: %s", err)
@@ -132,9 +135,7 @@ func NewAPIKey(opts ...APIKeyOptionFunc) (*APIKey, error) {
 // FromTurnkeyPrivateKey takes a private key, derives a public key from it, and then returns the corresponding API key.
 func FromTurnkeyPrivateKey(encodedPrivateKey string, scheme SignatureScheme) (*APIKey, error) {
 	switch scheme {
-	case SchemeP256:
-		return fromECDSAKey(encodedPrivateKey, scheme)
-	case SchemeSECP256K1:
+	case SchemeP256, SchemeExternalSignerP256, SchemeSECP256K1:
 		return fromECDSAKey(encodedPrivateKey, scheme)
 	case SchemeED25519:
 		return fromED25519Key(encodedPrivateKey)
@@ -176,7 +177,7 @@ func (k APIKey) GetCurve() string {
 		return string(CurveSecp256k1)
 	case SchemeED25519:
 		return string(CurveEd25519)
-	case SchemeP256:
+	case SchemeP256, SchemeExternalSignerP256:
 		return string(CurveP256)
 	default:
 		return string(CurveP256)

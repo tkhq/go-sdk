@@ -10,6 +10,21 @@ const (
 	ExternalDataV1SignatureSchemeSignatureSchemeEphemeralKeyP256 ExternalDataV1SignatureScheme = "SIGNATURE_SCHEME_EPHEMERAL_KEY_P256"
 )
 
+type SignatureScheme string
+
+const (
+	SignatureSchemeTkApip256              SignatureScheme = "SIGNATURE_SCHEME_TK_API_P256"
+	SignatureSchemeTkWebauthn             SignatureScheme = "SIGNATURE_SCHEME_TK_WEBAUTHN"
+	SignatureSchemeTkQuorumP256           SignatureScheme = "SIGNATURE_SCHEME_TK_QUORUM_P256"
+	SignatureSchemeTkAPISecp256K1         SignatureScheme = "SIGNATURE_SCHEME_TK_API_SECP256K1"
+	SignatureSchemeTkAPIEd25519           SignatureScheme = "SIGNATURE_SCHEME_TK_API_ED25519"
+	SignatureSchemeTkAPISecp256K1Eip191   SignatureScheme = "SIGNATURE_SCHEME_TK_API_SECP256K1_EIP191"
+	SignatureSchemeTkAttestedP256         SignatureScheme = "SIGNATURE_SCHEME_TK_ATTESTED_P256"
+	SignatureSchemeTkQuorumP256SigningKey SignatureScheme = "SIGNATURE_SCHEME_TK_QUORUM_P256_SIGNING_KEY"
+	SignatureSchemeTkSignedBlobP256       SignatureScheme = "SIGNATURE_SCHEME_TK_SIGNED_BLOB_P256"
+	SignatureSchemeExternalSignerP256     SignatureScheme = "SIGNATURE_SCHEME_EXTERNAL_SIGNER_P256"
+)
+
 type AccessType string
 
 const (
@@ -223,6 +238,10 @@ const (
 	ActivityTypeDeleteNotificationDomains           ActivityType = "ACTIVITY_TYPE_DELETE_NOTIFICATION_DOMAINS"
 	ActivityTypeInitOAuth2Authenticate              ActivityType = "ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE"
 	ActivityTypeOAuth2AuthenticateV2                ActivityType = "ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2"
+	ActivityTypeCreateIPAllowlists                  ActivityType = "ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS"
+	ActivityTypeUpdateIPAllowlistRules              ActivityType = "ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES"
+	ActivityTypeSetIPAllowlistEnforcement           ActivityType = "ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT"
+	ActivityTypeDeleteIPAllowlists                  ActivityType = "ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS"
 )
 
 type AddressFormat string
@@ -587,20 +606,6 @@ const (
 	ProvisioningStatePending           ProvisioningState = "PROVISIONING_STATE_PENDING"
 	ProvisioningStateAwaitingProvision ProvisioningState = "PROVISIONING_STATE_AWAITING_PROVISION"
 	ProvisioningStateProvisioned       ProvisioningState = "PROVISIONING_STATE_PROVISIONED"
-)
-
-type SignatureScheme string
-
-const (
-	SignatureSchemeTkApip256              SignatureScheme = "SIGNATURE_SCHEME_TK_API_P256"
-	SignatureSchemeTkWebauthn             SignatureScheme = "SIGNATURE_SCHEME_TK_WEBAUTHN"
-	SignatureSchemeTkQuorumP256           SignatureScheme = "SIGNATURE_SCHEME_TK_QUORUM_P256"
-	SignatureSchemeTkAPISecp256K1         SignatureScheme = "SIGNATURE_SCHEME_TK_API_SECP256K1"
-	SignatureSchemeTkAPIEd25519           SignatureScheme = "SIGNATURE_SCHEME_TK_API_ED25519"
-	SignatureSchemeTkAPISecp256K1Eip191   SignatureScheme = "SIGNATURE_SCHEME_TK_API_SECP256K1_EIP191"
-	SignatureSchemeTkAttestedP256         SignatureScheme = "SIGNATURE_SCHEME_TK_ATTESTED_P256"
-	SignatureSchemeTkQuorumP256SigningKey SignatureScheme = "SIGNATURE_SCHEME_TK_QUORUM_P256_SIGNING_KEY"
-	SignatureSchemeTkSignedBlobP256       SignatureScheme = "SIGNATURE_SCHEME_TK_SIGNED_BLOB_P256"
 )
 
 type SmartContractInterfaceType string
@@ -1352,6 +1357,16 @@ type CreateInvitationsResult struct {
 	InvitationIds []string `json:"invitationIds"`
 }
 
+type CreateIPAllowlistsIntent struct {
+	// Policies to create.
+	Allowlists []IPAllowlistParams `json:"allowlists"`
+}
+
+type CreateIPAllowlistsResult struct {
+	// Identifiers of the created policies.
+	AllowlistIds []string `json:"allowlistIds"`
+}
+
 type CreateMfaPolicyIntent struct {
 	// A condition expression that evaluates to true or false, determining when this MFA policy applies.
 	Condition string `json:"condition"`
@@ -1521,6 +1536,8 @@ type CreatePrivateKeysResult struct {
 }
 
 type CreatePrivateKeysResultV2 struct {
+	// For keys created by an external signer, the encrypted private keys the signer returned, in the same order as private_keys, so the signer's operator can back them up. Empty for keys Turnkey creates.
+	ExternalSignerEncryptedPrivateKeys []ExternalSignerEncryptedPrivateKey `json:"externalSignerEncryptedPrivateKeys,omitempty"`
 	// A list of Private Key IDs and addresses.
 	PrivateKeys []PrivateKeyResult `json:"privateKeys"`
 }
@@ -2187,6 +2204,13 @@ type DeleteInvitationResult struct {
 	// Unique identifier for a given Invitation.
 	InvitationID string `json:"invitationId"`
 }
+
+type DeleteIPAllowlistsIntent struct {
+	// Policies to delete, with their CIDRs.
+	AllowlistIds []string `json:"allowlistIds"`
+}
+
+type DeleteIPAllowlistsResult map[string]any
 
 type DeleteMfaPolicyIntent struct {
 	// Unique identifier for a given MFA Policy.
@@ -3209,6 +3233,21 @@ type ExportWalletResult struct {
 	WalletID string `json:"walletId"`
 }
 
+type ExternalSignerCreatePrivateKeysResult struct {
+	KeyRecordSignatures []Signature `json:"keyRecordSignatures,omitempty"`
+}
+
+type ExternalSignerEncryptedPrivateKey struct {
+	// Unique identifier for the Private Key.
+	PrivateKeyID string `json:"privateKeyId"`
+	// The key record signed by the external signer, which holds the wrapping key ID and the wrapped private key. Verify it with the signer's public key before trusting the plain fields.
+	SignedKeyRecord Signature `json:"signedKeyRecord"`
+	// The private key, encrypted under the wrapping key, as the external signer encoded it.
+	WrappedPrivateKey string `json:"wrappedPrivateKey"`
+	// Identifier of the external signer's key that wraps the private key.
+	WrappingKeyID string `json:"wrappingKeyId"`
+}
+
 type ExternalSignerETHTransaction struct {
 	ConstructedTransaction *string `json:"constructedTransaction,omitempty"`
 }
@@ -3235,6 +3274,33 @@ type ExternalSignerSolanaTransaction struct {
 	ConstructedMessage *string `json:"constructedMessage,omitempty"`
 	FeePayer           *string `json:"feePayer,omitempty"`
 	RecentBlockhash    *string `json:"recentBlockhash,omitempty"`
+}
+
+type ExternalSignerTaskFailure struct {
+	Message    *string `json:"message,omitempty"`
+	ResultCode *int    `json:"resultCode,omitempty"`
+}
+
+type ExternalSignerTaskResult struct {
+	// ExternalSignerTaskResultPayloadV1.
+	Payload ExternalSignerTaskResultPayloadV1 `json:"payload"`
+	// External signer signature over the payload.
+	Signature Signature `json:"signature"`
+}
+
+type ExternalSignerTaskResultPayloadV1 struct {
+	ExternalSignerPubkey *string                    `json:"externalSignerPubkey,omitempty"`
+	Failure              *ExternalSignerTaskFailure `json:"failure,omitempty"`
+	OrganizationID       *string                    `json:"organizationId,omitempty"`
+	Success              *ExternalSignerTaskSuccess `json:"success,omitempty"`
+	TaskID               *string                    `json:"taskId,omitempty"`
+	Timestamp            *string                    `json:"timestamp,omitempty"`
+}
+
+type ExternalSignerTaskSuccess struct {
+	CreatePrivateKeys *ExternalSignerCreatePrivateKeysResult `json:"createPrivateKeys,omitempty"`
+	SignRawPayload    *SignRawPayloadResult                  `json:"signRawPayload,omitempty"`
+	SignRawPayloads   *SignRawPayloadsResult                 `json:"signRawPayloads,omitempty"`
 }
 
 type Feature struct {
@@ -3315,7 +3381,7 @@ type FiatRampAmount struct {
 }
 
 type AuthProxyGetAccountRequest struct {
-	// Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'NAME', 'USERNAME', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'PUBLIC_KEY', or 'WALLET_AUTH_TOKEN'
+	// Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'PUBLIC_KEY', or 'WALLET_AUTH_TOKEN'
 	FilterType string `json:"filterType"`
 	// The value of the filter to apply for the specified type. For example, a specific email or name string.
 	FilterValue string `json:"filterValue"`
@@ -4659,6 +4725,7 @@ type Intent struct {
 	CreateFiatOnRampSessionIntent             *CreateFiatOnRampSessionIntent             `json:"createFiatOnRampSessionIntent,omitempty"`
 	CreateFiatRampCredentialIntent            *CreateFiatRampCredentialIntent            `json:"createFiatRampCredentialIntent,omitempty"`
 	CreateInvitationsIntent                   *CreateInvitationsIntent                   `json:"createInvitationsIntent,omitempty"`
+	CreateIPAllowlistsIntent                  *CreateIPAllowlistsIntent                  `json:"createIpAllowlistsIntent,omitempty"`
 	CreateMfaPolicyIntent                     *CreateMfaPolicyIntent                     `json:"createMfaPolicyIntent,omitempty"`
 	CreateOAuth2CredentialIntent              *CreateOAuth2CredentialIntent              `json:"createOauth2CredentialIntent,omitempty"`
 	CreateOAuthProvidersIntent                *CreateOAuthProvidersIntent                `json:"createOauthProvidersIntent,omitempty"`
@@ -4709,6 +4776,7 @@ type Intent struct {
 	DeleteExternalSignerIntentV1              *DeleteExternalSignerIntentV1              `json:"deleteExternalSignerIntentV1,omitempty"`
 	DeleteFiatOnRampCredentialIntent          *DeleteFiatOnRampCredentialIntent          `json:"deleteFiatOnRampCredentialIntent,omitempty"`
 	DeleteInvitationIntent                    *DeleteInvitationIntent                    `json:"deleteInvitationIntent,omitempty"`
+	DeleteIPAllowlistsIntent                  *DeleteIPAllowlistsIntent                  `json:"deleteIpAllowlistsIntent,omitempty"`
 	DeleteMfaPolicyIntent                     *DeleteMfaPolicyIntent                     `json:"deleteMfaPolicyIntent,omitempty"`
 	DeleteNotificationDomainsIntent           *DeleteNotificationDomainsIntent           `json:"deleteNotificationDomainsIntent,omitempty"`
 	DeleteOAuth2CredentialIntent              *DeleteOAuth2CredentialIntent              `json:"deleteOauth2CredentialIntent,omitempty"`
@@ -4787,6 +4855,7 @@ type Intent struct {
 	RemoveIPAllowlistIntent                   *RemoveIPAllowlistIntent                   `json:"removeIpAllowlistIntent,omitempty"`
 	RemoveOrganizationFeatureIntent           *RemoveOrganizationFeatureIntent           `json:"removeOrganizationFeatureIntent,omitempty"`
 	RestoreTVCDeploymentIntent                *RestoreTVCDeploymentIntent                `json:"restoreTvcDeploymentIntent,omitempty"`
+	SetIPAllowlistEnforcementIntent           *SetIPAllowlistEnforcementIntent           `json:"setIpAllowlistEnforcementIntent,omitempty"`
 	SetIPAllowlistIntent                      *SetIPAllowlistIntent                      `json:"setIpAllowlistIntent,omitempty"`
 	SetOrganizationFeatureIntent              *SetOrganizationFeatureIntent              `json:"setOrganizationFeatureIntent,omitempty"`
 	SetPaymentMethodIntent                    *BillingSetPaymentMethodIntent             `json:"setPaymentMethodIntent,omitempty"`
@@ -4807,6 +4876,7 @@ type Intent struct {
 	UpdateAuthProxyConfigIntent               *UpdateAuthProxyConfigIntent               `json:"updateAuthProxyConfigIntent,omitempty"`
 	UpdateFiatOnRampCredentialIntent          *UpdateFiatOnRampCredentialIntent          `json:"updateFiatOnRampCredentialIntent,omitempty"`
 	UpdateFiatRampCredentialIntent            *UpdateFiatRampCredentialIntent            `json:"updateFiatRampCredentialIntent,omitempty"`
+	UpdateIPAllowlistRulesIntent              *UpdateIPAllowlistRulesIntent              `json:"updateIpAllowlistRulesIntent,omitempty"`
 	UpdateMfaPolicyIntent                     *UpdateMfaPolicyIntent                     `json:"updateMfaPolicyIntent,omitempty"`
 	UpdateOAuth2CredentialIntent              *UpdateOAuth2CredentialIntent              `json:"updateOauth2CredentialIntent,omitempty"`
 	UpdateOrganizationNameIntent              *UpdateOrganizationNameIntent              `json:"updateOrganizationNameIntent,omitempty"`
@@ -4864,6 +4934,17 @@ type IPAllowlistIntentRule struct {
 	Cidr string `json:"cidr"`
 	// Optional human-readable label for this rule (e.g., 'Office VPN').
 	Label *string `json:"label,omitempty"`
+}
+
+type IPAllowlistParams struct {
+	// An organization policy applies to that organization only. An API key policy applies to the organization family.
+	AllowlistType string `json:"allowlistType"`
+	// Whether the policy is enforced.
+	Enforced bool `json:"enforced"`
+	// Set for an API key policy. Absent for an organization policy.
+	PublicKey *string `json:"publicKey,omitempty"`
+	// CIDRs for this policy.
+	Rules []IPAllowlistIntentRule `json:"rules"`
 }
 
 type IPAllowlistRule struct {
@@ -5424,6 +5505,20 @@ type Policy struct {
 	UpdatedAt ExternalDataV1Timestamp `json:"updatedAt"`
 }
 
+type PostExternalSignerTaskResultRequest struct {
+	// Unique identifier for a given organization.
+	OrganizationID string `json:"organizationId"`
+	// Signed result of the external signer task.
+	Result ExternalSignerTaskResult `json:"result"`
+}
+
+type PostExternalSignerTaskResultResponse struct {
+	// Unique identifier of the activity the task belongs to.
+	ActivityID string `json:"activityId"`
+	// Unique identifier of the finalized task.
+	TaskID string `json:"taskId"`
+}
+
 type PostTVCQuorumKeyShareIntent struct {
 	// Unique identifier of the TVC deployment receiving quorum key share
 	DeploymentID string `json:"deploymentId"`
@@ -5587,6 +5682,7 @@ type Result struct {
 	CreateFiatOnRampSessionResult             *CreateFiatOnRampSessionResult             `json:"createFiatOnRampSessionResult,omitempty"`
 	CreateFiatRampCredentialResult            *CreateFiatRampCredentialResult            `json:"createFiatRampCredentialResult,omitempty"`
 	CreateInvitationsResult                   *CreateInvitationsResult                   `json:"createInvitationsResult,omitempty"`
+	CreateIPAllowlistsResult                  *CreateIPAllowlistsResult                  `json:"createIpAllowlistsResult,omitempty"`
 	CreateMfaPolicyResult                     *CreateMfaPolicyResult                     `json:"createMfaPolicyResult,omitempty"`
 	CreateOAuth2CredentialResult              *CreateOAuth2CredentialResult              `json:"createOauth2CredentialResult,omitempty"`
 	CreateOAuthProvidersResult                *CreateOAuthProvidersResult                `json:"createOauthProvidersResult,omitempty"`
@@ -5629,6 +5725,7 @@ type Result struct {
 	DeleteExternalSignerResultV1              *DeleteExternalSignerResultV1              `json:"deleteExternalSignerResultV1,omitempty"`
 	DeleteFiatOnRampCredentialResult          *DeleteFiatOnRampCredentialResult          `json:"deleteFiatOnRampCredentialResult,omitempty"`
 	DeleteInvitationResult                    *DeleteInvitationResult                    `json:"deleteInvitationResult,omitempty"`
+	DeleteIPAllowlistsResult                  *DeleteIPAllowlistsResult                  `json:"deleteIpAllowlistsResult,omitempty"`
 	DeleteMfaPolicyResult                     *DeleteMfaPolicyResult                     `json:"deleteMfaPolicyResult,omitempty"`
 	DeleteNotificationDomainsResult           *DeleteNotificationDomainsResult           `json:"deleteNotificationDomainsResult,omitempty"`
 	DeleteOAuth2CredentialResult              *DeleteOAuth2CredentialResult              `json:"deleteOauth2CredentialResult,omitempty"`
@@ -5696,6 +5793,7 @@ type Result struct {
 	RemoveIPAllowlistResult                   *RemoveIPAllowlistResult                   `json:"removeIpAllowlistResult,omitempty"`
 	RemoveOrganizationFeatureResult           *RemoveOrganizationFeatureResult           `json:"removeOrganizationFeatureResult,omitempty"`
 	RestoreTVCDeploymentResult                *RestoreTVCDeploymentResult                `json:"restoreTvcDeploymentResult,omitempty"`
+	SetIPAllowlistEnforcementResult           *SetIPAllowlistEnforcementResult           `json:"setIpAllowlistEnforcementResult,omitempty"`
 	SetIPAllowlistResult                      *SetIPAllowlistResult                      `json:"setIpAllowlistResult,omitempty"`
 	SetOrganizationFeatureResult              *SetOrganizationFeatureResult              `json:"setOrganizationFeatureResult,omitempty"`
 	SetPaymentMethodResult                    *BillingSetPaymentMethodResult             `json:"setPaymentMethodResult,omitempty"`
@@ -5713,6 +5811,7 @@ type Result struct {
 	UpdateAuthProxyConfigResult               *UpdateAuthProxyConfigResult               `json:"updateAuthProxyConfigResult,omitempty"`
 	UpdateFiatOnRampCredentialResult          *UpdateFiatOnRampCredentialResult          `json:"updateFiatOnRampCredentialResult,omitempty"`
 	UpdateFiatRampCredentialResult            *UpdateFiatRampCredentialResult            `json:"updateFiatRampCredentialResult,omitempty"`
+	UpdateIPAllowlistRulesResult              *UpdateIPAllowlistRulesResult              `json:"updateIpAllowlistRulesResult,omitempty"`
 	UpdateMfaPolicyResult                     *UpdateMfaPolicyResult                     `json:"updateMfaPolicyResult,omitempty"`
 	UpdateOAuth2CredentialResult              *UpdateOAuth2CredentialResult              `json:"updateOauth2CredentialResult,omitempty"`
 	UpdateOrganizationNameResult              *UpdateOrganizationNameResult              `json:"updateOrganizationNameResult,omitempty"`
@@ -5874,6 +5973,15 @@ type SessionProfile struct {
 	SessionProfileName string                  `json:"sessionProfileName"`
 	UpdatedAt          ExternalDataV1Timestamp `json:"updatedAt"`
 }
+
+type SetIPAllowlistEnforcementIntent struct {
+	// Policy to update.
+	AllowlistID string `json:"allowlistId"`
+	// Whether the policy is enforced.
+	Enforced bool `json:"enforced"`
+}
+
+type SetIPAllowlistEnforcementResult map[string]any
 
 type SetIPAllowlistIntent struct {
 	// Whether the IP allowlist is enabled. Only meaningful for organization-level allowlists. Omit for API key-level allowlists.
@@ -6878,6 +6986,17 @@ type UpdateFiatRampCredentialResult struct {
 	CredentialID string `json:"credentialId"`
 }
 
+type UpdateIPAllowlistRulesIntent struct {
+	// CIDRs to add. May be empty.
+	AddRules []IPAllowlistIntentRule `json:"addRules"`
+	// Policy to update.
+	AllowlistID string `json:"allowlistId"`
+	// CIDRs to remove. May be empty.
+	RemoveRules []string `json:"removeRules"`
+}
+
+type UpdateIPAllowlistRulesResult map[string]any
+
 type UpdateMfaPolicyIntent struct {
 	// A condition expression that evaluates to true or false, determining when this MFA policy applies.
 	Condition *string `json:"condition,omitempty"`
@@ -7781,6 +7900,22 @@ type CreateFiatRampCredentialResponse struct {
 	CreateFiatRampCredentialResult
 }
 
+type CreateIPAllowlistsRequest struct {
+	// OrganizationID defaults to the client's organization ID. Override only when targeting a sub-organization.
+	OrganizationID string `json:"organizationId,omitempty"`
+	// TimestampMs is set automatically to the current time. Override only if you need a specific timestamp.
+	TimestampMs string `json:"timestampMs,omitempty"`
+	// Policies to create.
+	Allowlists []IPAllowlistParams `json:"allowlists"`
+}
+
+func (CreateIPAllowlistsRequest) ActivityType() string { return "ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS" }
+
+type CreateIPAllowlistsResponse struct {
+	Activity Activity `json:"activity"`
+	CreateIPAllowlistsResult
+}
+
 type CreateInvitationsRequest struct {
 	// OrganizationID defaults to the client's organization ID. Override only when targeting a sub-organization.
 	OrganizationID string `json:"organizationId,omitempty"`
@@ -8436,6 +8571,22 @@ func (DeleteFiatOnRampCredentialRequest) ActivityType() string {
 type DeleteFiatOnRampCredentialResponse struct {
 	Activity Activity `json:"activity"`
 	DeleteFiatOnRampCredentialResult
+}
+
+type DeleteIPAllowlistsRequest struct {
+	// OrganizationID defaults to the client's organization ID. Override only when targeting a sub-organization.
+	OrganizationID string `json:"organizationId,omitempty"`
+	// TimestampMs is set automatically to the current time. Override only if you need a specific timestamp.
+	TimestampMs string `json:"timestampMs,omitempty"`
+	// Policies to delete, with their CIDRs.
+	AllowlistIds []string `json:"allowlistIds"`
+}
+
+func (DeleteIPAllowlistsRequest) ActivityType() string { return "ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS" }
+
+type DeleteIPAllowlistsResponse struct {
+	Activity Activity `json:"activity"`
+	DeleteIPAllowlistsResult
 }
 
 type DeleteInvitationRequest struct {
@@ -9657,6 +9808,26 @@ type SetIPAllowlistResponse struct {
 	SetIPAllowlistResult
 }
 
+type SetIPAllowlistEnforcementRequest struct {
+	// OrganizationID defaults to the client's organization ID. Override only when targeting a sub-organization.
+	OrganizationID string `json:"organizationId,omitempty"`
+	// TimestampMs is set automatically to the current time. Override only if you need a specific timestamp.
+	TimestampMs string `json:"timestampMs,omitempty"`
+	// Policy to update.
+	AllowlistID string `json:"allowlistId"`
+	// Whether the policy is enforced.
+	Enforced bool `json:"enforced"`
+}
+
+func (SetIPAllowlistEnforcementRequest) ActivityType() string {
+	return "ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT"
+}
+
+type SetIPAllowlistEnforcementResponse struct {
+	Activity Activity `json:"activity"`
+	SetIPAllowlistEnforcementResult
+}
+
 type SetOrganizationFeatureRequest struct {
 	// OrganizationID defaults to the client's organization ID. Override only when targeting a sub-organization.
 	OrganizationID string `json:"organizationId,omitempty"`
@@ -9922,6 +10093,28 @@ func (UpdateFiatRampCredentialRequest) ActivityType() string {
 type UpdateFiatRampCredentialResponse struct {
 	Activity Activity `json:"activity"`
 	UpdateFiatRampCredentialResult
+}
+
+type UpdateIPAllowlistRulesRequest struct {
+	// OrganizationID defaults to the client's organization ID. Override only when targeting a sub-organization.
+	OrganizationID string `json:"organizationId,omitempty"`
+	// TimestampMs is set automatically to the current time. Override only if you need a specific timestamp.
+	TimestampMs string `json:"timestampMs,omitempty"`
+	// CIDRs to add. May be empty.
+	AddRules []IPAllowlistIntentRule `json:"addRules"`
+	// Policy to update.
+	AllowlistID string `json:"allowlistId"`
+	// CIDRs to remove. May be empty.
+	RemoveRules []string `json:"removeRules"`
+}
+
+func (UpdateIPAllowlistRulesRequest) ActivityType() string {
+	return "ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES"
+}
+
+type UpdateIPAllowlistRulesResponse struct {
+	Activity Activity `json:"activity"`
+	UpdateIPAllowlistRulesResult
 }
 
 type UpdateMfaPolicyRequest struct {

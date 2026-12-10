@@ -222,6 +222,10 @@ const (
 	ActivityType_ACTIVITY_TYPE_DELETE_NOTIFICATION_DOMAINS              ActivityType = 190
 	ActivityType_ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE                 ActivityType = 191
 	ActivityType_ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2                   ActivityType = 192
+	ActivityType_ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS                     ActivityType = 193
+	ActivityType_ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES                ActivityType = 194
+	ActivityType_ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT             ActivityType = 195
+	ActivityType_ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS                     ActivityType = 196
 )
 
 // Enum value maps for ActivityType.
@@ -418,6 +422,10 @@ var (
 		190: "ACTIVITY_TYPE_DELETE_NOTIFICATION_DOMAINS",
 		191: "ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE",
 		192: "ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2",
+		193: "ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS",
+		194: "ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES",
+		195: "ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT",
+		196: "ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS",
 	}
 	ActivityType_value = map[string]int32{
 		"ACTIVITY_TYPE_UNSPECIFIED":                              0,
@@ -611,6 +619,10 @@ var (
 		"ACTIVITY_TYPE_DELETE_NOTIFICATION_DOMAINS":              190,
 		"ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE":                 191,
 		"ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2":                   192,
+		"ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS":                     193,
+		"ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES":                194,
+		"ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT":             195,
+		"ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS":                     196,
 	}
 )
 
@@ -1003,6 +1015,10 @@ type Intent struct {
 	//	*Intent_DeleteNotificationDomainsIntent
 	//	*Intent_InitOauth2AuthenticateIntent
 	//	*Intent_Oauth2AuthenticateIntentV2
+	//	*Intent_CreateIpAllowlistsIntent
+	//	*Intent_UpdateIpAllowlistRulesIntent
+	//	*Intent_SetIpAllowlistEnforcementIntent
+	//	*Intent_DeleteIpAllowlistsIntent
 	Inner         isIntent_Inner `protobuf_oneof:"inner"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2755,6 +2771,42 @@ func (x *Intent) GetOauth2AuthenticateIntentV2() *Oauth2AuthenticateIntentV2 {
 	return nil
 }
 
+func (x *Intent) GetCreateIpAllowlistsIntent() *CreateIpAllowlistsIntent {
+	if x != nil {
+		if x, ok := x.Inner.(*Intent_CreateIpAllowlistsIntent); ok {
+			return x.CreateIpAllowlistsIntent
+		}
+	}
+	return nil
+}
+
+func (x *Intent) GetUpdateIpAllowlistRulesIntent() *UpdateIpAllowlistRulesIntent {
+	if x != nil {
+		if x, ok := x.Inner.(*Intent_UpdateIpAllowlistRulesIntent); ok {
+			return x.UpdateIpAllowlistRulesIntent
+		}
+	}
+	return nil
+}
+
+func (x *Intent) GetSetIpAllowlistEnforcementIntent() *SetIpAllowlistEnforcementIntent {
+	if x != nil {
+		if x, ok := x.Inner.(*Intent_SetIpAllowlistEnforcementIntent); ok {
+			return x.SetIpAllowlistEnforcementIntent
+		}
+	}
+	return nil
+}
+
+func (x *Intent) GetDeleteIpAllowlistsIntent() *DeleteIpAllowlistsIntent {
+	if x != nil {
+		if x, ok := x.Inner.(*Intent_DeleteIpAllowlistsIntent); ok {
+			return x.DeleteIpAllowlistsIntent
+		}
+	}
+	return nil
+}
+
 type isIntent_Inner interface {
 	isIntent_Inner()
 }
@@ -3519,6 +3571,22 @@ type Intent_Oauth2AuthenticateIntentV2 struct {
 	Oauth2AuthenticateIntentV2 *Oauth2AuthenticateIntentV2 `protobuf:"bytes,193,opt,name=oauth2_authenticate_intent_v2,json=oauth2AuthenticateIntentV2,proto3,oneof"`
 }
 
+type Intent_CreateIpAllowlistsIntent struct {
+	CreateIpAllowlistsIntent *CreateIpAllowlistsIntent `protobuf:"bytes,194,opt,name=create_ip_allowlists_intent,json=createIpAllowlistsIntent,proto3,oneof"`
+}
+
+type Intent_UpdateIpAllowlistRulesIntent struct {
+	UpdateIpAllowlistRulesIntent *UpdateIpAllowlistRulesIntent `protobuf:"bytes,195,opt,name=update_ip_allowlist_rules_intent,json=updateIpAllowlistRulesIntent,proto3,oneof"`
+}
+
+type Intent_SetIpAllowlistEnforcementIntent struct {
+	SetIpAllowlistEnforcementIntent *SetIpAllowlistEnforcementIntent `protobuf:"bytes,196,opt,name=set_ip_allowlist_enforcement_intent,json=setIpAllowlistEnforcementIntent,proto3,oneof"`
+}
+
+type Intent_DeleteIpAllowlistsIntent struct {
+	DeleteIpAllowlistsIntent *DeleteIpAllowlistsIntent `protobuf:"bytes,197,opt,name=delete_ip_allowlists_intent,json=deleteIpAllowlistsIntent,proto3,oneof"`
+}
+
 func (*Intent_CreateOrganizationIntent) isIntent_Inner() {}
 
 func (*Intent_CreateAuthenticatorsIntent) isIntent_Inner() {}
@@ -3898,6 +3966,14 @@ func (*Intent_DeleteNotificationDomainsIntent) isIntent_Inner() {}
 func (*Intent_InitOauth2AuthenticateIntent) isIntent_Inner() {}
 
 func (*Intent_Oauth2AuthenticateIntentV2) isIntent_Inner() {}
+
+func (*Intent_CreateIpAllowlistsIntent) isIntent_Inner() {}
+
+func (*Intent_UpdateIpAllowlistRulesIntent) isIntent_Inner() {}
+
+func (*Intent_SetIpAllowlistEnforcementIntent) isIntent_Inner() {}
+
+func (*Intent_DeleteIpAllowlistsIntent) isIntent_Inner() {}
 
 type UpdateAuthProxyConfigIntent struct {
 	state                                     protoimpl.MessageState    `protogen:"open.v1"`
@@ -15934,6 +16010,10 @@ type Result struct {
 	//	*Result_AddNotificationDomainsResult
 	//	*Result_DeleteNotificationDomainsResult
 	//	*Result_InitOauth2AuthenticateResult
+	//	*Result_CreateIpAllowlistsResult
+	//	*Result_UpdateIpAllowlistRulesResult
+	//	*Result_SetIpAllowlistEnforcementResult
+	//	*Result_DeleteIpAllowlistsResult
 	Inner         isResult_Inner `protobuf_oneof:"inner"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -17443,6 +17523,42 @@ func (x *Result) GetInitOauth2AuthenticateResult() *InitOauth2AuthenticateResult
 	return nil
 }
 
+func (x *Result) GetCreateIpAllowlistsResult() *CreateIpAllowlistsResult {
+	if x != nil {
+		if x, ok := x.Inner.(*Result_CreateIpAllowlistsResult); ok {
+			return x.CreateIpAllowlistsResult
+		}
+	}
+	return nil
+}
+
+func (x *Result) GetUpdateIpAllowlistRulesResult() *UpdateIpAllowlistRulesResult {
+	if x != nil {
+		if x, ok := x.Inner.(*Result_UpdateIpAllowlistRulesResult); ok {
+			return x.UpdateIpAllowlistRulesResult
+		}
+	}
+	return nil
+}
+
+func (x *Result) GetSetIpAllowlistEnforcementResult() *SetIpAllowlistEnforcementResult {
+	if x != nil {
+		if x, ok := x.Inner.(*Result_SetIpAllowlistEnforcementResult); ok {
+			return x.SetIpAllowlistEnforcementResult
+		}
+	}
+	return nil
+}
+
+func (x *Result) GetDeleteIpAllowlistsResult() *DeleteIpAllowlistsResult {
+	if x != nil {
+		if x, ok := x.Inner.(*Result_DeleteIpAllowlistsResult); ok {
+			return x.DeleteIpAllowlistsResult
+		}
+	}
+	return nil
+}
+
 type isResult_Inner interface {
 	isResult_Inner()
 }
@@ -18099,6 +18215,22 @@ type Result_InitOauth2AuthenticateResult struct {
 	InitOauth2AuthenticateResult *InitOauth2AuthenticateResult `protobuf:"bytes,168,opt,name=init_oauth2_authenticate_result,json=initOauth2AuthenticateResult,proto3,oneof"`
 }
 
+type Result_CreateIpAllowlistsResult struct {
+	CreateIpAllowlistsResult *CreateIpAllowlistsResult `protobuf:"bytes,169,opt,name=create_ip_allowlists_result,json=createIpAllowlistsResult,proto3,oneof"`
+}
+
+type Result_UpdateIpAllowlistRulesResult struct {
+	UpdateIpAllowlistRulesResult *UpdateIpAllowlistRulesResult `protobuf:"bytes,170,opt,name=update_ip_allowlist_rules_result,json=updateIpAllowlistRulesResult,proto3,oneof"`
+}
+
+type Result_SetIpAllowlistEnforcementResult struct {
+	SetIpAllowlistEnforcementResult *SetIpAllowlistEnforcementResult `protobuf:"bytes,171,opt,name=set_ip_allowlist_enforcement_result,json=setIpAllowlistEnforcementResult,proto3,oneof"`
+}
+
+type Result_DeleteIpAllowlistsResult struct {
+	DeleteIpAllowlistsResult *DeleteIpAllowlistsResult `protobuf:"bytes,172,opt,name=delete_ip_allowlists_result,json=deleteIpAllowlistsResult,proto3,oneof"`
+}
+
 func (*Result_CreateOrganizationResult) isResult_Inner() {}
 
 func (*Result_CreateAuthenticatorsResult) isResult_Inner() {}
@@ -18424,6 +18556,14 @@ func (*Result_AddNotificationDomainsResult) isResult_Inner() {}
 func (*Result_DeleteNotificationDomainsResult) isResult_Inner() {}
 
 func (*Result_InitOauth2AuthenticateResult) isResult_Inner() {}
+
+func (*Result_CreateIpAllowlistsResult) isResult_Inner() {}
+
+func (*Result_UpdateIpAllowlistRulesResult) isResult_Inner() {}
+
+func (*Result_SetIpAllowlistEnforcementResult) isResult_Inner() {}
+
+func (*Result_DeleteIpAllowlistsResult) isResult_Inner() {}
 
 type UpsertGasUsageConfigResult struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
@@ -19366,10 +19506,11 @@ func (x *CreatePrivateKeysResult) GetPrivateKeyIds() []string {
 }
 
 type CreatePrivateKeysResultV2 struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PrivateKeys   []*PrivateKeyResult    `protobuf:"bytes,1,rep,name=private_keys,json=privateKeys,proto3" json:"private_keys,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                              protoimpl.MessageState               `protogen:"open.v1"`
+	PrivateKeys                        []*PrivateKeyResult                  `protobuf:"bytes,1,rep,name=private_keys,json=privateKeys,proto3" json:"private_keys,omitempty"`
+	ExternalSignerEncryptedPrivateKeys []*ExternalSignerEncryptedPrivateKey `protobuf:"bytes,2,rep,name=external_signer_encrypted_private_keys,json=externalSignerEncryptedPrivateKeys,proto3" json:"external_signer_encrypted_private_keys,omitempty"`
+	unknownFields                      protoimpl.UnknownFields
+	sizeCache                          protoimpl.SizeCache
 }
 
 func (x *CreatePrivateKeysResultV2) Reset() {
@@ -19409,6 +19550,81 @@ func (x *CreatePrivateKeysResultV2) GetPrivateKeys() []*PrivateKeyResult {
 	return nil
 }
 
+func (x *CreatePrivateKeysResultV2) GetExternalSignerEncryptedPrivateKeys() []*ExternalSignerEncryptedPrivateKey {
+	if x != nil {
+		return x.ExternalSignerEncryptedPrivateKeys
+	}
+	return nil
+}
+
+type ExternalSignerEncryptedPrivateKey struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	PrivateKeyId      string                 `protobuf:"bytes,1,opt,name=private_key_id,json=privateKeyId,proto3" json:"private_key_id,omitempty"`
+	WrappingKeyId     string                 `protobuf:"bytes,2,opt,name=wrapping_key_id,json=wrappingKeyId,proto3" json:"wrapping_key_id,omitempty"`
+	WrappedPrivateKey string                 `protobuf:"bytes,3,opt,name=wrapped_private_key,json=wrappedPrivateKey,proto3" json:"wrapped_private_key,omitempty"`
+	SignedKeyRecord   *v11.Signature         `protobuf:"bytes,4,opt,name=signed_key_record,json=signedKeyRecord,proto3" json:"signed_key_record,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ExternalSignerEncryptedPrivateKey) Reset() {
+	*x = ExternalSignerEncryptedPrivateKey{}
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[200]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExternalSignerEncryptedPrivateKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExternalSignerEncryptedPrivateKey) ProtoMessage() {}
+
+func (x *ExternalSignerEncryptedPrivateKey) ProtoReflect() protoreflect.Message {
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[200]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExternalSignerEncryptedPrivateKey.ProtoReflect.Descriptor instead.
+func (*ExternalSignerEncryptedPrivateKey) Descriptor() ([]byte, []int) {
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{200}
+}
+
+func (x *ExternalSignerEncryptedPrivateKey) GetPrivateKeyId() string {
+	if x != nil {
+		return x.PrivateKeyId
+	}
+	return ""
+}
+
+func (x *ExternalSignerEncryptedPrivateKey) GetWrappingKeyId() string {
+	if x != nil {
+		return x.WrappingKeyId
+	}
+	return ""
+}
+
+func (x *ExternalSignerEncryptedPrivateKey) GetWrappedPrivateKey() string {
+	if x != nil {
+		return x.WrappedPrivateKey
+	}
+	return ""
+}
+
+func (x *ExternalSignerEncryptedPrivateKey) GetSignedKeyRecord() *v11.Signature {
+	if x != nil {
+		return x.SignedKeyRecord
+	}
+	return nil
+}
+
 type PrivateKeyResult struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PrivateKeyId  string                 `protobuf:"bytes,1,opt,name=private_key_id,json=privateKeyId,proto3" json:"private_key_id,omitempty"`
@@ -19419,7 +19635,7 @@ type PrivateKeyResult struct {
 
 func (x *PrivateKeyResult) Reset() {
 	*x = PrivateKeyResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[200]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19431,7 +19647,7 @@ func (x *PrivateKeyResult) String() string {
 func (*PrivateKeyResult) ProtoMessage() {}
 
 func (x *PrivateKeyResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[200]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19444,7 +19660,7 @@ func (x *PrivateKeyResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrivateKeyResult.ProtoReflect.Descriptor instead.
 func (*PrivateKeyResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{200}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{201}
 }
 
 func (x *PrivateKeyResult) GetPrivateKeyId() string {
@@ -19471,7 +19687,7 @@ type Address struct {
 
 func (x *Address) Reset() {
 	*x = Address{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[201]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19483,7 +19699,7 @@ func (x *Address) String() string {
 func (*Address) ProtoMessage() {}
 
 func (x *Address) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[201]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19496,7 +19712,7 @@ func (x *Address) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Address.ProtoReflect.Descriptor instead.
 func (*Address) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{201}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{202}
 }
 
 func (x *Address) GetFormat() v1.AddressFormat {
@@ -19524,7 +19740,7 @@ type SignRawPayloadResult struct {
 
 func (x *SignRawPayloadResult) Reset() {
 	*x = SignRawPayloadResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[202]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19536,7 +19752,7 @@ func (x *SignRawPayloadResult) String() string {
 func (*SignRawPayloadResult) ProtoMessage() {}
 
 func (x *SignRawPayloadResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[202]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19549,7 +19765,7 @@ func (x *SignRawPayloadResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignRawPayloadResult.ProtoReflect.Descriptor instead.
 func (*SignRawPayloadResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{202}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{203}
 }
 
 func (x *SignRawPayloadResult) GetR() string {
@@ -19582,7 +19798,7 @@ type SignRawPayloadsResult struct {
 
 func (x *SignRawPayloadsResult) Reset() {
 	*x = SignRawPayloadsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[203]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19594,7 +19810,7 @@ func (x *SignRawPayloadsResult) String() string {
 func (*SignRawPayloadsResult) ProtoMessage() {}
 
 func (x *SignRawPayloadsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[203]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19607,7 +19823,7 @@ func (x *SignRawPayloadsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignRawPayloadsResult.ProtoReflect.Descriptor instead.
 func (*SignRawPayloadsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{203}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{204}
 }
 
 func (x *SignRawPayloadsResult) GetSignatures() []*SignRawPayloadResult {
@@ -19627,7 +19843,7 @@ type CreateWalletResult struct {
 
 func (x *CreateWalletResult) Reset() {
 	*x = CreateWalletResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[204]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19639,7 +19855,7 @@ func (x *CreateWalletResult) String() string {
 func (*CreateWalletResult) ProtoMessage() {}
 
 func (x *CreateWalletResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[204]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19652,7 +19868,7 @@ func (x *CreateWalletResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateWalletResult.ProtoReflect.Descriptor instead.
 func (*CreateWalletResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{204}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{205}
 }
 
 func (x *CreateWalletResult) GetWalletId() string {
@@ -19678,7 +19894,7 @@ type CreateWalletAccountsResult struct {
 
 func (x *CreateWalletAccountsResult) Reset() {
 	*x = CreateWalletAccountsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[205]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19690,7 +19906,7 @@ func (x *CreateWalletAccountsResult) String() string {
 func (*CreateWalletAccountsResult) ProtoMessage() {}
 
 func (x *CreateWalletAccountsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[205]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19703,7 +19919,7 @@ func (x *CreateWalletAccountsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateWalletAccountsResult.ProtoReflect.Descriptor instead.
 func (*CreateWalletAccountsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{205}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{206}
 }
 
 func (x *CreateWalletAccountsResult) GetAddresses() []string {
@@ -19722,7 +19938,7 @@ type InitUserEmailRecoveryResult struct {
 
 func (x *InitUserEmailRecoveryResult) Reset() {
 	*x = InitUserEmailRecoveryResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[206]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19734,7 +19950,7 @@ func (x *InitUserEmailRecoveryResult) String() string {
 func (*InitUserEmailRecoveryResult) ProtoMessage() {}
 
 func (x *InitUserEmailRecoveryResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[206]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19747,7 +19963,7 @@ func (x *InitUserEmailRecoveryResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitUserEmailRecoveryResult.ProtoReflect.Descriptor instead.
 func (*InitUserEmailRecoveryResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{206}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{207}
 }
 
 func (x *InitUserEmailRecoveryResult) GetUserId() string {
@@ -19766,7 +19982,7 @@ type OauthLoginResult struct {
 
 func (x *OauthLoginResult) Reset() {
 	*x = OauthLoginResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[207]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[208]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19778,7 +19994,7 @@ func (x *OauthLoginResult) String() string {
 func (*OauthLoginResult) ProtoMessage() {}
 
 func (x *OauthLoginResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[207]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[208]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19791,7 +20007,7 @@ func (x *OauthLoginResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OauthLoginResult.ProtoReflect.Descriptor instead.
 func (*OauthLoginResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{207}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{208}
 }
 
 func (x *OauthLoginResult) GetSession() string {
@@ -19812,7 +20028,7 @@ type CreateFiatOffRampSessionIntent struct {
 
 func (x *CreateFiatOffRampSessionIntent) Reset() {
 	*x = CreateFiatOffRampSessionIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[208]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[209]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19824,7 +20040,7 @@ func (x *CreateFiatOffRampSessionIntent) String() string {
 func (*CreateFiatOffRampSessionIntent) ProtoMessage() {}
 
 func (x *CreateFiatOffRampSessionIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[208]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[209]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19837,7 +20053,7 @@ func (x *CreateFiatOffRampSessionIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateFiatOffRampSessionIntent.ProtoReflect.Descriptor instead.
 func (*CreateFiatOffRampSessionIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{208}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{209}
 }
 
 func (x *CreateFiatOffRampSessionIntent) GetQuoteId() string {
@@ -19871,7 +20087,7 @@ type CreateFiatOffRampSessionResult struct {
 
 func (x *CreateFiatOffRampSessionResult) Reset() {
 	*x = CreateFiatOffRampSessionResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[209]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[210]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19883,7 +20099,7 @@ func (x *CreateFiatOffRampSessionResult) String() string {
 func (*CreateFiatOffRampSessionResult) ProtoMessage() {}
 
 func (x *CreateFiatOffRampSessionResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[209]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[210]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19896,7 +20112,7 @@ func (x *CreateFiatOffRampSessionResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateFiatOffRampSessionResult.ProtoReflect.Descriptor instead.
 func (*CreateFiatOffRampSessionResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{209}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{210}
 }
 
 func (x *CreateFiatOffRampSessionResult) GetOffRampUrl() string {
@@ -19927,7 +20143,7 @@ type MintJwtIntent struct {
 
 func (x *MintJwtIntent) Reset() {
 	*x = MintJwtIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[210]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[211]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19939,7 +20155,7 @@ func (x *MintJwtIntent) String() string {
 func (*MintJwtIntent) ProtoMessage() {}
 
 func (x *MintJwtIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[210]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[211]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19952,7 +20168,7 @@ func (x *MintJwtIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MintJwtIntent.ProtoReflect.Descriptor instead.
 func (*MintJwtIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{210}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{211}
 }
 
 func (x *MintJwtIntent) GetProfile() v1.JwtProfile {
@@ -20012,7 +20228,7 @@ type HttpAuthzV1Inputs struct {
 
 func (x *HttpAuthzV1Inputs) Reset() {
 	*x = HttpAuthzV1Inputs{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[211]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[212]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20024,7 +20240,7 @@ func (x *HttpAuthzV1Inputs) String() string {
 func (*HttpAuthzV1Inputs) ProtoMessage() {}
 
 func (x *HttpAuthzV1Inputs) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[211]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[212]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20037,7 +20253,7 @@ func (x *HttpAuthzV1Inputs) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HttpAuthzV1Inputs.ProtoReflect.Descriptor instead.
 func (*HttpAuthzV1Inputs) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{211}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{212}
 }
 
 func (x *HttpAuthzV1Inputs) GetMethod() string {
@@ -20113,7 +20329,7 @@ type MintJwtResult struct {
 
 func (x *MintJwtResult) Reset() {
 	*x = MintJwtResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[212]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[213]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20125,7 +20341,7 @@ func (x *MintJwtResult) String() string {
 func (*MintJwtResult) ProtoMessage() {}
 
 func (x *MintJwtResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[212]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[213]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20138,7 +20354,7 @@ func (x *MintJwtResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MintJwtResult.ProtoReflect.Descriptor instead.
 func (*MintJwtResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{212}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{213}
 }
 
 func (x *MintJwtResult) GetJwt() string {
@@ -20167,7 +20383,7 @@ type InitFiatOnRampResult struct {
 
 func (x *InitFiatOnRampResult) Reset() {
 	*x = InitFiatOnRampResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[213]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[214]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20179,7 +20395,7 @@ func (x *InitFiatOnRampResult) String() string {
 func (*InitFiatOnRampResult) ProtoMessage() {}
 
 func (x *InitFiatOnRampResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[213]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[214]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20192,7 +20408,7 @@ func (x *InitFiatOnRampResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitFiatOnRampResult.ProtoReflect.Descriptor instead.
 func (*InitFiatOnRampResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{213}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{214}
 }
 
 func (x *InitFiatOnRampResult) GetOnRampUrl() string {
@@ -20226,7 +20442,7 @@ type CreateFiatOnRampSessionResult struct {
 
 func (x *CreateFiatOnRampSessionResult) Reset() {
 	*x = CreateFiatOnRampSessionResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[214]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[215]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20238,7 +20454,7 @@ func (x *CreateFiatOnRampSessionResult) String() string {
 func (*CreateFiatOnRampSessionResult) ProtoMessage() {}
 
 func (x *CreateFiatOnRampSessionResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[214]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[215]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20251,7 +20467,7 @@ func (x *CreateFiatOnRampSessionResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateFiatOnRampSessionResult.ProtoReflect.Descriptor instead.
 func (*CreateFiatOnRampSessionResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{214}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{215}
 }
 
 func (x *CreateFiatOnRampSessionResult) GetOnRampUrl() string {
@@ -20277,7 +20493,7 @@ type StampLoginResult struct {
 
 func (x *StampLoginResult) Reset() {
 	*x = StampLoginResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[215]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[216]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20289,7 +20505,7 @@ func (x *StampLoginResult) String() string {
 func (*StampLoginResult) ProtoMessage() {}
 
 func (x *StampLoginResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[215]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[216]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20302,7 +20518,7 @@ func (x *StampLoginResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StampLoginResult.ProtoReflect.Descriptor instead.
 func (*StampLoginResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{215}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{216}
 }
 
 func (x *StampLoginResult) GetSession() string {
@@ -20321,7 +20537,7 @@ type OtpLoginResult struct {
 
 func (x *OtpLoginResult) Reset() {
 	*x = OtpLoginResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[216]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[217]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20333,7 +20549,7 @@ func (x *OtpLoginResult) String() string {
 func (*OtpLoginResult) ProtoMessage() {}
 
 func (x *OtpLoginResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[216]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[217]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20346,7 +20562,7 @@ func (x *OtpLoginResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OtpLoginResult.ProtoReflect.Descriptor instead.
 func (*OtpLoginResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{216}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{217}
 }
 
 func (x *OtpLoginResult) GetSession() string {
@@ -20365,7 +20581,7 @@ type InitOtpResult struct {
 
 func (x *InitOtpResult) Reset() {
 	*x = InitOtpResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[217]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[218]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20377,7 +20593,7 @@ func (x *InitOtpResult) String() string {
 func (*InitOtpResult) ProtoMessage() {}
 
 func (x *InitOtpResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[217]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[218]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20390,7 +20606,7 @@ func (x *InitOtpResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitOtpResult.ProtoReflect.Descriptor instead.
 func (*InitOtpResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{217}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{218}
 }
 
 func (x *InitOtpResult) GetOtpId() string {
@@ -20410,7 +20626,7 @@ type InitOtpResultV2 struct {
 
 func (x *InitOtpResultV2) Reset() {
 	*x = InitOtpResultV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[218]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[219]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20422,7 +20638,7 @@ func (x *InitOtpResultV2) String() string {
 func (*InitOtpResultV2) ProtoMessage() {}
 
 func (x *InitOtpResultV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[218]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[219]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20435,7 +20651,7 @@ func (x *InitOtpResultV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitOtpResultV2.ProtoReflect.Descriptor instead.
 func (*InitOtpResultV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{218}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{219}
 }
 
 func (x *InitOtpResultV2) GetOtpId() string {
@@ -20461,7 +20677,7 @@ type InitOtpAuthResult struct {
 
 func (x *InitOtpAuthResult) Reset() {
 	*x = InitOtpAuthResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[219]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[220]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20473,7 +20689,7 @@ func (x *InitOtpAuthResult) String() string {
 func (*InitOtpAuthResult) ProtoMessage() {}
 
 func (x *InitOtpAuthResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[219]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[220]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20486,7 +20702,7 @@ func (x *InitOtpAuthResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitOtpAuthResult.ProtoReflect.Descriptor instead.
 func (*InitOtpAuthResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{219}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{220}
 }
 
 func (x *InitOtpAuthResult) GetOtpId() string {
@@ -20505,7 +20721,7 @@ type InitOtpAuthResultV2 struct {
 
 func (x *InitOtpAuthResultV2) Reset() {
 	*x = InitOtpAuthResultV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[220]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[221]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20517,7 +20733,7 @@ func (x *InitOtpAuthResultV2) String() string {
 func (*InitOtpAuthResultV2) ProtoMessage() {}
 
 func (x *InitOtpAuthResultV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[220]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[221]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20530,7 +20746,7 @@ func (x *InitOtpAuthResultV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitOtpAuthResultV2.ProtoReflect.Descriptor instead.
 func (*InitOtpAuthResultV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{220}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{221}
 }
 
 func (x *InitOtpAuthResultV2) GetOtpId() string {
@@ -20551,7 +20767,7 @@ type OtpAuthResult struct {
 
 func (x *OtpAuthResult) Reset() {
 	*x = OtpAuthResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[221]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[222]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20563,7 +20779,7 @@ func (x *OtpAuthResult) String() string {
 func (*OtpAuthResult) ProtoMessage() {}
 
 func (x *OtpAuthResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[221]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[222]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20576,7 +20792,7 @@ func (x *OtpAuthResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OtpAuthResult.ProtoReflect.Descriptor instead.
 func (*OtpAuthResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{221}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{222}
 }
 
 func (x *OtpAuthResult) GetUserId() string {
@@ -20611,7 +20827,7 @@ type VerifyWalletAuthenticatorIntent struct {
 
 func (x *VerifyWalletAuthenticatorIntent) Reset() {
 	*x = VerifyWalletAuthenticatorIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[222]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[223]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20623,7 +20839,7 @@ func (x *VerifyWalletAuthenticatorIntent) String() string {
 func (*VerifyWalletAuthenticatorIntent) ProtoMessage() {}
 
 func (x *VerifyWalletAuthenticatorIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[222]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[223]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20636,7 +20852,7 @@ func (x *VerifyWalletAuthenticatorIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyWalletAuthenticatorIntent.ProtoReflect.Descriptor instead.
 func (*VerifyWalletAuthenticatorIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{222}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{223}
 }
 
 func (x *VerifyWalletAuthenticatorIntent) GetMessage() string {
@@ -20669,7 +20885,7 @@ type VerifyWalletAuthenticatorResult struct {
 
 func (x *VerifyWalletAuthenticatorResult) Reset() {
 	*x = VerifyWalletAuthenticatorResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[223]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[224]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20681,7 +20897,7 @@ func (x *VerifyWalletAuthenticatorResult) String() string {
 func (*VerifyWalletAuthenticatorResult) ProtoMessage() {}
 
 func (x *VerifyWalletAuthenticatorResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[223]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[224]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20694,7 +20910,7 @@ func (x *VerifyWalletAuthenticatorResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyWalletAuthenticatorResult.ProtoReflect.Descriptor instead.
 func (*VerifyWalletAuthenticatorResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{223}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{224}
 }
 
 func (x *VerifyWalletAuthenticatorResult) GetVerificationToken() string {
@@ -20713,7 +20929,7 @@ type VerifyOtpResult struct {
 
 func (x *VerifyOtpResult) Reset() {
 	*x = VerifyOtpResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[224]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[225]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20725,7 +20941,7 @@ func (x *VerifyOtpResult) String() string {
 func (*VerifyOtpResult) ProtoMessage() {}
 
 func (x *VerifyOtpResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[224]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[225]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20738,7 +20954,7 @@ func (x *VerifyOtpResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyOtpResult.ProtoReflect.Descriptor instead.
 func (*VerifyOtpResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{224}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{225}
 }
 
 func (x *VerifyOtpResult) GetVerificationToken() string {
@@ -20759,7 +20975,7 @@ type OauthResult struct {
 
 func (x *OauthResult) Reset() {
 	*x = OauthResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[225]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[226]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20771,7 +20987,7 @@ func (x *OauthResult) String() string {
 func (*OauthResult) ProtoMessage() {}
 
 func (x *OauthResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[225]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[226]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20784,7 +21000,7 @@ func (x *OauthResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OauthResult.ProtoReflect.Descriptor instead.
 func (*OauthResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{225}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{226}
 }
 
 func (x *OauthResult) GetUserId() string {
@@ -20818,7 +21034,7 @@ type EmailAuthResult struct {
 
 func (x *EmailAuthResult) Reset() {
 	*x = EmailAuthResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[226]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[227]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20830,7 +21046,7 @@ func (x *EmailAuthResult) String() string {
 func (*EmailAuthResult) ProtoMessage() {}
 
 func (x *EmailAuthResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[226]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[227]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20843,7 +21059,7 @@ func (x *EmailAuthResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmailAuthResult.ProtoReflect.Descriptor instead.
 func (*EmailAuthResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{226}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{227}
 }
 
 func (x *EmailAuthResult) GetUserId() string {
@@ -20869,7 +21085,7 @@ type CreatePolicyResult struct {
 
 func (x *CreatePolicyResult) Reset() {
 	*x = CreatePolicyResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[227]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[228]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20881,7 +21097,7 @@ func (x *CreatePolicyResult) String() string {
 func (*CreatePolicyResult) ProtoMessage() {}
 
 func (x *CreatePolicyResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[227]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[228]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20894,7 +21110,7 @@ func (x *CreatePolicyResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePolicyResult.ProtoReflect.Descriptor instead.
 func (*CreatePolicyResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{227}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{228}
 }
 
 func (x *CreatePolicyResult) GetPolicyId() string {
@@ -20913,7 +21129,7 @@ type CreatePoliciesResult struct {
 
 func (x *CreatePoliciesResult) Reset() {
 	*x = CreatePoliciesResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[228]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[229]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20925,7 +21141,7 @@ func (x *CreatePoliciesResult) String() string {
 func (*CreatePoliciesResult) ProtoMessage() {}
 
 func (x *CreatePoliciesResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[228]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[229]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20938,7 +21154,7 @@ func (x *CreatePoliciesResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePoliciesResult.ProtoReflect.Descriptor instead.
 func (*CreatePoliciesResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{228}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{229}
 }
 
 func (x *CreatePoliciesResult) GetPolicyIds() []string {
@@ -20957,7 +21173,7 @@ type UpdatePolicyResult struct {
 
 func (x *UpdatePolicyResult) Reset() {
 	*x = UpdatePolicyResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[229]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[230]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20969,7 +21185,7 @@ func (x *UpdatePolicyResult) String() string {
 func (*UpdatePolicyResult) ProtoMessage() {}
 
 func (x *UpdatePolicyResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[229]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[230]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20982,7 +21198,7 @@ func (x *UpdatePolicyResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePolicyResult.ProtoReflect.Descriptor instead.
 func (*UpdatePolicyResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{229}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{230}
 }
 
 func (x *UpdatePolicyResult) GetPolicyId() string {
@@ -21001,7 +21217,7 @@ type UpdatePolicyResultV2 struct {
 
 func (x *UpdatePolicyResultV2) Reset() {
 	*x = UpdatePolicyResultV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[230]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[231]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21013,7 +21229,7 @@ func (x *UpdatePolicyResultV2) String() string {
 func (*UpdatePolicyResultV2) ProtoMessage() {}
 
 func (x *UpdatePolicyResultV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[230]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[231]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21026,7 +21242,7 @@ func (x *UpdatePolicyResultV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePolicyResultV2.ProtoReflect.Descriptor instead.
 func (*UpdatePolicyResultV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{230}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{231}
 }
 
 func (x *UpdatePolicyResultV2) GetPolicyId() string {
@@ -21050,7 +21266,7 @@ type CreateReadOnlySessionResult struct {
 
 func (x *CreateReadOnlySessionResult) Reset() {
 	*x = CreateReadOnlySessionResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[231]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[232]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21062,7 +21278,7 @@ func (x *CreateReadOnlySessionResult) String() string {
 func (*CreateReadOnlySessionResult) ProtoMessage() {}
 
 func (x *CreateReadOnlySessionResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[231]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[232]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21075,7 +21291,7 @@ func (x *CreateReadOnlySessionResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateReadOnlySessionResult.ProtoReflect.Descriptor instead.
 func (*CreateReadOnlySessionResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{231}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{232}
 }
 
 func (x *CreateReadOnlySessionResult) GetOrganizationId() string {
@@ -21134,7 +21350,7 @@ type CreateReadWriteSessionResult struct {
 
 func (x *CreateReadWriteSessionResult) Reset() {
 	*x = CreateReadWriteSessionResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[232]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[233]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21146,7 +21362,7 @@ func (x *CreateReadWriteSessionResult) String() string {
 func (*CreateReadWriteSessionResult) ProtoMessage() {}
 
 func (x *CreateReadWriteSessionResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[232]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[233]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21159,7 +21375,7 @@ func (x *CreateReadWriteSessionResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateReadWriteSessionResult.ProtoReflect.Descriptor instead.
 func (*CreateReadWriteSessionResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{232}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{233}
 }
 
 func (x *CreateReadWriteSessionResult) GetOrganizationId() string {
@@ -21218,7 +21434,7 @@ type CreateReadWriteSessionResultV2 struct {
 
 func (x *CreateReadWriteSessionResultV2) Reset() {
 	*x = CreateReadWriteSessionResultV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[233]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[234]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21230,7 +21446,7 @@ func (x *CreateReadWriteSessionResultV2) String() string {
 func (*CreateReadWriteSessionResultV2) ProtoMessage() {}
 
 func (x *CreateReadWriteSessionResultV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[233]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[234]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21243,7 +21459,7 @@ func (x *CreateReadWriteSessionResultV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateReadWriteSessionResultV2.ProtoReflect.Descriptor instead.
 func (*CreateReadWriteSessionResultV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{233}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{234}
 }
 
 func (x *CreateReadWriteSessionResultV2) GetOrganizationId() string {
@@ -21297,7 +21513,7 @@ type DisablePrivateKeyResult struct {
 
 func (x *DisablePrivateKeyResult) Reset() {
 	*x = DisablePrivateKeyResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[234]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[235]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21309,7 +21525,7 @@ func (x *DisablePrivateKeyResult) String() string {
 func (*DisablePrivateKeyResult) ProtoMessage() {}
 
 func (x *DisablePrivateKeyResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[234]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[235]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21322,7 +21538,7 @@ func (x *DisablePrivateKeyResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisablePrivateKeyResult.ProtoReflect.Descriptor instead.
 func (*DisablePrivateKeyResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{234}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{235}
 }
 
 func (x *DisablePrivateKeyResult) GetPrivateKeyId() string {
@@ -21341,7 +21557,7 @@ type DeleteUsersResult struct {
 
 func (x *DeleteUsersResult) Reset() {
 	*x = DeleteUsersResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[235]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[236]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21353,7 +21569,7 @@ func (x *DeleteUsersResult) String() string {
 func (*DeleteUsersResult) ProtoMessage() {}
 
 func (x *DeleteUsersResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[235]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[236]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21366,7 +21582,7 @@ func (x *DeleteUsersResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteUsersResult.ProtoReflect.Descriptor instead.
 func (*DeleteUsersResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{235}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{236}
 }
 
 func (x *DeleteUsersResult) GetUserIds() []string {
@@ -21385,7 +21601,7 @@ type DeleteInvitationResult struct {
 
 func (x *DeleteInvitationResult) Reset() {
 	*x = DeleteInvitationResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[236]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[237]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21397,7 +21613,7 @@ func (x *DeleteInvitationResult) String() string {
 func (*DeleteInvitationResult) ProtoMessage() {}
 
 func (x *DeleteInvitationResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[236]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[237]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21410,7 +21626,7 @@ func (x *DeleteInvitationResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteInvitationResult.ProtoReflect.Descriptor instead.
 func (*DeleteInvitationResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{236}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{237}
 }
 
 func (x *DeleteInvitationResult) GetInvitationId() string {
@@ -21429,7 +21645,7 @@ type DeleteAuthenticatorsResult struct {
 
 func (x *DeleteAuthenticatorsResult) Reset() {
 	*x = DeleteAuthenticatorsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[237]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[238]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21441,7 +21657,7 @@ func (x *DeleteAuthenticatorsResult) String() string {
 func (*DeleteAuthenticatorsResult) ProtoMessage() {}
 
 func (x *DeleteAuthenticatorsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[237]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[238]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21454,7 +21670,7 @@ func (x *DeleteAuthenticatorsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAuthenticatorsResult.ProtoReflect.Descriptor instead.
 func (*DeleteAuthenticatorsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{237}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{238}
 }
 
 func (x *DeleteAuthenticatorsResult) GetAuthenticatorIds() []string {
@@ -21473,7 +21689,7 @@ type DeleteApiKeysResult struct {
 
 func (x *DeleteApiKeysResult) Reset() {
 	*x = DeleteApiKeysResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[238]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[239]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21485,7 +21701,7 @@ func (x *DeleteApiKeysResult) String() string {
 func (*DeleteApiKeysResult) ProtoMessage() {}
 
 func (x *DeleteApiKeysResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[238]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[239]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21498,7 +21714,7 @@ func (x *DeleteApiKeysResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteApiKeysResult.ProtoReflect.Descriptor instead.
 func (*DeleteApiKeysResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{238}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{239}
 }
 
 func (x *DeleteApiKeysResult) GetApiKeyIds() []string {
@@ -21517,7 +21733,7 @@ type DeleteOrganizationResult struct {
 
 func (x *DeleteOrganizationResult) Reset() {
 	*x = DeleteOrganizationResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[239]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[240]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21529,7 +21745,7 @@ func (x *DeleteOrganizationResult) String() string {
 func (*DeleteOrganizationResult) ProtoMessage() {}
 
 func (x *DeleteOrganizationResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[239]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[240]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21542,7 +21758,7 @@ func (x *DeleteOrganizationResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteOrganizationResult.ProtoReflect.Descriptor instead.
 func (*DeleteOrganizationResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{239}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{240}
 }
 
 func (x *DeleteOrganizationResult) GetOrganizationId() string {
@@ -21561,7 +21777,7 @@ type DeletePolicyResult struct {
 
 func (x *DeletePolicyResult) Reset() {
 	*x = DeletePolicyResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[240]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[241]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21573,7 +21789,7 @@ func (x *DeletePolicyResult) String() string {
 func (*DeletePolicyResult) ProtoMessage() {}
 
 func (x *DeletePolicyResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[240]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[241]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21586,7 +21802,7 @@ func (x *DeletePolicyResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePolicyResult.ProtoReflect.Descriptor instead.
 func (*DeletePolicyResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{240}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{241}
 }
 
 func (x *DeletePolicyResult) GetPolicyId() string {
@@ -21606,7 +21822,7 @@ type CreateUserTagResult struct {
 
 func (x *CreateUserTagResult) Reset() {
 	*x = CreateUserTagResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[241]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[242]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21618,7 +21834,7 @@ func (x *CreateUserTagResult) String() string {
 func (*CreateUserTagResult) ProtoMessage() {}
 
 func (x *CreateUserTagResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[241]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[242]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21631,7 +21847,7 @@ func (x *CreateUserTagResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateUserTagResult.ProtoReflect.Descriptor instead.
 func (*CreateUserTagResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{241}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{242}
 }
 
 func (x *CreateUserTagResult) GetUserTagId() string {
@@ -21657,7 +21873,7 @@ type UpdateUserTagResult struct {
 
 func (x *UpdateUserTagResult) Reset() {
 	*x = UpdateUserTagResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[242]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[243]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21669,7 +21885,7 @@ func (x *UpdateUserTagResult) String() string {
 func (*UpdateUserTagResult) ProtoMessage() {}
 
 func (x *UpdateUserTagResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[242]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[243]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21682,7 +21898,7 @@ func (x *UpdateUserTagResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateUserTagResult.ProtoReflect.Descriptor instead.
 func (*UpdateUserTagResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{242}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{243}
 }
 
 func (x *UpdateUserTagResult) GetUserTagId() string {
@@ -21702,7 +21918,7 @@ type DeleteUserTagsResult struct {
 
 func (x *DeleteUserTagsResult) Reset() {
 	*x = DeleteUserTagsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[243]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[244]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21714,7 +21930,7 @@ func (x *DeleteUserTagsResult) String() string {
 func (*DeleteUserTagsResult) ProtoMessage() {}
 
 func (x *DeleteUserTagsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[243]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[244]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21727,7 +21943,7 @@ func (x *DeleteUserTagsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteUserTagsResult.ProtoReflect.Descriptor instead.
 func (*DeleteUserTagsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{243}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{244}
 }
 
 func (x *DeleteUserTagsResult) GetUserTagIds() []string {
@@ -21754,7 +21970,7 @@ type CreatePrivateKeyTagResult struct {
 
 func (x *CreatePrivateKeyTagResult) Reset() {
 	*x = CreatePrivateKeyTagResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[244]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[245]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21766,7 +21982,7 @@ func (x *CreatePrivateKeyTagResult) String() string {
 func (*CreatePrivateKeyTagResult) ProtoMessage() {}
 
 func (x *CreatePrivateKeyTagResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[244]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[245]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21779,7 +21995,7 @@ func (x *CreatePrivateKeyTagResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePrivateKeyTagResult.ProtoReflect.Descriptor instead.
 func (*CreatePrivateKeyTagResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{244}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{245}
 }
 
 func (x *CreatePrivateKeyTagResult) GetPrivateKeyTagId() string {
@@ -21805,7 +22021,7 @@ type UpdatePrivateKeyTagResult struct {
 
 func (x *UpdatePrivateKeyTagResult) Reset() {
 	*x = UpdatePrivateKeyTagResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[245]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[246]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21817,7 +22033,7 @@ func (x *UpdatePrivateKeyTagResult) String() string {
 func (*UpdatePrivateKeyTagResult) ProtoMessage() {}
 
 func (x *UpdatePrivateKeyTagResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[245]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[246]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21830,7 +22046,7 @@ func (x *UpdatePrivateKeyTagResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePrivateKeyTagResult.ProtoReflect.Descriptor instead.
 func (*UpdatePrivateKeyTagResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{245}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{246}
 }
 
 func (x *UpdatePrivateKeyTagResult) GetPrivateKeyTagId() string {
@@ -21850,7 +22066,7 @@ type DeletePrivateKeyTagsResult struct {
 
 func (x *DeletePrivateKeyTagsResult) Reset() {
 	*x = DeletePrivateKeyTagsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[246]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[247]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21862,7 +22078,7 @@ func (x *DeletePrivateKeyTagsResult) String() string {
 func (*DeletePrivateKeyTagsResult) ProtoMessage() {}
 
 func (x *DeletePrivateKeyTagsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[246]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[247]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21875,7 +22091,7 @@ func (x *DeletePrivateKeyTagsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePrivateKeyTagsResult.ProtoReflect.Descriptor instead.
 func (*DeletePrivateKeyTagsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{246}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{247}
 }
 
 func (x *DeletePrivateKeyTagsResult) GetPrivateKeyTagIds() []string {
@@ -21902,7 +22118,7 @@ type UpdateOrganizationNameResult struct {
 
 func (x *UpdateOrganizationNameResult) Reset() {
 	*x = UpdateOrganizationNameResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[247]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[248]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21914,7 +22130,7 @@ func (x *UpdateOrganizationNameResult) String() string {
 func (*UpdateOrganizationNameResult) ProtoMessage() {}
 
 func (x *UpdateOrganizationNameResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[247]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[248]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21927,7 +22143,7 @@ func (x *UpdateOrganizationNameResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateOrganizationNameResult.ProtoReflect.Descriptor instead.
 func (*UpdateOrganizationNameResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{247}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{248}
 }
 
 func (x *UpdateOrganizationNameResult) GetOrganizationId() string {
@@ -21953,7 +22169,7 @@ type SignTransactionResult struct {
 
 func (x *SignTransactionResult) Reset() {
 	*x = SignTransactionResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[248]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[249]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21965,7 +22181,7 @@ func (x *SignTransactionResult) String() string {
 func (*SignTransactionResult) ProtoMessage() {}
 
 func (x *SignTransactionResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[248]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[249]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21978,7 +22194,7 @@ func (x *SignTransactionResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignTransactionResult.ProtoReflect.Descriptor instead.
 func (*SignTransactionResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{248}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{249}
 }
 
 func (x *SignTransactionResult) GetSignedTransaction() string {
@@ -21997,7 +22213,7 @@ type CreateSmartContractInterfaceResult struct {
 
 func (x *CreateSmartContractInterfaceResult) Reset() {
 	*x = CreateSmartContractInterfaceResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[249]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[250]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22009,7 +22225,7 @@ func (x *CreateSmartContractInterfaceResult) String() string {
 func (*CreateSmartContractInterfaceResult) ProtoMessage() {}
 
 func (x *CreateSmartContractInterfaceResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[249]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[250]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22022,7 +22238,7 @@ func (x *CreateSmartContractInterfaceResult) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use CreateSmartContractInterfaceResult.ProtoReflect.Descriptor instead.
 func (*CreateSmartContractInterfaceResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{249}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{250}
 }
 
 func (x *CreateSmartContractInterfaceResult) GetSmartContractInterfaceId() string {
@@ -22041,7 +22257,7 @@ type DeleteSmartContractInterfaceResult struct {
 
 func (x *DeleteSmartContractInterfaceResult) Reset() {
 	*x = DeleteSmartContractInterfaceResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[250]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[251]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22053,7 +22269,7 @@ func (x *DeleteSmartContractInterfaceResult) String() string {
 func (*DeleteSmartContractInterfaceResult) ProtoMessage() {}
 
 func (x *DeleteSmartContractInterfaceResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[250]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[251]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22066,7 +22282,7 @@ func (x *DeleteSmartContractInterfaceResult) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use DeleteSmartContractInterfaceResult.ProtoReflect.Descriptor instead.
 func (*DeleteSmartContractInterfaceResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{250}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{251}
 }
 
 func (x *DeleteSmartContractInterfaceResult) GetSmartContractInterfaceId() string {
@@ -22084,7 +22300,7 @@ type UpdateRootQuorumResult struct {
 
 func (x *UpdateRootQuorumResult) Reset() {
 	*x = UpdateRootQuorumResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[251]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[252]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22096,7 +22312,7 @@ func (x *UpdateRootQuorumResult) String() string {
 func (*UpdateRootQuorumResult) ProtoMessage() {}
 
 func (x *UpdateRootQuorumResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[251]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[252]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22109,7 +22325,7 @@ func (x *UpdateRootQuorumResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRootQuorumResult.ProtoReflect.Descriptor instead.
 func (*UpdateRootQuorumResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{251}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{252}
 }
 
 type UpdateAllowedOriginsResult struct {
@@ -22120,7 +22336,7 @@ type UpdateAllowedOriginsResult struct {
 
 func (x *UpdateAllowedOriginsResult) Reset() {
 	*x = UpdateAllowedOriginsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[252]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[253]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22132,7 +22348,7 @@ func (x *UpdateAllowedOriginsResult) String() string {
 func (*UpdateAllowedOriginsResult) ProtoMessage() {}
 
 func (x *UpdateAllowedOriginsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[252]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[253]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22145,7 +22361,7 @@ func (x *UpdateAllowedOriginsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAllowedOriginsResult.ProtoReflect.Descriptor instead.
 func (*UpdateAllowedOriginsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{252}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{253}
 }
 
 type CreateSubOrganizationResult struct {
@@ -22158,7 +22374,7 @@ type CreateSubOrganizationResult struct {
 
 func (x *CreateSubOrganizationResult) Reset() {
 	*x = CreateSubOrganizationResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[253]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[254]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22170,7 +22386,7 @@ func (x *CreateSubOrganizationResult) String() string {
 func (*CreateSubOrganizationResult) ProtoMessage() {}
 
 func (x *CreateSubOrganizationResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[253]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[254]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22183,7 +22399,7 @@ func (x *CreateSubOrganizationResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSubOrganizationResult.ProtoReflect.Descriptor instead.
 func (*CreateSubOrganizationResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{253}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{254}
 }
 
 func (x *CreateSubOrganizationResult) GetSubOrganizationId() string {
@@ -22211,7 +22427,7 @@ type CreateSubOrganizationResultV3 struct {
 
 func (x *CreateSubOrganizationResultV3) Reset() {
 	*x = CreateSubOrganizationResultV3{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[254]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[255]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22223,7 +22439,7 @@ func (x *CreateSubOrganizationResultV3) String() string {
 func (*CreateSubOrganizationResultV3) ProtoMessage() {}
 
 func (x *CreateSubOrganizationResultV3) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[254]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[255]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22236,7 +22452,7 @@ func (x *CreateSubOrganizationResultV3) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSubOrganizationResultV3.ProtoReflect.Descriptor instead.
 func (*CreateSubOrganizationResultV3) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{254}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{255}
 }
 
 func (x *CreateSubOrganizationResultV3) GetSubOrganizationId() string {
@@ -22270,7 +22486,7 @@ type WalletResult struct {
 
 func (x *WalletResult) Reset() {
 	*x = WalletResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[255]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[256]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22282,7 +22498,7 @@ func (x *WalletResult) String() string {
 func (*WalletResult) ProtoMessage() {}
 
 func (x *WalletResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[255]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[256]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22295,7 +22511,7 @@ func (x *WalletResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WalletResult.ProtoReflect.Descriptor instead.
 func (*WalletResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{255}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{256}
 }
 
 func (x *WalletResult) GetWalletId() string {
@@ -22323,7 +22539,7 @@ type CreateSubOrganizationResultV4 struct {
 
 func (x *CreateSubOrganizationResultV4) Reset() {
 	*x = CreateSubOrganizationResultV4{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[256]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[257]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22335,7 +22551,7 @@ func (x *CreateSubOrganizationResultV4) String() string {
 func (*CreateSubOrganizationResultV4) ProtoMessage() {}
 
 func (x *CreateSubOrganizationResultV4) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[256]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[257]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22348,7 +22564,7 @@ func (x *CreateSubOrganizationResultV4) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSubOrganizationResultV4.ProtoReflect.Descriptor instead.
 func (*CreateSubOrganizationResultV4) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{256}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{257}
 }
 
 func (x *CreateSubOrganizationResultV4) GetSubOrganizationId() string {
@@ -22383,7 +22599,7 @@ type CreateSubOrganizationResultV5 struct {
 
 func (x *CreateSubOrganizationResultV5) Reset() {
 	*x = CreateSubOrganizationResultV5{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[257]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[258]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22395,7 +22611,7 @@ func (x *CreateSubOrganizationResultV5) String() string {
 func (*CreateSubOrganizationResultV5) ProtoMessage() {}
 
 func (x *CreateSubOrganizationResultV5) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[257]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[258]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22408,7 +22624,7 @@ func (x *CreateSubOrganizationResultV5) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSubOrganizationResultV5.ProtoReflect.Descriptor instead.
 func (*CreateSubOrganizationResultV5) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{257}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{258}
 }
 
 func (x *CreateSubOrganizationResultV5) GetSubOrganizationId() string {
@@ -22443,7 +22659,7 @@ type CreateSubOrganizationResultV6 struct {
 
 func (x *CreateSubOrganizationResultV6) Reset() {
 	*x = CreateSubOrganizationResultV6{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[258]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[259]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22455,7 +22671,7 @@ func (x *CreateSubOrganizationResultV6) String() string {
 func (*CreateSubOrganizationResultV6) ProtoMessage() {}
 
 func (x *CreateSubOrganizationResultV6) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[258]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[259]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22468,7 +22684,7 @@ func (x *CreateSubOrganizationResultV6) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSubOrganizationResultV6.ProtoReflect.Descriptor instead.
 func (*CreateSubOrganizationResultV6) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{258}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{259}
 }
 
 func (x *CreateSubOrganizationResultV6) GetSubOrganizationId() string {
@@ -22503,7 +22719,7 @@ type CreateSubOrganizationResultV7 struct {
 
 func (x *CreateSubOrganizationResultV7) Reset() {
 	*x = CreateSubOrganizationResultV7{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[259]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[260]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22515,7 +22731,7 @@ func (x *CreateSubOrganizationResultV7) String() string {
 func (*CreateSubOrganizationResultV7) ProtoMessage() {}
 
 func (x *CreateSubOrganizationResultV7) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[259]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[260]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22528,7 +22744,7 @@ func (x *CreateSubOrganizationResultV7) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSubOrganizationResultV7.ProtoReflect.Descriptor instead.
 func (*CreateSubOrganizationResultV7) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{259}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{260}
 }
 
 func (x *CreateSubOrganizationResultV7) GetSubOrganizationId() string {
@@ -22563,7 +22779,7 @@ type CreateSubOrganizationResultV8 struct {
 
 func (x *CreateSubOrganizationResultV8) Reset() {
 	*x = CreateSubOrganizationResultV8{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[260]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[261]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22575,7 +22791,7 @@ func (x *CreateSubOrganizationResultV8) String() string {
 func (*CreateSubOrganizationResultV8) ProtoMessage() {}
 
 func (x *CreateSubOrganizationResultV8) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[260]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[261]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22588,7 +22804,7 @@ func (x *CreateSubOrganizationResultV8) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSubOrganizationResultV8.ProtoReflect.Descriptor instead.
 func (*CreateSubOrganizationResultV8) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{260}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{261}
 }
 
 func (x *CreateSubOrganizationResultV8) GetSubOrganizationId() string {
@@ -22623,7 +22839,7 @@ type CreateSubOrganizationResultV9 struct {
 
 func (x *CreateSubOrganizationResultV9) Reset() {
 	*x = CreateSubOrganizationResultV9{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[261]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[262]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22635,7 +22851,7 @@ func (x *CreateSubOrganizationResultV9) String() string {
 func (*CreateSubOrganizationResultV9) ProtoMessage() {}
 
 func (x *CreateSubOrganizationResultV9) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[261]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[262]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22648,7 +22864,7 @@ func (x *CreateSubOrganizationResultV9) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSubOrganizationResultV9.ProtoReflect.Descriptor instead.
 func (*CreateSubOrganizationResultV9) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{261}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{262}
 }
 
 func (x *CreateSubOrganizationResultV9) GetSubOrganizationId() string {
@@ -22681,7 +22897,7 @@ type RecoverUserResult struct {
 
 func (x *RecoverUserResult) Reset() {
 	*x = RecoverUserResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[262]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[263]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22693,7 +22909,7 @@ func (x *RecoverUserResult) String() string {
 func (*RecoverUserResult) ProtoMessage() {}
 
 func (x *RecoverUserResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[262]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[263]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22706,7 +22922,7 @@ func (x *RecoverUserResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecoverUserResult.ProtoReflect.Descriptor instead.
 func (*RecoverUserResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{262}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{263}
 }
 
 func (x *RecoverUserResult) GetAuthenticatorId() []string {
@@ -22725,7 +22941,7 @@ type SetOrganizationFeatureResult struct {
 
 func (x *SetOrganizationFeatureResult) Reset() {
 	*x = SetOrganizationFeatureResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[263]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[264]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22737,7 +22953,7 @@ func (x *SetOrganizationFeatureResult) String() string {
 func (*SetOrganizationFeatureResult) ProtoMessage() {}
 
 func (x *SetOrganizationFeatureResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[263]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[264]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22750,7 +22966,7 @@ func (x *SetOrganizationFeatureResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetOrganizationFeatureResult.ProtoReflect.Descriptor instead.
 func (*SetOrganizationFeatureResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{263}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{264}
 }
 
 func (x *SetOrganizationFeatureResult) GetFeatures() []*v12.Feature {
@@ -22769,7 +22985,7 @@ type RemoveOrganizationFeatureResult struct {
 
 func (x *RemoveOrganizationFeatureResult) Reset() {
 	*x = RemoveOrganizationFeatureResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[264]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[265]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22781,7 +22997,7 @@ func (x *RemoveOrganizationFeatureResult) String() string {
 func (*RemoveOrganizationFeatureResult) ProtoMessage() {}
 
 func (x *RemoveOrganizationFeatureResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[264]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[265]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22794,7 +23010,7 @@ func (x *RemoveOrganizationFeatureResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveOrganizationFeatureResult.ProtoReflect.Descriptor instead.
 func (*RemoveOrganizationFeatureResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{264}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{265}
 }
 
 func (x *RemoveOrganizationFeatureResult) GetFeatures() []*v12.Feature {
@@ -22814,7 +23030,7 @@ type ExportPrivateKeyResult struct {
 
 func (x *ExportPrivateKeyResult) Reset() {
 	*x = ExportPrivateKeyResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[265]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[266]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22826,7 +23042,7 @@ func (x *ExportPrivateKeyResult) String() string {
 func (*ExportPrivateKeyResult) ProtoMessage() {}
 
 func (x *ExportPrivateKeyResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[265]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[266]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22839,7 +23055,7 @@ func (x *ExportPrivateKeyResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportPrivateKeyResult.ProtoReflect.Descriptor instead.
 func (*ExportPrivateKeyResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{265}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{266}
 }
 
 func (x *ExportPrivateKeyResult) GetPrivateKeyId() string {
@@ -22866,7 +23082,7 @@ type ExportWalletResult struct {
 
 func (x *ExportWalletResult) Reset() {
 	*x = ExportWalletResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[266]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[267]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22878,7 +23094,7 @@ func (x *ExportWalletResult) String() string {
 func (*ExportWalletResult) ProtoMessage() {}
 
 func (x *ExportWalletResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[266]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[267]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22891,7 +23107,7 @@ func (x *ExportWalletResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportWalletResult.ProtoReflect.Descriptor instead.
 func (*ExportWalletResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{266}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{267}
 }
 
 func (x *ExportWalletResult) GetWalletId() string {
@@ -22918,7 +23134,7 @@ type ExportWalletAccountResult struct {
 
 func (x *ExportWalletAccountResult) Reset() {
 	*x = ExportWalletAccountResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[267]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[268]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22930,7 +23146,7 @@ func (x *ExportWalletAccountResult) String() string {
 func (*ExportWalletAccountResult) ProtoMessage() {}
 
 func (x *ExportWalletAccountResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[267]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[268]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22943,7 +23159,7 @@ func (x *ExportWalletAccountResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportWalletAccountResult.ProtoReflect.Descriptor instead.
 func (*ExportWalletAccountResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{267}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{268}
 }
 
 func (x *ExportWalletAccountResult) GetAddress() string {
@@ -22969,7 +23185,7 @@ type InitImportWalletResult struct {
 
 func (x *InitImportWalletResult) Reset() {
 	*x = InitImportWalletResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[268]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[269]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22981,7 +23197,7 @@ func (x *InitImportWalletResult) String() string {
 func (*InitImportWalletResult) ProtoMessage() {}
 
 func (x *InitImportWalletResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[268]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[269]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22994,7 +23210,7 @@ func (x *InitImportWalletResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitImportWalletResult.ProtoReflect.Descriptor instead.
 func (*InitImportWalletResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{268}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{269}
 }
 
 func (x *InitImportWalletResult) GetImportBundle() string {
@@ -23014,7 +23230,7 @@ type ImportWalletResult struct {
 
 func (x *ImportWalletResult) Reset() {
 	*x = ImportWalletResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[269]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[270]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23026,7 +23242,7 @@ func (x *ImportWalletResult) String() string {
 func (*ImportWalletResult) ProtoMessage() {}
 
 func (x *ImportWalletResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[269]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[270]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23039,7 +23255,7 @@ func (x *ImportWalletResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportWalletResult.ProtoReflect.Descriptor instead.
 func (*ImportWalletResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{269}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{270}
 }
 
 func (x *ImportWalletResult) GetWalletId() string {
@@ -23065,7 +23281,7 @@ type InitImportPrivateKeyResult struct {
 
 func (x *InitImportPrivateKeyResult) Reset() {
 	*x = InitImportPrivateKeyResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[270]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[271]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23077,7 +23293,7 @@ func (x *InitImportPrivateKeyResult) String() string {
 func (*InitImportPrivateKeyResult) ProtoMessage() {}
 
 func (x *InitImportPrivateKeyResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[270]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[271]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23090,7 +23306,7 @@ func (x *InitImportPrivateKeyResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitImportPrivateKeyResult.ProtoReflect.Descriptor instead.
 func (*InitImportPrivateKeyResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{270}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{271}
 }
 
 func (x *InitImportPrivateKeyResult) GetImportBundle() string {
@@ -23110,7 +23326,7 @@ type ImportPrivateKeyResult struct {
 
 func (x *ImportPrivateKeyResult) Reset() {
 	*x = ImportPrivateKeyResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[271]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[272]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23122,7 +23338,7 @@ func (x *ImportPrivateKeyResult) String() string {
 func (*ImportPrivateKeyResult) ProtoMessage() {}
 
 func (x *ImportPrivateKeyResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[271]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[272]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23135,7 +23351,7 @@ func (x *ImportPrivateKeyResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportPrivateKeyResult.ProtoReflect.Descriptor instead.
 func (*ImportPrivateKeyResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{271}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{272}
 }
 
 func (x *ImportPrivateKeyResult) GetPrivateKeyId() string {
@@ -23161,7 +23377,7 @@ type CreateOauthProvidersResult struct {
 
 func (x *CreateOauthProvidersResult) Reset() {
 	*x = CreateOauthProvidersResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[272]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[273]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23173,7 +23389,7 @@ func (x *CreateOauthProvidersResult) String() string {
 func (*CreateOauthProvidersResult) ProtoMessage() {}
 
 func (x *CreateOauthProvidersResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[272]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[273]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23186,7 +23402,7 @@ func (x *CreateOauthProvidersResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateOauthProvidersResult.ProtoReflect.Descriptor instead.
 func (*CreateOauthProvidersResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{272}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{273}
 }
 
 func (x *CreateOauthProvidersResult) GetProviderIds() []string {
@@ -23205,7 +23421,7 @@ type CreateOauthProvidersResultV2 struct {
 
 func (x *CreateOauthProvidersResultV2) Reset() {
 	*x = CreateOauthProvidersResultV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[273]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[274]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23217,7 +23433,7 @@ func (x *CreateOauthProvidersResultV2) String() string {
 func (*CreateOauthProvidersResultV2) ProtoMessage() {}
 
 func (x *CreateOauthProvidersResultV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[273]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[274]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23230,7 +23446,7 @@ func (x *CreateOauthProvidersResultV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateOauthProvidersResultV2.ProtoReflect.Descriptor instead.
 func (*CreateOauthProvidersResultV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{273}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{274}
 }
 
 func (x *CreateOauthProvidersResultV2) GetProviderIds() []string {
@@ -23249,7 +23465,7 @@ type DeleteOauthProvidersResult struct {
 
 func (x *DeleteOauthProvidersResult) Reset() {
 	*x = DeleteOauthProvidersResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[274]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[275]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23261,7 +23477,7 @@ func (x *DeleteOauthProvidersResult) String() string {
 func (*DeleteOauthProvidersResult) ProtoMessage() {}
 
 func (x *DeleteOauthProvidersResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[274]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[275]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23274,7 +23490,7 @@ func (x *DeleteOauthProvidersResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteOauthProvidersResult.ProtoReflect.Descriptor instead.
 func (*DeleteOauthProvidersResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{274}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{275}
 }
 
 func (x *DeleteOauthProvidersResult) GetProviderIds() []string {
@@ -23293,7 +23509,7 @@ type DeletePrivateKeysResult struct {
 
 func (x *DeletePrivateKeysResult) Reset() {
 	*x = DeletePrivateKeysResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[275]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[276]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23305,7 +23521,7 @@ func (x *DeletePrivateKeysResult) String() string {
 func (*DeletePrivateKeysResult) ProtoMessage() {}
 
 func (x *DeletePrivateKeysResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[275]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[276]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23318,7 +23534,7 @@ func (x *DeletePrivateKeysResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePrivateKeysResult.ProtoReflect.Descriptor instead.
 func (*DeletePrivateKeysResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{275}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{276}
 }
 
 func (x *DeletePrivateKeysResult) GetPrivateKeyIds() []string {
@@ -23337,7 +23553,7 @@ type DeleteWalletsResult struct {
 
 func (x *DeleteWalletsResult) Reset() {
 	*x = DeleteWalletsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[276]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[277]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23349,7 +23565,7 @@ func (x *DeleteWalletsResult) String() string {
 func (*DeleteWalletsResult) ProtoMessage() {}
 
 func (x *DeleteWalletsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[276]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[277]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23362,7 +23578,7 @@ func (x *DeleteWalletsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteWalletsResult.ProtoReflect.Descriptor instead.
 func (*DeleteWalletsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{276}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{277}
 }
 
 func (x *DeleteWalletsResult) GetWalletIds() []string {
@@ -23381,7 +23597,7 @@ type DeleteSubOrganizationResult struct {
 
 func (x *DeleteSubOrganizationResult) Reset() {
 	*x = DeleteSubOrganizationResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[277]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[278]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23393,7 +23609,7 @@ func (x *DeleteSubOrganizationResult) String() string {
 func (*DeleteSubOrganizationResult) ProtoMessage() {}
 
 func (x *DeleteSubOrganizationResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[277]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[278]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23406,7 +23622,7 @@ func (x *DeleteSubOrganizationResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSubOrganizationResult.ProtoReflect.Descriptor instead.
 func (*DeleteSubOrganizationResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{277}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{278}
 }
 
 func (x *DeleteSubOrganizationResult) GetSubOrganizationUuid() string {
@@ -23425,7 +23641,7 @@ type CreateOauth2CredentialResult struct {
 
 func (x *CreateOauth2CredentialResult) Reset() {
 	*x = CreateOauth2CredentialResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[278]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[279]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23437,7 +23653,7 @@ func (x *CreateOauth2CredentialResult) String() string {
 func (*CreateOauth2CredentialResult) ProtoMessage() {}
 
 func (x *CreateOauth2CredentialResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[278]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[279]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23450,7 +23666,7 @@ func (x *CreateOauth2CredentialResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateOauth2CredentialResult.ProtoReflect.Descriptor instead.
 func (*CreateOauth2CredentialResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{278}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{279}
 }
 
 func (x *CreateOauth2CredentialResult) GetOauth2CredentialId() string {
@@ -23469,7 +23685,7 @@ type UpdateOauth2CredentialResult struct {
 
 func (x *UpdateOauth2CredentialResult) Reset() {
 	*x = UpdateOauth2CredentialResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[279]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[280]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23481,7 +23697,7 @@ func (x *UpdateOauth2CredentialResult) String() string {
 func (*UpdateOauth2CredentialResult) ProtoMessage() {}
 
 func (x *UpdateOauth2CredentialResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[279]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[280]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23494,7 +23710,7 @@ func (x *UpdateOauth2CredentialResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateOauth2CredentialResult.ProtoReflect.Descriptor instead.
 func (*UpdateOauth2CredentialResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{279}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{280}
 }
 
 func (x *UpdateOauth2CredentialResult) GetOauth2CredentialId() string {
@@ -23513,7 +23729,7 @@ type DeleteOauth2CredentialResult struct {
 
 func (x *DeleteOauth2CredentialResult) Reset() {
 	*x = DeleteOauth2CredentialResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[280]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[281]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23525,7 +23741,7 @@ func (x *DeleteOauth2CredentialResult) String() string {
 func (*DeleteOauth2CredentialResult) ProtoMessage() {}
 
 func (x *DeleteOauth2CredentialResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[280]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[281]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23538,7 +23754,7 @@ func (x *DeleteOauth2CredentialResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteOauth2CredentialResult.ProtoReflect.Descriptor instead.
 func (*DeleteOauth2CredentialResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{280}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{281}
 }
 
 func (x *DeleteOauth2CredentialResult) GetOauth2CredentialId() string {
@@ -23557,7 +23773,7 @@ type InitOauth2AuthenticateResult struct {
 
 func (x *InitOauth2AuthenticateResult) Reset() {
 	*x = InitOauth2AuthenticateResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[281]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[282]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23569,7 +23785,7 @@ func (x *InitOauth2AuthenticateResult) String() string {
 func (*InitOauth2AuthenticateResult) ProtoMessage() {}
 
 func (x *InitOauth2AuthenticateResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[281]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[282]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23582,7 +23798,7 @@ func (x *InitOauth2AuthenticateResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitOauth2AuthenticateResult.ProtoReflect.Descriptor instead.
 func (*InitOauth2AuthenticateResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{281}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{282}
 }
 
 func (x *InitOauth2AuthenticateResult) GetEnclaveTargetMessage() string {
@@ -23601,7 +23817,7 @@ type Oauth2AuthenticateResult struct {
 
 func (x *Oauth2AuthenticateResult) Reset() {
 	*x = Oauth2AuthenticateResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[282]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[283]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23613,7 +23829,7 @@ func (x *Oauth2AuthenticateResult) String() string {
 func (*Oauth2AuthenticateResult) ProtoMessage() {}
 
 func (x *Oauth2AuthenticateResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[282]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[283]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23626,7 +23842,7 @@ func (x *Oauth2AuthenticateResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Oauth2AuthenticateResult.ProtoReflect.Descriptor instead.
 func (*Oauth2AuthenticateResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{282}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{283}
 }
 
 func (x *Oauth2AuthenticateResult) GetOidcToken() string {
@@ -23645,7 +23861,7 @@ type DeleteWalletAccountsResult struct {
 
 func (x *DeleteWalletAccountsResult) Reset() {
 	*x = DeleteWalletAccountsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[283]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[284]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23657,7 +23873,7 @@ func (x *DeleteWalletAccountsResult) String() string {
 func (*DeleteWalletAccountsResult) ProtoMessage() {}
 
 func (x *DeleteWalletAccountsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[283]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[284]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23670,7 +23886,7 @@ func (x *DeleteWalletAccountsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteWalletAccountsResult.ProtoReflect.Descriptor instead.
 func (*DeleteWalletAccountsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{283}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{284}
 }
 
 func (x *DeleteWalletAccountsResult) GetWalletAccountIds() []string {
@@ -23689,7 +23905,7 @@ type DeletePoliciesResult struct {
 
 func (x *DeletePoliciesResult) Reset() {
 	*x = DeletePoliciesResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[284]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[285]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23701,7 +23917,7 @@ func (x *DeletePoliciesResult) String() string {
 func (*DeletePoliciesResult) ProtoMessage() {}
 
 func (x *DeletePoliciesResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[284]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[285]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23714,7 +23930,7 @@ func (x *DeletePoliciesResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePoliciesResult.ProtoReflect.Descriptor instead.
 func (*DeletePoliciesResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{284}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{285}
 }
 
 func (x *DeletePoliciesResult) GetPolicyIds() []string {
@@ -23739,7 +23955,7 @@ type CreateTvcAppResult struct {
 
 func (x *CreateTvcAppResult) Reset() {
 	*x = CreateTvcAppResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[285]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[286]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23751,7 +23967,7 @@ func (x *CreateTvcAppResult) String() string {
 func (*CreateTvcAppResult) ProtoMessage() {}
 
 func (x *CreateTvcAppResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[285]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[286]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23764,7 +23980,7 @@ func (x *CreateTvcAppResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTvcAppResult.ProtoReflect.Descriptor instead.
 func (*CreateTvcAppResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{285}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{286}
 }
 
 func (x *CreateTvcAppResult) GetAppId() string {
@@ -23826,7 +24042,7 @@ type CreateTvcDeploymentResult struct {
 
 func (x *CreateTvcDeploymentResult) Reset() {
 	*x = CreateTvcDeploymentResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[286]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[287]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23838,7 +24054,7 @@ func (x *CreateTvcDeploymentResult) String() string {
 func (*CreateTvcDeploymentResult) ProtoMessage() {}
 
 func (x *CreateTvcDeploymentResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[286]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[287]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23851,7 +24067,7 @@ func (x *CreateTvcDeploymentResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTvcDeploymentResult.ProtoReflect.Descriptor instead.
 func (*CreateTvcDeploymentResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{286}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{287}
 }
 
 func (x *CreateTvcDeploymentResult) GetDeploymentId() string {
@@ -23877,7 +24093,7 @@ type CreateTvcManifestApprovalsResult struct {
 
 func (x *CreateTvcManifestApprovalsResult) Reset() {
 	*x = CreateTvcManifestApprovalsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[287]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[288]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23889,7 +24105,7 @@ func (x *CreateTvcManifestApprovalsResult) String() string {
 func (*CreateTvcManifestApprovalsResult) ProtoMessage() {}
 
 func (x *CreateTvcManifestApprovalsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[287]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[288]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23902,7 +24118,7 @@ func (x *CreateTvcManifestApprovalsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTvcManifestApprovalsResult.ProtoReflect.Descriptor instead.
 func (*CreateTvcManifestApprovalsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{287}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{288}
 }
 
 func (x *CreateTvcManifestApprovalsResult) GetApprovalIds() []string {
@@ -23921,7 +24137,7 @@ type PostTvcQuorumKeyShareResult struct {
 
 func (x *PostTvcQuorumKeyShareResult) Reset() {
 	*x = PostTvcQuorumKeyShareResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[288]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[289]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23933,7 +24149,7 @@ func (x *PostTvcQuorumKeyShareResult) String() string {
 func (*PostTvcQuorumKeyShareResult) ProtoMessage() {}
 
 func (x *PostTvcQuorumKeyShareResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[288]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[289]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23946,7 +24162,7 @@ func (x *PostTvcQuorumKeyShareResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PostTvcQuorumKeyShareResult.ProtoReflect.Descriptor instead.
 func (*PostTvcQuorumKeyShareResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{288}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{289}
 }
 
 func (x *PostTvcQuorumKeyShareResult) GetProvisioningShareId() string {
@@ -23968,7 +24184,7 @@ type CreateTvcOperatorResult struct {
 
 func (x *CreateTvcOperatorResult) Reset() {
 	*x = CreateTvcOperatorResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[289]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[290]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23980,7 +24196,7 @@ func (x *CreateTvcOperatorResult) String() string {
 func (*CreateTvcOperatorResult) ProtoMessage() {}
 
 func (x *CreateTvcOperatorResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[289]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[290]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23993,7 +24209,7 @@ func (x *CreateTvcOperatorResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTvcOperatorResult.ProtoReflect.Descriptor instead.
 func (*CreateTvcOperatorResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{289}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{290}
 }
 
 func (x *CreateTvcOperatorResult) GetWalletId() string {
@@ -24035,7 +24251,7 @@ type CreateTvcQuorumKeyResult struct {
 
 func (x *CreateTvcQuorumKeyResult) Reset() {
 	*x = CreateTvcQuorumKeyResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[290]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[291]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24047,7 +24263,7 @@ func (x *CreateTvcQuorumKeyResult) String() string {
 func (*CreateTvcQuorumKeyResult) ProtoMessage() {}
 
 func (x *CreateTvcQuorumKeyResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[290]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[291]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24060,7 +24276,7 @@ func (x *CreateTvcQuorumKeyResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTvcQuorumKeyResult.ProtoReflect.Descriptor instead.
 func (*CreateTvcQuorumKeyResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{290}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{291}
 }
 
 func (x *CreateTvcQuorumKeyResult) GetQuorumKeyId() string {
@@ -24093,7 +24309,7 @@ type ReEncryptTvcQuorumKeyShareResult struct {
 
 func (x *ReEncryptTvcQuorumKeyShareResult) Reset() {
 	*x = ReEncryptTvcQuorumKeyShareResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[291]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[292]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24105,7 +24321,7 @@ func (x *ReEncryptTvcQuorumKeyShareResult) String() string {
 func (*ReEncryptTvcQuorumKeyShareResult) ProtoMessage() {}
 
 func (x *ReEncryptTvcQuorumKeyShareResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[291]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[292]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24118,7 +24334,7 @@ func (x *ReEncryptTvcQuorumKeyShareResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReEncryptTvcQuorumKeyShareResult.ProtoReflect.Descriptor instead.
 func (*ReEncryptTvcQuorumKeyShareResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{291}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{292}
 }
 
 func (x *ReEncryptTvcQuorumKeyShareResult) GetProvisioningShareId() string {
@@ -24137,7 +24353,7 @@ type EthSendRawTransactionResult struct {
 
 func (x *EthSendRawTransactionResult) Reset() {
 	*x = EthSendRawTransactionResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[292]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[293]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24149,7 +24365,7 @@ func (x *EthSendRawTransactionResult) String() string {
 func (*EthSendRawTransactionResult) ProtoMessage() {}
 
 func (x *EthSendRawTransactionResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[292]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[293]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24162,7 +24378,7 @@ func (x *EthSendRawTransactionResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EthSendRawTransactionResult.ProtoReflect.Descriptor instead.
 func (*EthSendRawTransactionResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{292}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{293}
 }
 
 func (x *EthSendRawTransactionResult) GetTransactionHash() string {
@@ -24182,7 +24398,7 @@ type CreateFiatOnRampCredentialResult struct {
 
 func (x *CreateFiatOnRampCredentialResult) Reset() {
 	*x = CreateFiatOnRampCredentialResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[293]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[294]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24194,7 +24410,7 @@ func (x *CreateFiatOnRampCredentialResult) String() string {
 func (*CreateFiatOnRampCredentialResult) ProtoMessage() {}
 
 func (x *CreateFiatOnRampCredentialResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[293]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[294]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24207,7 +24423,7 @@ func (x *CreateFiatOnRampCredentialResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateFiatOnRampCredentialResult.ProtoReflect.Descriptor instead.
 func (*CreateFiatOnRampCredentialResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{293}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{294}
 }
 
 func (x *CreateFiatOnRampCredentialResult) GetFiatOnRampCredentialId() string {
@@ -24226,7 +24442,7 @@ type CreateFiatRampCredentialResult struct {
 
 func (x *CreateFiatRampCredentialResult) Reset() {
 	*x = CreateFiatRampCredentialResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[294]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[295]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24238,7 +24454,7 @@ func (x *CreateFiatRampCredentialResult) String() string {
 func (*CreateFiatRampCredentialResult) ProtoMessage() {}
 
 func (x *CreateFiatRampCredentialResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[294]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[295]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24251,7 +24467,7 @@ func (x *CreateFiatRampCredentialResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateFiatRampCredentialResult.ProtoReflect.Descriptor instead.
 func (*CreateFiatRampCredentialResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{294}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{295}
 }
 
 func (x *CreateFiatRampCredentialResult) GetCredentialId() string {
@@ -24271,7 +24487,7 @@ type UpdateFiatOnRampCredentialResult struct {
 
 func (x *UpdateFiatOnRampCredentialResult) Reset() {
 	*x = UpdateFiatOnRampCredentialResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[295]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[296]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24283,7 +24499,7 @@ func (x *UpdateFiatOnRampCredentialResult) String() string {
 func (*UpdateFiatOnRampCredentialResult) ProtoMessage() {}
 
 func (x *UpdateFiatOnRampCredentialResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[295]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[296]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24296,7 +24512,7 @@ func (x *UpdateFiatOnRampCredentialResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateFiatOnRampCredentialResult.ProtoReflect.Descriptor instead.
 func (*UpdateFiatOnRampCredentialResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{295}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{296}
 }
 
 func (x *UpdateFiatOnRampCredentialResult) GetFiatOnRampCredentialId() string {
@@ -24315,7 +24531,7 @@ type UpdateFiatRampCredentialResult struct {
 
 func (x *UpdateFiatRampCredentialResult) Reset() {
 	*x = UpdateFiatRampCredentialResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[296]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[297]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24327,7 +24543,7 @@ func (x *UpdateFiatRampCredentialResult) String() string {
 func (*UpdateFiatRampCredentialResult) ProtoMessage() {}
 
 func (x *UpdateFiatRampCredentialResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[296]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[297]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24340,7 +24556,7 @@ func (x *UpdateFiatRampCredentialResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateFiatRampCredentialResult.ProtoReflect.Descriptor instead.
 func (*UpdateFiatRampCredentialResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{296}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{297}
 }
 
 func (x *UpdateFiatRampCredentialResult) GetCredentialId() string {
@@ -24359,7 +24575,7 @@ type DeleteFiatOnRampCredentialResult struct {
 
 func (x *DeleteFiatOnRampCredentialResult) Reset() {
 	*x = DeleteFiatOnRampCredentialResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[297]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[298]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24371,7 +24587,7 @@ func (x *DeleteFiatOnRampCredentialResult) String() string {
 func (*DeleteFiatOnRampCredentialResult) ProtoMessage() {}
 
 func (x *DeleteFiatOnRampCredentialResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[297]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[298]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24384,7 +24600,7 @@ func (x *DeleteFiatOnRampCredentialResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteFiatOnRampCredentialResult.ProtoReflect.Descriptor instead.
 func (*DeleteFiatOnRampCredentialResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{297}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{298}
 }
 
 func (x *DeleteFiatOnRampCredentialResult) GetFiatOnRampCredentialId() string {
@@ -24403,7 +24619,7 @@ type EthSendTransactionResult struct {
 
 func (x *EthSendTransactionResult) Reset() {
 	*x = EthSendTransactionResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[298]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[299]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24415,7 +24631,7 @@ func (x *EthSendTransactionResult) String() string {
 func (*EthSendTransactionResult) ProtoMessage() {}
 
 func (x *EthSendTransactionResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[298]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[299]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24428,7 +24644,7 @@ func (x *EthSendTransactionResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EthSendTransactionResult.ProtoReflect.Descriptor instead.
 func (*EthSendTransactionResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{298}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{299}
 }
 
 func (x *EthSendTransactionResult) GetSendTransactionStatusId() string {
@@ -24447,7 +24663,7 @@ type EthSendTransactionResultV2 struct {
 
 func (x *EthSendTransactionResultV2) Reset() {
 	*x = EthSendTransactionResultV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[299]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[300]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24459,7 +24675,7 @@ func (x *EthSendTransactionResultV2) String() string {
 func (*EthSendTransactionResultV2) ProtoMessage() {}
 
 func (x *EthSendTransactionResultV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[299]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[300]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24472,7 +24688,7 @@ func (x *EthSendTransactionResultV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EthSendTransactionResultV2.ProtoReflect.Descriptor instead.
 func (*EthSendTransactionResultV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{299}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{300}
 }
 
 func (x *EthSendTransactionResultV2) GetSendTransactionStatusId() string {
@@ -24491,7 +24707,7 @@ type SolSendTransactionResult struct {
 
 func (x *SolSendTransactionResult) Reset() {
 	*x = SolSendTransactionResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[300]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[301]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24503,7 +24719,7 @@ func (x *SolSendTransactionResult) String() string {
 func (*SolSendTransactionResult) ProtoMessage() {}
 
 func (x *SolSendTransactionResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[300]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[301]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24516,7 +24732,7 @@ func (x *SolSendTransactionResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SolSendTransactionResult.ProtoReflect.Descriptor instead.
 func (*SolSendTransactionResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{300}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{301}
 }
 
 func (x *SolSendTransactionResult) GetSendTransactionStatusId() string {
@@ -24535,7 +24751,7 @@ type SolSendTransactionResultV2 struct {
 
 func (x *SolSendTransactionResultV2) Reset() {
 	*x = SolSendTransactionResultV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[301]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[302]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24547,7 +24763,7 @@ func (x *SolSendTransactionResultV2) String() string {
 func (*SolSendTransactionResultV2) ProtoMessage() {}
 
 func (x *SolSendTransactionResultV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[301]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[302]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24560,7 +24776,7 @@ func (x *SolSendTransactionResultV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SolSendTransactionResultV2.ProtoReflect.Descriptor instead.
 func (*SolSendTransactionResultV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{301}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{302}
 }
 
 func (x *SolSendTransactionResultV2) GetSendTransactionStatusId() string {
@@ -24586,7 +24802,7 @@ type ExecuteSwapResult struct {
 
 func (x *ExecuteSwapResult) Reset() {
 	*x = ExecuteSwapResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[302]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[303]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24598,7 +24814,7 @@ func (x *ExecuteSwapResult) String() string {
 func (*ExecuteSwapResult) ProtoMessage() {}
 
 func (x *ExecuteSwapResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[302]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[303]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24611,7 +24827,7 @@ func (x *ExecuteSwapResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteSwapResult.ProtoReflect.Descriptor instead.
 func (*ExecuteSwapResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{302}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{303}
 }
 
 func (x *ExecuteSwapResult) GetSwapRequestId() string {
@@ -24686,7 +24902,7 @@ type SwapQuote struct {
 
 func (x *SwapQuote) Reset() {
 	*x = SwapQuote{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[303]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[304]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24698,7 +24914,7 @@ func (x *SwapQuote) String() string {
 func (*SwapQuote) ProtoMessage() {}
 
 func (x *SwapQuote) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[303]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[304]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24711,7 +24927,7 @@ func (x *SwapQuote) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SwapQuote.ProtoReflect.Descriptor instead.
 func (*SwapQuote) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{303}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{304}
 }
 
 func (x *SwapQuote) GetQuoteId() string {
@@ -24779,7 +24995,7 @@ type CreateSwapQuoteResult struct {
 
 func (x *CreateSwapQuoteResult) Reset() {
 	*x = CreateSwapQuoteResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[304]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[305]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24791,7 +25007,7 @@ func (x *CreateSwapQuoteResult) String() string {
 func (*CreateSwapQuoteResult) ProtoMessage() {}
 
 func (x *CreateSwapQuoteResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[304]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[305]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24804,7 +25020,7 @@ func (x *CreateSwapQuoteResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSwapQuoteResult.ProtoReflect.Descriptor instead.
 func (*CreateSwapQuoteResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{304}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{305}
 }
 
 func (x *CreateSwapQuoteResult) GetQuotes() []*SwapQuote {
@@ -24828,7 +25044,7 @@ type WebhookEndpointData struct {
 
 func (x *WebhookEndpointData) Reset() {
 	*x = WebhookEndpointData{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[305]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[306]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24840,7 +25056,7 @@ func (x *WebhookEndpointData) String() string {
 func (*WebhookEndpointData) ProtoMessage() {}
 
 func (x *WebhookEndpointData) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[305]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[306]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24853,7 +25069,7 @@ func (x *WebhookEndpointData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WebhookEndpointData.ProtoReflect.Descriptor instead.
 func (*WebhookEndpointData) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{305}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{306}
 }
 
 func (x *WebhookEndpointData) GetEndpointId() string {
@@ -24908,7 +25124,7 @@ type CreateWebhookEndpointResult struct {
 
 func (x *CreateWebhookEndpointResult) Reset() {
 	*x = CreateWebhookEndpointResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[306]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[307]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24920,7 +25136,7 @@ func (x *CreateWebhookEndpointResult) String() string {
 func (*CreateWebhookEndpointResult) ProtoMessage() {}
 
 func (x *CreateWebhookEndpointResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[306]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[307]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24933,7 +25149,7 @@ func (x *CreateWebhookEndpointResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateWebhookEndpointResult.ProtoReflect.Descriptor instead.
 func (*CreateWebhookEndpointResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{306}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{307}
 }
 
 func (x *CreateWebhookEndpointResult) GetEndpointId() string {
@@ -24960,7 +25176,7 @@ type UpdateWebhookEndpointResult struct {
 
 func (x *UpdateWebhookEndpointResult) Reset() {
 	*x = UpdateWebhookEndpointResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[307]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[308]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24972,7 +25188,7 @@ func (x *UpdateWebhookEndpointResult) String() string {
 func (*UpdateWebhookEndpointResult) ProtoMessage() {}
 
 func (x *UpdateWebhookEndpointResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[307]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[308]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24985,7 +25201,7 @@ func (x *UpdateWebhookEndpointResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateWebhookEndpointResult.ProtoReflect.Descriptor instead.
 func (*UpdateWebhookEndpointResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{307}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{308}
 }
 
 func (x *UpdateWebhookEndpointResult) GetEndpointId() string {
@@ -25011,7 +25227,7 @@ type DeleteWebhookEndpointResult struct {
 
 func (x *DeleteWebhookEndpointResult) Reset() {
 	*x = DeleteWebhookEndpointResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[308]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[309]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25023,7 +25239,7 @@ func (x *DeleteWebhookEndpointResult) String() string {
 func (*DeleteWebhookEndpointResult) ProtoMessage() {}
 
 func (x *DeleteWebhookEndpointResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[308]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[309]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25036,7 +25252,7 @@ func (x *DeleteWebhookEndpointResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteWebhookEndpointResult.ProtoReflect.Descriptor instead.
 func (*DeleteWebhookEndpointResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{308}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{309}
 }
 
 func (x *DeleteWebhookEndpointResult) GetEndpointId() string {
@@ -25057,7 +25273,7 @@ type WebhookSubscriptionParams struct {
 
 func (x *WebhookSubscriptionParams) Reset() {
 	*x = WebhookSubscriptionParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[309]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[310]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25069,7 +25285,7 @@ func (x *WebhookSubscriptionParams) String() string {
 func (*WebhookSubscriptionParams) ProtoMessage() {}
 
 func (x *WebhookSubscriptionParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[309]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[310]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25082,7 +25298,7 @@ func (x *WebhookSubscriptionParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WebhookSubscriptionParams.ProtoReflect.Descriptor instead.
 func (*WebhookSubscriptionParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{309}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{310}
 }
 
 func (x *WebhookSubscriptionParams) GetEventType() string {
@@ -25115,7 +25331,7 @@ type CreateMfaPolicyResult struct {
 
 func (x *CreateMfaPolicyResult) Reset() {
 	*x = CreateMfaPolicyResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[310]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[311]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25127,7 +25343,7 @@ func (x *CreateMfaPolicyResult) String() string {
 func (*CreateMfaPolicyResult) ProtoMessage() {}
 
 func (x *CreateMfaPolicyResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[310]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[311]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25140,7 +25356,7 @@ func (x *CreateMfaPolicyResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateMfaPolicyResult.ProtoReflect.Descriptor instead.
 func (*CreateMfaPolicyResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{310}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{311}
 }
 
 func (x *CreateMfaPolicyResult) GetMfaPolicyId() string {
@@ -25159,7 +25375,7 @@ type UpdateMfaPolicyResult struct {
 
 func (x *UpdateMfaPolicyResult) Reset() {
 	*x = UpdateMfaPolicyResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[311]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[312]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25171,7 +25387,7 @@ func (x *UpdateMfaPolicyResult) String() string {
 func (*UpdateMfaPolicyResult) ProtoMessage() {}
 
 func (x *UpdateMfaPolicyResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[311]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[312]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25184,7 +25400,7 @@ func (x *UpdateMfaPolicyResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMfaPolicyResult.ProtoReflect.Descriptor instead.
 func (*UpdateMfaPolicyResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{311}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{312}
 }
 
 func (x *UpdateMfaPolicyResult) GetMfaPolicyId() string {
@@ -25203,7 +25419,7 @@ type DeleteMfaPolicyResult struct {
 
 func (x *DeleteMfaPolicyResult) Reset() {
 	*x = DeleteMfaPolicyResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[312]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[313]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25215,7 +25431,7 @@ func (x *DeleteMfaPolicyResult) String() string {
 func (*DeleteMfaPolicyResult) ProtoMessage() {}
 
 func (x *DeleteMfaPolicyResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[312]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[313]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25228,7 +25444,7 @@ func (x *DeleteMfaPolicyResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteMfaPolicyResult.ProtoReflect.Descriptor instead.
 func (*DeleteMfaPolicyResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{312}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{313}
 }
 
 func (x *DeleteMfaPolicyResult) GetMfaPolicyId() string {
@@ -25247,7 +25463,7 @@ type CreateSessionProfileResult struct {
 
 func (x *CreateSessionProfileResult) Reset() {
 	*x = CreateSessionProfileResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[313]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[314]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25259,7 +25475,7 @@ func (x *CreateSessionProfileResult) String() string {
 func (*CreateSessionProfileResult) ProtoMessage() {}
 
 func (x *CreateSessionProfileResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[313]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[314]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25272,7 +25488,7 @@ func (x *CreateSessionProfileResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSessionProfileResult.ProtoReflect.Descriptor instead.
 func (*CreateSessionProfileResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{313}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{314}
 }
 
 func (x *CreateSessionProfileResult) GetSessionProfileId() string {
@@ -25293,7 +25509,7 @@ type EarnDeployWrapperResult struct {
 
 func (x *EarnDeployWrapperResult) Reset() {
 	*x = EarnDeployWrapperResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[314]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[315]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25305,7 +25521,7 @@ func (x *EarnDeployWrapperResult) String() string {
 func (*EarnDeployWrapperResult) ProtoMessage() {}
 
 func (x *EarnDeployWrapperResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[314]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[315]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25318,7 +25534,7 @@ func (x *EarnDeployWrapperResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EarnDeployWrapperResult.ProtoReflect.Descriptor instead.
 func (*EarnDeployWrapperResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{314}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{315}
 }
 
 func (x *EarnDeployWrapperResult) GetWrapperAddress() string {
@@ -25351,7 +25567,7 @@ type EarnDepositResult struct {
 
 func (x *EarnDepositResult) Reset() {
 	*x = EarnDepositResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[315]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[316]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25363,7 +25579,7 @@ func (x *EarnDepositResult) String() string {
 func (*EarnDepositResult) ProtoMessage() {}
 
 func (x *EarnDepositResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[315]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[316]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25376,7 +25592,7 @@ func (x *EarnDepositResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EarnDepositResult.ProtoReflect.Descriptor instead.
 func (*EarnDepositResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{315}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{316}
 }
 
 func (x *EarnDepositResult) GetDepositRequestId() string {
@@ -25395,7 +25611,7 @@ type EarnWithdrawResult struct {
 
 func (x *EarnWithdrawResult) Reset() {
 	*x = EarnWithdrawResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[316]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[317]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25407,7 +25623,7 @@ func (x *EarnWithdrawResult) String() string {
 func (*EarnWithdrawResult) ProtoMessage() {}
 
 func (x *EarnWithdrawResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[316]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[317]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25420,7 +25636,7 @@ func (x *EarnWithdrawResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EarnWithdrawResult.ProtoReflect.Descriptor instead.
 func (*EarnWithdrawResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{316}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{317}
 }
 
 func (x *EarnWithdrawResult) GetWithdrawRequestId() string {
@@ -25440,7 +25656,7 @@ type EarnSetWrapperStateResult struct {
 
 func (x *EarnSetWrapperStateResult) Reset() {
 	*x = EarnSetWrapperStateResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[317]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[318]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25452,7 +25668,7 @@ func (x *EarnSetWrapperStateResult) String() string {
 func (*EarnSetWrapperStateResult) ProtoMessage() {}
 
 func (x *EarnSetWrapperStateResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[317]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[318]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25465,7 +25681,7 @@ func (x *EarnSetWrapperStateResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EarnSetWrapperStateResult.ProtoReflect.Descriptor instead.
 func (*EarnSetWrapperStateResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{317}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{318}
 }
 
 func (x *EarnSetWrapperStateResult) GetWrapperAddress() string {
@@ -25491,7 +25707,7 @@ type ClaimEarnFeesResult struct {
 
 func (x *ClaimEarnFeesResult) Reset() {
 	*x = ClaimEarnFeesResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[318]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[319]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25503,7 +25719,7 @@ func (x *ClaimEarnFeesResult) String() string {
 func (*ClaimEarnFeesResult) ProtoMessage() {}
 
 func (x *ClaimEarnFeesResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[318]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[319]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25516,7 +25732,7 @@ func (x *ClaimEarnFeesResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClaimEarnFeesResult.ProtoReflect.Descriptor instead.
 func (*ClaimEarnFeesResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{318}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{319}
 }
 
 func (x *ClaimEarnFeesResult) GetClaimRequestId() string {
@@ -25535,7 +25751,7 @@ type EarnClaimRewardsResult struct {
 
 func (x *EarnClaimRewardsResult) Reset() {
 	*x = EarnClaimRewardsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[319]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[320]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25547,7 +25763,7 @@ func (x *EarnClaimRewardsResult) String() string {
 func (*EarnClaimRewardsResult) ProtoMessage() {}
 
 func (x *EarnClaimRewardsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[319]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[320]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25560,7 +25776,7 @@ func (x *EarnClaimRewardsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EarnClaimRewardsResult.ProtoReflect.Descriptor instead.
 func (*EarnClaimRewardsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{319}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{320}
 }
 
 func (x *EarnClaimRewardsResult) GetClaimRequestId() string {
@@ -25580,7 +25796,7 @@ type OauthProviderParams struct {
 
 func (x *OauthProviderParams) Reset() {
 	*x = OauthProviderParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[320]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[321]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25592,7 +25808,7 @@ func (x *OauthProviderParams) String() string {
 func (*OauthProviderParams) ProtoMessage() {}
 
 func (x *OauthProviderParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[320]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[321]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25605,7 +25821,7 @@ func (x *OauthProviderParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OauthProviderParams.ProtoReflect.Descriptor instead.
 func (*OauthProviderParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{320}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{321}
 }
 
 func (x *OauthProviderParams) GetProviderName() string {
@@ -25636,7 +25852,7 @@ type OauthProviderParamsV2 struct {
 
 func (x *OauthProviderParamsV2) Reset() {
 	*x = OauthProviderParamsV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[321]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[322]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25648,7 +25864,7 @@ func (x *OauthProviderParamsV2) String() string {
 func (*OauthProviderParamsV2) ProtoMessage() {}
 
 func (x *OauthProviderParamsV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[321]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[322]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25661,7 +25877,7 @@ func (x *OauthProviderParamsV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OauthProviderParamsV2.ProtoReflect.Descriptor instead.
 func (*OauthProviderParamsV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{321}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{322}
 }
 
 func (x *OauthProviderParamsV2) GetProviderName() string {
@@ -25723,7 +25939,7 @@ type OidcClaims struct {
 
 func (x *OidcClaims) Reset() {
 	*x = OidcClaims{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[322]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[323]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25735,7 +25951,7 @@ func (x *OidcClaims) String() string {
 func (*OidcClaims) ProtoMessage() {}
 
 func (x *OidcClaims) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[322]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[323]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25748,7 +25964,7 @@ func (x *OidcClaims) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OidcClaims.ProtoReflect.Descriptor instead.
 func (*OidcClaims) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{322}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{323}
 }
 
 func (x *OidcClaims) GetIss() string {
@@ -25784,7 +26000,7 @@ type ApiKeyParamsV2 struct {
 
 func (x *ApiKeyParamsV2) Reset() {
 	*x = ApiKeyParamsV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[323]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[324]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25796,7 +26012,7 @@ func (x *ApiKeyParamsV2) String() string {
 func (*ApiKeyParamsV2) ProtoMessage() {}
 
 func (x *ApiKeyParamsV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[323]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[324]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25809,7 +26025,7 @@ func (x *ApiKeyParamsV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApiKeyParamsV2.ProtoReflect.Descriptor instead.
 func (*ApiKeyParamsV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{323}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{324}
 }
 
 func (x *ApiKeyParamsV2) GetApiKeyName() string {
@@ -25854,7 +26070,7 @@ type UserParams struct {
 
 func (x *UserParams) Reset() {
 	*x = UserParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[324]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[325]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25866,7 +26082,7 @@ func (x *UserParams) String() string {
 func (*UserParams) ProtoMessage() {}
 
 func (x *UserParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[324]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[325]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25879,7 +26095,7 @@ func (x *UserParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserParams.ProtoReflect.Descriptor instead.
 func (*UserParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{324}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{325}
 }
 
 func (x *UserParams) GetUserName() string {
@@ -25937,7 +26153,7 @@ type UserParamsV2 struct {
 
 func (x *UserParamsV2) Reset() {
 	*x = UserParamsV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[325]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[326]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25949,7 +26165,7 @@ func (x *UserParamsV2) String() string {
 func (*UserParamsV2) ProtoMessage() {}
 
 func (x *UserParamsV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[325]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[326]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25962,7 +26178,7 @@ func (x *UserParamsV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserParamsV2.ProtoReflect.Descriptor instead.
 func (*UserParamsV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{325}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{326}
 }
 
 func (x *UserParamsV2) GetUserName() string {
@@ -26015,7 +26231,7 @@ type UserParamsV3 struct {
 
 func (x *UserParamsV3) Reset() {
 	*x = UserParamsV3{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[326]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[327]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26027,7 +26243,7 @@ func (x *UserParamsV3) String() string {
 func (*UserParamsV3) ProtoMessage() {}
 
 func (x *UserParamsV3) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[326]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[327]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26040,7 +26256,7 @@ func (x *UserParamsV3) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserParamsV3.ProtoReflect.Descriptor instead.
 func (*UserParamsV3) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{326}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{327}
 }
 
 func (x *UserParamsV3) GetUserName() string {
@@ -26107,7 +26323,7 @@ type UserParamsV4 struct {
 
 func (x *UserParamsV4) Reset() {
 	*x = UserParamsV4{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[327]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[328]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26119,7 +26335,7 @@ func (x *UserParamsV4) String() string {
 func (*UserParamsV4) ProtoMessage() {}
 
 func (x *UserParamsV4) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[327]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[328]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26132,7 +26348,7 @@ func (x *UserParamsV4) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserParamsV4.ProtoReflect.Descriptor instead.
 func (*UserParamsV4) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{327}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{328}
 }
 
 func (x *UserParamsV4) GetUserName() string {
@@ -26196,7 +26412,7 @@ type AuthenticatorParams struct {
 
 func (x *AuthenticatorParams) Reset() {
 	*x = AuthenticatorParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[328]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[329]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26208,7 +26424,7 @@ func (x *AuthenticatorParams) String() string {
 func (*AuthenticatorParams) ProtoMessage() {}
 
 func (x *AuthenticatorParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[328]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[329]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26221,7 +26437,7 @@ func (x *AuthenticatorParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthenticatorParams.ProtoReflect.Descriptor instead.
 func (*AuthenticatorParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{328}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{329}
 }
 
 func (x *AuthenticatorParams) GetAuthenticatorName() string {
@@ -26263,7 +26479,7 @@ type AuthenticatorParamsV2 struct {
 
 func (x *AuthenticatorParamsV2) Reset() {
 	*x = AuthenticatorParamsV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[329]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[330]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26275,7 +26491,7 @@ func (x *AuthenticatorParamsV2) String() string {
 func (*AuthenticatorParamsV2) ProtoMessage() {}
 
 func (x *AuthenticatorParamsV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[329]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[330]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26288,7 +26504,7 @@ func (x *AuthenticatorParamsV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthenticatorParamsV2.ProtoReflect.Descriptor instead.
 func (*AuthenticatorParamsV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{329}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{330}
 }
 
 func (x *AuthenticatorParamsV2) GetAuthenticatorName() string {
@@ -26324,7 +26540,7 @@ type Attestation struct {
 
 func (x *Attestation) Reset() {
 	*x = Attestation{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[330]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[331]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26336,7 +26552,7 @@ func (x *Attestation) String() string {
 func (*Attestation) ProtoMessage() {}
 
 func (x *Attestation) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[330]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[331]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26349,7 +26565,7 @@ func (x *Attestation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Attestation.ProtoReflect.Descriptor instead.
 func (*Attestation) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{330}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{331}
 }
 
 func (x *Attestation) GetCredentialId() string {
@@ -26393,7 +26609,7 @@ type InvitationParams struct {
 
 func (x *InvitationParams) Reset() {
 	*x = InvitationParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[331]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[332]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26405,7 +26621,7 @@ func (x *InvitationParams) String() string {
 func (*InvitationParams) ProtoMessage() {}
 
 func (x *InvitationParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[331]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[332]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26418,7 +26634,7 @@ func (x *InvitationParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InvitationParams.ProtoReflect.Descriptor instead.
 func (*InvitationParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{331}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{332}
 }
 
 func (x *InvitationParams) GetReceiverUserName() string {
@@ -26468,7 +26684,7 @@ type ApiOnlyUserParams struct {
 
 func (x *ApiOnlyUserParams) Reset() {
 	*x = ApiOnlyUserParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[332]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[333]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26480,7 +26696,7 @@ func (x *ApiOnlyUserParams) String() string {
 func (*ApiOnlyUserParams) ProtoMessage() {}
 
 func (x *ApiOnlyUserParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[332]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[333]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26493,7 +26709,7 @@ func (x *ApiOnlyUserParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApiOnlyUserParams.ProtoReflect.Descriptor instead.
 func (*ApiOnlyUserParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{332}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{333}
 }
 
 func (x *ApiOnlyUserParams) GetUserName() string {
@@ -26536,7 +26752,7 @@ type PrivateKeyParams struct {
 
 func (x *PrivateKeyParams) Reset() {
 	*x = PrivateKeyParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[333]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[334]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26548,7 +26764,7 @@ func (x *PrivateKeyParams) String() string {
 func (*PrivateKeyParams) ProtoMessage() {}
 
 func (x *PrivateKeyParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[333]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[334]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26561,7 +26777,7 @@ func (x *PrivateKeyParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrivateKeyParams.ProtoReflect.Descriptor instead.
 func (*PrivateKeyParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{333}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{334}
 }
 
 func (x *PrivateKeyParams) GetPrivateKeyName() string {
@@ -26603,7 +26819,7 @@ type WalletParams struct {
 
 func (x *WalletParams) Reset() {
 	*x = WalletParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[334]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[335]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26615,7 +26831,7 @@ func (x *WalletParams) String() string {
 func (*WalletParams) ProtoMessage() {}
 
 func (x *WalletParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[334]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[335]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26628,7 +26844,7 @@ func (x *WalletParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WalletParams.ProtoReflect.Descriptor instead.
 func (*WalletParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{334}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{335}
 }
 
 func (x *WalletParams) GetWalletName() string {
@@ -26665,7 +26881,7 @@ type WalletAccountParams struct {
 
 func (x *WalletAccountParams) Reset() {
 	*x = WalletAccountParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[335]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[336]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26677,7 +26893,7 @@ func (x *WalletAccountParams) String() string {
 func (*WalletAccountParams) ProtoMessage() {}
 
 func (x *WalletAccountParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[335]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[336]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26690,7 +26906,7 @@ func (x *WalletAccountParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WalletAccountParams.ProtoReflect.Descriptor instead.
 func (*WalletAccountParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{335}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{336}
 }
 
 func (x *WalletAccountParams) GetCurve() v1.Curve {
@@ -26738,7 +26954,7 @@ type DeletePrivateKeysParams struct {
 
 func (x *DeletePrivateKeysParams) Reset() {
 	*x = DeletePrivateKeysParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[336]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[337]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26750,7 +26966,7 @@ func (x *DeletePrivateKeysParams) String() string {
 func (*DeletePrivateKeysParams) ProtoMessage() {}
 
 func (x *DeletePrivateKeysParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[336]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[337]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26763,7 +26979,7 @@ func (x *DeletePrivateKeysParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePrivateKeysParams.ProtoReflect.Descriptor instead.
 func (*DeletePrivateKeysParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{336}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{337}
 }
 
 func (x *DeletePrivateKeysParams) GetPrivateKeyIds() []string {
@@ -26790,7 +27006,7 @@ type DeleteWalletsParams struct {
 
 func (x *DeleteWalletsParams) Reset() {
 	*x = DeleteWalletsParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[337]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[338]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26802,7 +27018,7 @@ func (x *DeleteWalletsParams) String() string {
 func (*DeleteWalletsParams) ProtoMessage() {}
 
 func (x *DeleteWalletsParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[337]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[338]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26815,7 +27031,7 @@ func (x *DeleteWalletsParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteWalletsParams.ProtoReflect.Descriptor instead.
 func (*DeleteWalletsParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{337}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{338}
 }
 
 func (x *DeleteWalletsParams) GetWalletIds() []string {
@@ -26842,7 +27058,7 @@ type DeleteWalletAccountsParams struct {
 
 func (x *DeleteWalletAccountsParams) Reset() {
 	*x = DeleteWalletAccountsParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[338]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[339]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26854,7 +27070,7 @@ func (x *DeleteWalletAccountsParams) String() string {
 func (*DeleteWalletAccountsParams) ProtoMessage() {}
 
 func (x *DeleteWalletAccountsParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[338]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[339]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26867,7 +27083,7 @@ func (x *DeleteWalletAccountsParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteWalletAccountsParams.ProtoReflect.Descriptor instead.
 func (*DeleteWalletAccountsParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{338}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{339}
 }
 
 func (x *DeleteWalletAccountsParams) GetWalletAccountIds() []string {
@@ -26893,7 +27109,7 @@ type DeletePoliciesParams struct {
 
 func (x *DeletePoliciesParams) Reset() {
 	*x = DeletePoliciesParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[339]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[340]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26905,7 +27121,7 @@ func (x *DeletePoliciesParams) String() string {
 func (*DeletePoliciesParams) ProtoMessage() {}
 
 func (x *DeletePoliciesParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[339]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[340]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26918,7 +27134,7 @@ func (x *DeletePoliciesParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePoliciesParams.ProtoReflect.Descriptor instead.
 func (*DeletePoliciesParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{339}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{340}
 }
 
 func (x *DeletePoliciesParams) GetPolicyIds() []string {
@@ -26938,7 +27154,7 @@ type IpAllowlistIntentRule struct {
 
 func (x *IpAllowlistIntentRule) Reset() {
 	*x = IpAllowlistIntentRule{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[340]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[341]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26950,7 +27166,7 @@ func (x *IpAllowlistIntentRule) String() string {
 func (*IpAllowlistIntentRule) ProtoMessage() {}
 
 func (x *IpAllowlistIntentRule) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[340]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[341]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26963,7 +27179,7 @@ func (x *IpAllowlistIntentRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IpAllowlistIntentRule.ProtoReflect.Descriptor instead.
 func (*IpAllowlistIntentRule) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{340}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{341}
 }
 
 func (x *IpAllowlistIntentRule) GetCidr() string {
@@ -26992,7 +27208,7 @@ type SetIpAllowlistIntent struct {
 
 func (x *SetIpAllowlistIntent) Reset() {
 	*x = SetIpAllowlistIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[341]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[342]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27004,7 +27220,7 @@ func (x *SetIpAllowlistIntent) String() string {
 func (*SetIpAllowlistIntent) ProtoMessage() {}
 
 func (x *SetIpAllowlistIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[341]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[342]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27017,7 +27233,7 @@ func (x *SetIpAllowlistIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetIpAllowlistIntent.ProtoReflect.Descriptor instead.
 func (*SetIpAllowlistIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{341}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{342}
 }
 
 func (x *SetIpAllowlistIntent) GetPublicKey() string {
@@ -27057,7 +27273,7 @@ type RemoveIpAllowlistIntent struct {
 
 func (x *RemoveIpAllowlistIntent) Reset() {
 	*x = RemoveIpAllowlistIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[342]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[343]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27069,7 +27285,7 @@ func (x *RemoveIpAllowlistIntent) String() string {
 func (*RemoveIpAllowlistIntent) ProtoMessage() {}
 
 func (x *RemoveIpAllowlistIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[342]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[343]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27082,7 +27298,7 @@ func (x *RemoveIpAllowlistIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveIpAllowlistIntent.ProtoReflect.Descriptor instead.
 func (*RemoveIpAllowlistIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{342}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{343}
 }
 
 func (x *RemoveIpAllowlistIntent) GetPublicKey() string {
@@ -27100,7 +27316,7 @@ type SetIpAllowlistResult struct {
 
 func (x *SetIpAllowlistResult) Reset() {
 	*x = SetIpAllowlistResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[343]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[344]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27112,7 +27328,7 @@ func (x *SetIpAllowlistResult) String() string {
 func (*SetIpAllowlistResult) ProtoMessage() {}
 
 func (x *SetIpAllowlistResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[343]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[344]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27125,7 +27341,7 @@ func (x *SetIpAllowlistResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetIpAllowlistResult.ProtoReflect.Descriptor instead.
 func (*SetIpAllowlistResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{343}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{344}
 }
 
 type RemoveIpAllowlistResult struct {
@@ -27136,7 +27352,7 @@ type RemoveIpAllowlistResult struct {
 
 func (x *RemoveIpAllowlistResult) Reset() {
 	*x = RemoveIpAllowlistResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[344]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[345]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27148,7 +27364,7 @@ func (x *RemoveIpAllowlistResult) String() string {
 func (*RemoveIpAllowlistResult) ProtoMessage() {}
 
 func (x *RemoveIpAllowlistResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[344]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[345]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27161,7 +27377,7 @@ func (x *RemoveIpAllowlistResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveIpAllowlistResult.ProtoReflect.Descriptor instead.
 func (*RemoveIpAllowlistResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{344}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{345}
 }
 
 type EnableSmsForCountriesIntent struct {
@@ -27173,7 +27389,7 @@ type EnableSmsForCountriesIntent struct {
 
 func (x *EnableSmsForCountriesIntent) Reset() {
 	*x = EnableSmsForCountriesIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[345]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[346]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27185,7 +27401,7 @@ func (x *EnableSmsForCountriesIntent) String() string {
 func (*EnableSmsForCountriesIntent) ProtoMessage() {}
 
 func (x *EnableSmsForCountriesIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[345]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[346]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27198,7 +27414,7 @@ func (x *EnableSmsForCountriesIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableSmsForCountriesIntent.ProtoReflect.Descriptor instead.
 func (*EnableSmsForCountriesIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{345}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{346}
 }
 
 func (x *EnableSmsForCountriesIntent) GetIsoCodes() []string {
@@ -27217,7 +27433,7 @@ type DisableSmsForCountriesIntent struct {
 
 func (x *DisableSmsForCountriesIntent) Reset() {
 	*x = DisableSmsForCountriesIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[346]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[347]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27229,7 +27445,7 @@ func (x *DisableSmsForCountriesIntent) String() string {
 func (*DisableSmsForCountriesIntent) ProtoMessage() {}
 
 func (x *DisableSmsForCountriesIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[346]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[347]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27242,7 +27458,7 @@ func (x *DisableSmsForCountriesIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableSmsForCountriesIntent.ProtoReflect.Descriptor instead.
 func (*DisableSmsForCountriesIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{346}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{347}
 }
 
 func (x *DisableSmsForCountriesIntent) GetIsoCodes() []string {
@@ -27260,7 +27476,7 @@ type EnableSmsForCountriesResult struct {
 
 func (x *EnableSmsForCountriesResult) Reset() {
 	*x = EnableSmsForCountriesResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[347]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[348]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27272,7 +27488,7 @@ func (x *EnableSmsForCountriesResult) String() string {
 func (*EnableSmsForCountriesResult) ProtoMessage() {}
 
 func (x *EnableSmsForCountriesResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[347]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[348]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27285,7 +27501,7 @@ func (x *EnableSmsForCountriesResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableSmsForCountriesResult.ProtoReflect.Descriptor instead.
 func (*EnableSmsForCountriesResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{347}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{348}
 }
 
 type DisableSmsForCountriesResult struct {
@@ -27296,7 +27512,7 @@ type DisableSmsForCountriesResult struct {
 
 func (x *DisableSmsForCountriesResult) Reset() {
 	*x = DisableSmsForCountriesResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[348]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[349]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27308,7 +27524,7 @@ func (x *DisableSmsForCountriesResult) String() string {
 func (*DisableSmsForCountriesResult) ProtoMessage() {}
 
 func (x *DisableSmsForCountriesResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[348]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[349]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27321,7 +27537,7 @@ func (x *DisableSmsForCountriesResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableSmsForCountriesResult.ProtoReflect.Descriptor instead.
 func (*DisableSmsForCountriesResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{348}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{349}
 }
 
 type AddNotificationDomainsIntent struct {
@@ -27333,7 +27549,7 @@ type AddNotificationDomainsIntent struct {
 
 func (x *AddNotificationDomainsIntent) Reset() {
 	*x = AddNotificationDomainsIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[349]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[350]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27345,7 +27561,7 @@ func (x *AddNotificationDomainsIntent) String() string {
 func (*AddNotificationDomainsIntent) ProtoMessage() {}
 
 func (x *AddNotificationDomainsIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[349]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[350]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27358,7 +27574,7 @@ func (x *AddNotificationDomainsIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddNotificationDomainsIntent.ProtoReflect.Descriptor instead.
 func (*AddNotificationDomainsIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{349}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{350}
 }
 
 func (x *AddNotificationDomainsIntent) GetDomains() []string {
@@ -27377,7 +27593,7 @@ type DeleteNotificationDomainsIntent struct {
 
 func (x *DeleteNotificationDomainsIntent) Reset() {
 	*x = DeleteNotificationDomainsIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[350]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[351]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27389,7 +27605,7 @@ func (x *DeleteNotificationDomainsIntent) String() string {
 func (*DeleteNotificationDomainsIntent) ProtoMessage() {}
 
 func (x *DeleteNotificationDomainsIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[350]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[351]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27402,7 +27618,7 @@ func (x *DeleteNotificationDomainsIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteNotificationDomainsIntent.ProtoReflect.Descriptor instead.
 func (*DeleteNotificationDomainsIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{350}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{351}
 }
 
 func (x *DeleteNotificationDomainsIntent) GetDomains() []string {
@@ -27420,7 +27636,7 @@ type AddNotificationDomainsResult struct {
 
 func (x *AddNotificationDomainsResult) Reset() {
 	*x = AddNotificationDomainsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[351]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[352]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27432,7 +27648,7 @@ func (x *AddNotificationDomainsResult) String() string {
 func (*AddNotificationDomainsResult) ProtoMessage() {}
 
 func (x *AddNotificationDomainsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[351]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[352]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27445,7 +27661,7 @@ func (x *AddNotificationDomainsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddNotificationDomainsResult.ProtoReflect.Descriptor instead.
 func (*AddNotificationDomainsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{351}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{352}
 }
 
 type DeleteNotificationDomainsResult struct {
@@ -27456,7 +27672,7 @@ type DeleteNotificationDomainsResult struct {
 
 func (x *DeleteNotificationDomainsResult) Reset() {
 	*x = DeleteNotificationDomainsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[352]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[353]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27468,7 +27684,7 @@ func (x *DeleteNotificationDomainsResult) String() string {
 func (*DeleteNotificationDomainsResult) ProtoMessage() {}
 
 func (x *DeleteNotificationDomainsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[352]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[353]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27481,7 +27697,7 @@ func (x *DeleteNotificationDomainsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteNotificationDomainsResult.ProtoReflect.Descriptor instead.
 func (*DeleteNotificationDomainsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{352}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{353}
 }
 
 type SparkFrostCommitment struct {
@@ -27495,7 +27711,7 @@ type SparkFrostCommitment struct {
 
 func (x *SparkFrostCommitment) Reset() {
 	*x = SparkFrostCommitment{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[353]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[354]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27507,7 +27723,7 @@ func (x *SparkFrostCommitment) String() string {
 func (*SparkFrostCommitment) ProtoMessage() {}
 
 func (x *SparkFrostCommitment) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[353]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[354]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27520,7 +27736,7 @@ func (x *SparkFrostCommitment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkFrostCommitment.ProtoReflect.Descriptor instead.
 func (*SparkFrostCommitment) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{353}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{354}
 }
 
 func (x *SparkFrostCommitment) GetId() string {
@@ -27554,7 +27770,7 @@ type SparkOperatorRecipient struct {
 
 func (x *SparkOperatorRecipient) Reset() {
 	*x = SparkOperatorRecipient{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[354]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[355]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27566,7 +27782,7 @@ func (x *SparkOperatorRecipient) String() string {
 func (*SparkOperatorRecipient) ProtoMessage() {}
 
 func (x *SparkOperatorRecipient) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[354]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[355]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27579,7 +27795,7 @@ func (x *SparkOperatorRecipient) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkOperatorRecipient.ProtoReflect.Descriptor instead.
 func (*SparkOperatorRecipient) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{354}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{355}
 }
 
 func (x *SparkOperatorRecipient) GetOperatorId() string {
@@ -27610,7 +27826,7 @@ type SparkTransferLeaf struct {
 
 func (x *SparkTransferLeaf) Reset() {
 	*x = SparkTransferLeaf{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[355]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[356]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27622,7 +27838,7 @@ func (x *SparkTransferLeaf) String() string {
 func (*SparkTransferLeaf) ProtoMessage() {}
 
 func (x *SparkTransferLeaf) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[355]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[356]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27635,7 +27851,7 @@ func (x *SparkTransferLeaf) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkTransferLeaf.ProtoReflect.Descriptor instead.
 func (*SparkTransferLeaf) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{355}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{356}
 }
 
 func (x *SparkTransferLeaf) GetLeafId() string {
@@ -27691,7 +27907,7 @@ type SparkClaimLeaf struct {
 
 func (x *SparkClaimLeaf) Reset() {
 	*x = SparkClaimLeaf{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[356]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[357]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27703,7 +27919,7 @@ func (x *SparkClaimLeaf) String() string {
 func (*SparkClaimLeaf) ProtoMessage() {}
 
 func (x *SparkClaimLeaf) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[356]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[357]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27716,7 +27932,7 @@ func (x *SparkClaimLeaf) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkClaimLeaf.ProtoReflect.Descriptor instead.
 func (*SparkClaimLeaf) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{356}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{357}
 }
 
 func (x *SparkClaimLeaf) GetLeafId() string {
@@ -27753,7 +27969,7 @@ type SparkTransferPackage struct {
 
 func (x *SparkTransferPackage) Reset() {
 	*x = SparkTransferPackage{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[357]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[358]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27765,7 +27981,7 @@ func (x *SparkTransferPackage) String() string {
 func (*SparkTransferPackage) ProtoMessage() {}
 
 func (x *SparkTransferPackage) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[357]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[358]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27778,7 +27994,7 @@ func (x *SparkTransferPackage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkTransferPackage.ProtoReflect.Descriptor instead.
 func (*SparkTransferPackage) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{357}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{358}
 }
 
 func (x *SparkTransferPackage) GetTransferId() string {
@@ -27829,7 +28045,7 @@ type SparkClaimPackage struct {
 
 func (x *SparkClaimPackage) Reset() {
 	*x = SparkClaimPackage{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[358]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[359]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27841,7 +28057,7 @@ func (x *SparkClaimPackage) String() string {
 func (*SparkClaimPackage) ProtoMessage() {}
 
 func (x *SparkClaimPackage) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[358]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[359]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27854,7 +28070,7 @@ func (x *SparkClaimPackage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkClaimPackage.ProtoReflect.Descriptor instead.
 func (*SparkClaimPackage) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{358}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{359}
 }
 
 func (x *SparkClaimPackage) GetLeaves() []*SparkClaimLeaf {
@@ -27902,7 +28118,7 @@ type SparkLightningReceivePackage struct {
 
 func (x *SparkLightningReceivePackage) Reset() {
 	*x = SparkLightningReceivePackage{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[359]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[360]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27914,7 +28130,7 @@ func (x *SparkLightningReceivePackage) String() string {
 func (*SparkLightningReceivePackage) ProtoMessage() {}
 
 func (x *SparkLightningReceivePackage) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[359]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[360]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27927,7 +28143,7 @@ func (x *SparkLightningReceivePackage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkLightningReceivePackage.ProtoReflect.Descriptor instead.
 func (*SparkLightningReceivePackage) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{359}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{360}
 }
 
 func (x *SparkLightningReceivePackage) GetThreshold() uint32 {
@@ -27954,7 +28170,7 @@ type SparkEncryptedOperatorPackage struct {
 
 func (x *SparkEncryptedOperatorPackage) Reset() {
 	*x = SparkEncryptedOperatorPackage{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[360]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[361]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27966,7 +28182,7 @@ func (x *SparkEncryptedOperatorPackage) String() string {
 func (*SparkEncryptedOperatorPackage) ProtoMessage() {}
 
 func (x *SparkEncryptedOperatorPackage) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[360]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[361]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27979,7 +28195,7 @@ func (x *SparkEncryptedOperatorPackage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkEncryptedOperatorPackage.ProtoReflect.Descriptor instead.
 func (*SparkEncryptedOperatorPackage) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{360}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{361}
 }
 
 func (x *SparkEncryptedOperatorPackage) GetOperatorId() string {
@@ -28009,7 +28225,7 @@ type SparkSignatureRequest struct {
 
 func (x *SparkSignatureRequest) Reset() {
 	*x = SparkSignatureRequest{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[361]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[362]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28021,7 +28237,7 @@ func (x *SparkSignatureRequest) String() string {
 func (*SparkSignatureRequest) ProtoMessage() {}
 
 func (x *SparkSignatureRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[361]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[362]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28034,7 +28250,7 @@ func (x *SparkSignatureRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkSignatureRequest.ProtoReflect.Descriptor instead.
 func (*SparkSignatureRequest) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{361}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{362}
 }
 
 func (x *SparkSignatureRequest) GetDerivation() *SparkKeyDerivation {
@@ -28083,7 +28299,7 @@ type SparkPartialSignature struct {
 
 func (x *SparkPartialSignature) Reset() {
 	*x = SparkPartialSignature{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[362]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[363]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28095,7 +28311,7 @@ func (x *SparkPartialSignature) String() string {
 func (*SparkPartialSignature) ProtoMessage() {}
 
 func (x *SparkPartialSignature) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[362]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[363]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28108,7 +28324,7 @@ func (x *SparkPartialSignature) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkPartialSignature.ProtoReflect.Descriptor instead.
 func (*SparkPartialSignature) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{362}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{363}
 }
 
 func (x *SparkPartialSignature) GetSignatureShare() string {
@@ -28142,7 +28358,7 @@ type SparkLeafPublicKey struct {
 
 func (x *SparkLeafPublicKey) Reset() {
 	*x = SparkLeafPublicKey{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[363]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[364]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28154,7 +28370,7 @@ func (x *SparkLeafPublicKey) String() string {
 func (*SparkLeafPublicKey) ProtoMessage() {}
 
 func (x *SparkLeafPublicKey) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[363]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[364]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28167,7 +28383,7 @@ func (x *SparkLeafPublicKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkLeafPublicKey.ProtoReflect.Descriptor instead.
 func (*SparkLeafPublicKey) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{363}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{364}
 }
 
 func (x *SparkLeafPublicKey) GetLeafId() string {
@@ -28194,7 +28410,7 @@ type SparkSignFrostIntent struct {
 
 func (x *SparkSignFrostIntent) Reset() {
 	*x = SparkSignFrostIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[364]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[365]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28206,7 +28422,7 @@ func (x *SparkSignFrostIntent) String() string {
 func (*SparkSignFrostIntent) ProtoMessage() {}
 
 func (x *SparkSignFrostIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[364]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[365]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28219,7 +28435,7 @@ func (x *SparkSignFrostIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkSignFrostIntent.ProtoReflect.Descriptor instead.
 func (*SparkSignFrostIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{364}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{365}
 }
 
 func (x *SparkSignFrostIntent) GetSignWith() string {
@@ -28245,7 +28461,7 @@ type SparkSignFrostResult struct {
 
 func (x *SparkSignFrostResult) Reset() {
 	*x = SparkSignFrostResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[365]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[366]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28257,7 +28473,7 @@ func (x *SparkSignFrostResult) String() string {
 func (*SparkSignFrostResult) ProtoMessage() {}
 
 func (x *SparkSignFrostResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[365]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[366]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28270,7 +28486,7 @@ func (x *SparkSignFrostResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkSignFrostResult.ProtoReflect.Descriptor instead.
 func (*SparkSignFrostResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{365}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{366}
 }
 
 func (x *SparkSignFrostResult) GetSignatures() []*SparkPartialSignature {
@@ -28290,7 +28506,7 @@ type SparkPrepareTransferIntent struct {
 
 func (x *SparkPrepareTransferIntent) Reset() {
 	*x = SparkPrepareTransferIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[366]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[367]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28302,7 +28518,7 @@ func (x *SparkPrepareTransferIntent) String() string {
 func (*SparkPrepareTransferIntent) ProtoMessage() {}
 
 func (x *SparkPrepareTransferIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[366]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[367]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28315,7 +28531,7 @@ func (x *SparkPrepareTransferIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkPrepareTransferIntent.ProtoReflect.Descriptor instead.
 func (*SparkPrepareTransferIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{366}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{367}
 }
 
 func (x *SparkPrepareTransferIntent) GetSignWith() string {
@@ -28343,7 +28559,7 @@ type SparkPrepareTransferResult struct {
 
 func (x *SparkPrepareTransferResult) Reset() {
 	*x = SparkPrepareTransferResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[367]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[368]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28355,7 +28571,7 @@ func (x *SparkPrepareTransferResult) String() string {
 func (*SparkPrepareTransferResult) ProtoMessage() {}
 
 func (x *SparkPrepareTransferResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[367]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[368]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28368,7 +28584,7 @@ func (x *SparkPrepareTransferResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkPrepareTransferResult.ProtoReflect.Descriptor instead.
 func (*SparkPrepareTransferResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{367}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{368}
 }
 
 func (x *SparkPrepareTransferResult) GetOperatorPackages() []*SparkEncryptedOperatorPackage {
@@ -28402,7 +28618,7 @@ type SparkClaimTransferIntent struct {
 
 func (x *SparkClaimTransferIntent) Reset() {
 	*x = SparkClaimTransferIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[368]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[369]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28414,7 +28630,7 @@ func (x *SparkClaimTransferIntent) String() string {
 func (*SparkClaimTransferIntent) ProtoMessage() {}
 
 func (x *SparkClaimTransferIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[368]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[369]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28427,7 +28643,7 @@ func (x *SparkClaimTransferIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkClaimTransferIntent.ProtoReflect.Descriptor instead.
 func (*SparkClaimTransferIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{368}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{369}
 }
 
 func (x *SparkClaimTransferIntent) GetSignWith() string {
@@ -28454,7 +28670,7 @@ type SparkClaimTransferResult struct {
 
 func (x *SparkClaimTransferResult) Reset() {
 	*x = SparkClaimTransferResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[369]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[370]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28466,7 +28682,7 @@ func (x *SparkClaimTransferResult) String() string {
 func (*SparkClaimTransferResult) ProtoMessage() {}
 
 func (x *SparkClaimTransferResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[369]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[370]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28479,7 +28695,7 @@ func (x *SparkClaimTransferResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkClaimTransferResult.ProtoReflect.Descriptor instead.
 func (*SparkClaimTransferResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{369}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{370}
 }
 
 func (x *SparkClaimTransferResult) GetOperatorPackages() []*SparkEncryptedOperatorPackage {
@@ -28506,7 +28722,7 @@ type SparkPrepareLightningReceiveIntent struct {
 
 func (x *SparkPrepareLightningReceiveIntent) Reset() {
 	*x = SparkPrepareLightningReceiveIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[370]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[371]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28518,7 +28734,7 @@ func (x *SparkPrepareLightningReceiveIntent) String() string {
 func (*SparkPrepareLightningReceiveIntent) ProtoMessage() {}
 
 func (x *SparkPrepareLightningReceiveIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[370]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[371]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28531,7 +28747,7 @@ func (x *SparkPrepareLightningReceiveIntent) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use SparkPrepareLightningReceiveIntent.ProtoReflect.Descriptor instead.
 func (*SparkPrepareLightningReceiveIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{370}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{371}
 }
 
 func (x *SparkPrepareLightningReceiveIntent) GetSignWith() string {
@@ -28558,7 +28774,7 @@ type SparkPrepareLightningReceiveResult struct {
 
 func (x *SparkPrepareLightningReceiveResult) Reset() {
 	*x = SparkPrepareLightningReceiveResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[371]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[372]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28570,7 +28786,7 @@ func (x *SparkPrepareLightningReceiveResult) String() string {
 func (*SparkPrepareLightningReceiveResult) ProtoMessage() {}
 
 func (x *SparkPrepareLightningReceiveResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[371]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[372]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28583,7 +28799,7 @@ func (x *SparkPrepareLightningReceiveResult) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use SparkPrepareLightningReceiveResult.ProtoReflect.Descriptor instead.
 func (*SparkPrepareLightningReceiveResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{371}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{372}
 }
 
 func (x *SparkPrepareLightningReceiveResult) GetOperatorPackages() []*SparkEncryptedOperatorPackage {
@@ -28610,7 +28826,7 @@ type InitImportSecretsIntent struct {
 
 func (x *InitImportSecretsIntent) Reset() {
 	*x = InitImportSecretsIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[372]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[373]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28622,7 +28838,7 @@ func (x *InitImportSecretsIntent) String() string {
 func (*InitImportSecretsIntent) ProtoMessage() {}
 
 func (x *InitImportSecretsIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[372]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[373]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28635,7 +28851,7 @@ func (x *InitImportSecretsIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitImportSecretsIntent.ProtoReflect.Descriptor instead.
 func (*InitImportSecretsIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{372}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{373}
 }
 
 func (x *InitImportSecretsIntent) GetEncryptionSuite() v11.TransportEncryptionSuite {
@@ -28661,7 +28877,7 @@ type InitImportSecretsResult struct {
 
 func (x *InitImportSecretsResult) Reset() {
 	*x = InitImportSecretsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[373]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[374]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28673,7 +28889,7 @@ func (x *InitImportSecretsResult) String() string {
 func (*InitImportSecretsResult) ProtoMessage() {}
 
 func (x *InitImportSecretsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[373]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[374]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28686,7 +28902,7 @@ func (x *InitImportSecretsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitImportSecretsResult.ProtoReflect.Descriptor instead.
 func (*InitImportSecretsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{373}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{374}
 }
 
 func (x *InitImportSecretsResult) GetEnclaveTargetMessages() []string {
@@ -28705,7 +28921,7 @@ type ImportSecretsIntent struct {
 
 func (x *ImportSecretsIntent) Reset() {
 	*x = ImportSecretsIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[374]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[375]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28717,7 +28933,7 @@ func (x *ImportSecretsIntent) String() string {
 func (*ImportSecretsIntent) ProtoMessage() {}
 
 func (x *ImportSecretsIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[374]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[375]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28730,7 +28946,7 @@ func (x *ImportSecretsIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportSecretsIntent.ProtoReflect.Descriptor instead.
 func (*ImportSecretsIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{374}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{375}
 }
 
 func (x *ImportSecretsIntent) GetSecrets() []*ImportSecretParams {
@@ -28753,7 +28969,7 @@ type ImportSecretParams struct {
 
 func (x *ImportSecretParams) Reset() {
 	*x = ImportSecretParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[375]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[376]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28765,7 +28981,7 @@ func (x *ImportSecretParams) String() string {
 func (*ImportSecretParams) ProtoMessage() {}
 
 func (x *ImportSecretParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[375]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[376]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28778,7 +28994,7 @@ func (x *ImportSecretParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportSecretParams.ProtoReflect.Descriptor instead.
 func (*ImportSecretParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{375}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{376}
 }
 
 func (x *ImportSecretParams) GetName() string {
@@ -28825,7 +29041,7 @@ type ImportSecretsResult struct {
 
 func (x *ImportSecretsResult) Reset() {
 	*x = ImportSecretsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[376]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[377]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28837,7 +29053,7 @@ func (x *ImportSecretsResult) String() string {
 func (*ImportSecretsResult) ProtoMessage() {}
 
 func (x *ImportSecretsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[376]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[377]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28850,7 +29066,7 @@ func (x *ImportSecretsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportSecretsResult.ProtoReflect.Descriptor instead.
 func (*ImportSecretsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{376}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{377}
 }
 
 func (x *ImportSecretsResult) GetSecretIds() []string {
@@ -28869,7 +29085,7 @@ type DeleteSecretsIntent struct {
 
 func (x *DeleteSecretsIntent) Reset() {
 	*x = DeleteSecretsIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[377]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[378]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28881,7 +29097,7 @@ func (x *DeleteSecretsIntent) String() string {
 func (*DeleteSecretsIntent) ProtoMessage() {}
 
 func (x *DeleteSecretsIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[377]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[378]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28894,7 +29110,7 @@ func (x *DeleteSecretsIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSecretsIntent.ProtoReflect.Descriptor instead.
 func (*DeleteSecretsIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{377}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{378}
 }
 
 func (x *DeleteSecretsIntent) GetSecretIds() []string {
@@ -28913,7 +29129,7 @@ type DeleteSecretsResult struct {
 
 func (x *DeleteSecretsResult) Reset() {
 	*x = DeleteSecretsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[378]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[379]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28925,7 +29141,7 @@ func (x *DeleteSecretsResult) String() string {
 func (*DeleteSecretsResult) ProtoMessage() {}
 
 func (x *DeleteSecretsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[378]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[379]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28938,7 +29154,7 @@ func (x *DeleteSecretsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSecretsResult.ProtoReflect.Descriptor instead.
 func (*DeleteSecretsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{378}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{379}
 }
 
 func (x *DeleteSecretsResult) GetSecretIds() []string {
@@ -28957,7 +29173,7 @@ type ExportSecretsIntent struct {
 
 func (x *ExportSecretsIntent) Reset() {
 	*x = ExportSecretsIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[379]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[380]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28969,7 +29185,7 @@ func (x *ExportSecretsIntent) String() string {
 func (*ExportSecretsIntent) ProtoMessage() {}
 
 func (x *ExportSecretsIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[379]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[380]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28982,7 +29198,7 @@ func (x *ExportSecretsIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportSecretsIntent.ProtoReflect.Descriptor instead.
 func (*ExportSecretsIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{379}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{380}
 }
 
 func (x *ExportSecretsIntent) GetSecrets() []*ExportSecretParams {
@@ -29004,7 +29220,7 @@ type ExportSecretParams struct {
 
 func (x *ExportSecretParams) Reset() {
 	*x = ExportSecretParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[380]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[381]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29016,7 +29232,7 @@ func (x *ExportSecretParams) String() string {
 func (*ExportSecretParams) ProtoMessage() {}
 
 func (x *ExportSecretParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[380]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[381]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29029,7 +29245,7 @@ func (x *ExportSecretParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportSecretParams.ProtoReflect.Descriptor instead.
 func (*ExportSecretParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{380}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{381}
 }
 
 func (x *ExportSecretParams) GetSecretId() string {
@@ -29069,7 +29285,7 @@ type ExportSecretsResult struct {
 
 func (x *ExportSecretsResult) Reset() {
 	*x = ExportSecretsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[381]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[382]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29081,7 +29297,7 @@ func (x *ExportSecretsResult) String() string {
 func (*ExportSecretsResult) ProtoMessage() {}
 
 func (x *ExportSecretsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[381]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[382]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29094,7 +29310,7 @@ func (x *ExportSecretsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportSecretsResult.ProtoReflect.Descriptor instead.
 func (*ExportSecretsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{381}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{382}
 }
 
 func (x *ExportSecretsResult) GetSecretPayloads() []string {
@@ -29117,7 +29333,7 @@ type CreateUsageControlIntent struct {
 
 func (x *CreateUsageControlIntent) Reset() {
 	*x = CreateUsageControlIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[382]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[383]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29129,7 +29345,7 @@ func (x *CreateUsageControlIntent) String() string {
 func (*CreateUsageControlIntent) ProtoMessage() {}
 
 func (x *CreateUsageControlIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[382]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[383]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29142,7 +29358,7 @@ func (x *CreateUsageControlIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateUsageControlIntent.ProtoReflect.Descriptor instead.
 func (*CreateUsageControlIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{382}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{383}
 }
 
 func (x *CreateUsageControlIntent) GetName() string {
@@ -29189,7 +29405,7 @@ type CreateUsageControlResult struct {
 
 func (x *CreateUsageControlResult) Reset() {
 	*x = CreateUsageControlResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[383]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[384]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29201,7 +29417,7 @@ func (x *CreateUsageControlResult) String() string {
 func (*CreateUsageControlResult) ProtoMessage() {}
 
 func (x *CreateUsageControlResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[383]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[384]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29214,7 +29430,7 @@ func (x *CreateUsageControlResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateUsageControlResult.ProtoReflect.Descriptor instead.
 func (*CreateUsageControlResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{383}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{384}
 }
 
 func (x *CreateUsageControlResult) GetUsageControlId() string {
@@ -29233,7 +29449,7 @@ type DeleteUsageControlsIntent struct {
 
 func (x *DeleteUsageControlsIntent) Reset() {
 	*x = DeleteUsageControlsIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[384]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[385]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29245,7 +29461,7 @@ func (x *DeleteUsageControlsIntent) String() string {
 func (*DeleteUsageControlsIntent) ProtoMessage() {}
 
 func (x *DeleteUsageControlsIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[384]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[385]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29258,7 +29474,7 @@ func (x *DeleteUsageControlsIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteUsageControlsIntent.ProtoReflect.Descriptor instead.
 func (*DeleteUsageControlsIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{384}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{385}
 }
 
 func (x *DeleteUsageControlsIntent) GetUsageControlIds() []string {
@@ -29277,7 +29493,7 @@ type DeleteUsageControlsResult struct {
 
 func (x *DeleteUsageControlsResult) Reset() {
 	*x = DeleteUsageControlsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[385]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[386]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29289,7 +29505,7 @@ func (x *DeleteUsageControlsResult) String() string {
 func (*DeleteUsageControlsResult) ProtoMessage() {}
 
 func (x *DeleteUsageControlsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[385]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[386]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29302,7 +29518,7 @@ func (x *DeleteUsageControlsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteUsageControlsResult.ProtoReflect.Descriptor instead.
 func (*DeleteUsageControlsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{385}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{386}
 }
 
 func (x *DeleteUsageControlsResult) GetUsageControlIds() []string {
@@ -29324,7 +29540,7 @@ type ClientSignature struct {
 
 func (x *ClientSignature) Reset() {
 	*x = ClientSignature{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[386]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[387]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29336,7 +29552,7 @@ func (x *ClientSignature) String() string {
 func (*ClientSignature) ProtoMessage() {}
 
 func (x *ClientSignature) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[386]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[387]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29349,7 +29565,7 @@ func (x *ClientSignature) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClientSignature.ProtoReflect.Descriptor instead.
 func (*ClientSignature) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{386}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{387}
 }
 
 func (x *ClientSignature) GetPublicKey() string {
@@ -29389,7 +29605,7 @@ type UpdateTvcAppLiveDeploymentIntent struct {
 
 func (x *UpdateTvcAppLiveDeploymentIntent) Reset() {
 	*x = UpdateTvcAppLiveDeploymentIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[387]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[388]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29401,7 +29617,7 @@ func (x *UpdateTvcAppLiveDeploymentIntent) String() string {
 func (*UpdateTvcAppLiveDeploymentIntent) ProtoMessage() {}
 
 func (x *UpdateTvcAppLiveDeploymentIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[387]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[388]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29414,7 +29630,7 @@ func (x *UpdateTvcAppLiveDeploymentIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTvcAppLiveDeploymentIntent.ProtoReflect.Descriptor instead.
 func (*UpdateTvcAppLiveDeploymentIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{387}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{388}
 }
 
 func (x *UpdateTvcAppLiveDeploymentIntent) GetDeploymentId() string {
@@ -29432,7 +29648,7 @@ type UpdateTvcAppLiveDeploymentResult struct {
 
 func (x *UpdateTvcAppLiveDeploymentResult) Reset() {
 	*x = UpdateTvcAppLiveDeploymentResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[388]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[389]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29444,7 +29660,7 @@ func (x *UpdateTvcAppLiveDeploymentResult) String() string {
 func (*UpdateTvcAppLiveDeploymentResult) ProtoMessage() {}
 
 func (x *UpdateTvcAppLiveDeploymentResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[388]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[389]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29457,7 +29673,7 @@ func (x *UpdateTvcAppLiveDeploymentResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTvcAppLiveDeploymentResult.ProtoReflect.Descriptor instead.
 func (*UpdateTvcAppLiveDeploymentResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{388}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{389}
 }
 
 type DeleteTvcDeploymentIntent struct {
@@ -29469,7 +29685,7 @@ type DeleteTvcDeploymentIntent struct {
 
 func (x *DeleteTvcDeploymentIntent) Reset() {
 	*x = DeleteTvcDeploymentIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[389]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[390]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29481,7 +29697,7 @@ func (x *DeleteTvcDeploymentIntent) String() string {
 func (*DeleteTvcDeploymentIntent) ProtoMessage() {}
 
 func (x *DeleteTvcDeploymentIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[389]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[390]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29494,7 +29710,7 @@ func (x *DeleteTvcDeploymentIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteTvcDeploymentIntent.ProtoReflect.Descriptor instead.
 func (*DeleteTvcDeploymentIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{389}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{390}
 }
 
 func (x *DeleteTvcDeploymentIntent) GetDeploymentId() string {
@@ -29513,7 +29729,7 @@ type DeleteTvcDeploymentResult struct {
 
 func (x *DeleteTvcDeploymentResult) Reset() {
 	*x = DeleteTvcDeploymentResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[390]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[391]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29525,7 +29741,7 @@ func (x *DeleteTvcDeploymentResult) String() string {
 func (*DeleteTvcDeploymentResult) ProtoMessage() {}
 
 func (x *DeleteTvcDeploymentResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[390]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[391]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29538,7 +29754,7 @@ func (x *DeleteTvcDeploymentResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteTvcDeploymentResult.ProtoReflect.Descriptor instead.
 func (*DeleteTvcDeploymentResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{390}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{391}
 }
 
 func (x *DeleteTvcDeploymentResult) GetDeploymentId() string {
@@ -29557,7 +29773,7 @@ type DeleteTvcAppAndDeploymentsIntent struct {
 
 func (x *DeleteTvcAppAndDeploymentsIntent) Reset() {
 	*x = DeleteTvcAppAndDeploymentsIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[391]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[392]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29569,7 +29785,7 @@ func (x *DeleteTvcAppAndDeploymentsIntent) String() string {
 func (*DeleteTvcAppAndDeploymentsIntent) ProtoMessage() {}
 
 func (x *DeleteTvcAppAndDeploymentsIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[391]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[392]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29582,7 +29798,7 @@ func (x *DeleteTvcAppAndDeploymentsIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteTvcAppAndDeploymentsIntent.ProtoReflect.Descriptor instead.
 func (*DeleteTvcAppAndDeploymentsIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{391}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{392}
 }
 
 func (x *DeleteTvcAppAndDeploymentsIntent) GetAppId() string {
@@ -29601,7 +29817,7 @@ type DeleteTvcAppAndDeploymentsResult struct {
 
 func (x *DeleteTvcAppAndDeploymentsResult) Reset() {
 	*x = DeleteTvcAppAndDeploymentsResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[392]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[393]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29613,7 +29829,7 @@ func (x *DeleteTvcAppAndDeploymentsResult) String() string {
 func (*DeleteTvcAppAndDeploymentsResult) ProtoMessage() {}
 
 func (x *DeleteTvcAppAndDeploymentsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[392]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[393]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29626,7 +29842,7 @@ func (x *DeleteTvcAppAndDeploymentsResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteTvcAppAndDeploymentsResult.ProtoReflect.Descriptor instead.
 func (*DeleteTvcAppAndDeploymentsResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{392}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{393}
 }
 
 func (x *DeleteTvcAppAndDeploymentsResult) GetAppId() string {
@@ -29645,7 +29861,7 @@ type RestoreTvcDeploymentIntent struct {
 
 func (x *RestoreTvcDeploymentIntent) Reset() {
 	*x = RestoreTvcDeploymentIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[393]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[394]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29657,7 +29873,7 @@ func (x *RestoreTvcDeploymentIntent) String() string {
 func (*RestoreTvcDeploymentIntent) ProtoMessage() {}
 
 func (x *RestoreTvcDeploymentIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[393]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[394]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29670,7 +29886,7 @@ func (x *RestoreTvcDeploymentIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreTvcDeploymentIntent.ProtoReflect.Descriptor instead.
 func (*RestoreTvcDeploymentIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{393}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{394}
 }
 
 func (x *RestoreTvcDeploymentIntent) GetDeploymentId() string {
@@ -29689,7 +29905,7 @@ type RestoreTvcDeploymentResult struct {
 
 func (x *RestoreTvcDeploymentResult) Reset() {
 	*x = RestoreTvcDeploymentResult{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[394]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[395]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29701,7 +29917,7 @@ func (x *RestoreTvcDeploymentResult) String() string {
 func (*RestoreTvcDeploymentResult) ProtoMessage() {}
 
 func (x *RestoreTvcDeploymentResult) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[394]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[395]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29714,7 +29930,7 @@ func (x *RestoreTvcDeploymentResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreTvcDeploymentResult.ProtoReflect.Descriptor instead.
 func (*RestoreTvcDeploymentResult) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{394}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{395}
 }
 
 func (x *RestoreTvcDeploymentResult) GetDeploymentId() string {
@@ -29733,7 +29949,7 @@ type RequiredAuthenticationMethodParams struct {
 
 func (x *RequiredAuthenticationMethodParams) Reset() {
 	*x = RequiredAuthenticationMethodParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[395]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[396]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29745,7 +29961,7 @@ func (x *RequiredAuthenticationMethodParams) String() string {
 func (*RequiredAuthenticationMethodParams) ProtoMessage() {}
 
 func (x *RequiredAuthenticationMethodParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[395]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[396]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29758,7 +29974,7 @@ func (x *RequiredAuthenticationMethodParams) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use RequiredAuthenticationMethodParams.ProtoReflect.Descriptor instead.
 func (*RequiredAuthenticationMethodParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{395}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{396}
 }
 
 func (x *RequiredAuthenticationMethodParams) GetAny() []*AuthenticationMethodParams {
@@ -29778,7 +29994,7 @@ type AuthenticationMethodParams struct {
 
 func (x *AuthenticationMethodParams) Reset() {
 	*x = AuthenticationMethodParams{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[396]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[397]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29790,7 +30006,7 @@ func (x *AuthenticationMethodParams) String() string {
 func (*AuthenticationMethodParams) ProtoMessage() {}
 
 func (x *AuthenticationMethodParams) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[396]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[397]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29803,7 +30019,7 @@ func (x *AuthenticationMethodParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthenticationMethodParams.ProtoReflect.Descriptor instead.
 func (*AuthenticationMethodParams) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{396}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{397}
 }
 
 func (x *AuthenticationMethodParams) GetType() v1.AuthenticationType {
@@ -29836,7 +30052,7 @@ type SparkKeyDerivation struct {
 
 func (x *SparkKeyDerivation) Reset() {
 	*x = SparkKeyDerivation{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[397]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[398]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29848,7 +30064,7 @@ func (x *SparkKeyDerivation) String() string {
 func (*SparkKeyDerivation) ProtoMessage() {}
 
 func (x *SparkKeyDerivation) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[397]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[398]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29861,7 +30077,7 @@ func (x *SparkKeyDerivation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkKeyDerivation.ProtoReflect.Descriptor instead.
 func (*SparkKeyDerivation) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{397}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{398}
 }
 
 func (x *SparkKeyDerivation) GetKey() isSparkKeyDerivation_Key {
@@ -29958,7 +30174,7 @@ type SparkIdentityDerivation struct {
 
 func (x *SparkIdentityDerivation) Reset() {
 	*x = SparkIdentityDerivation{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[398]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[399]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29970,7 +30186,7 @@ func (x *SparkIdentityDerivation) String() string {
 func (*SparkIdentityDerivation) ProtoMessage() {}
 
 func (x *SparkIdentityDerivation) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[398]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[399]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29983,7 +30199,7 @@ func (x *SparkIdentityDerivation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkIdentityDerivation.ProtoReflect.Descriptor instead.
 func (*SparkIdentityDerivation) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{398}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{399}
 }
 
 type SparkSigningLeafDerivation struct {
@@ -29995,7 +30211,7 @@ type SparkSigningLeafDerivation struct {
 
 func (x *SparkSigningLeafDerivation) Reset() {
 	*x = SparkSigningLeafDerivation{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[399]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[400]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30007,7 +30223,7 @@ func (x *SparkSigningLeafDerivation) String() string {
 func (*SparkSigningLeafDerivation) ProtoMessage() {}
 
 func (x *SparkSigningLeafDerivation) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[399]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[400]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30020,7 +30236,7 @@ func (x *SparkSigningLeafDerivation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkSigningLeafDerivation.ProtoReflect.Descriptor instead.
 func (*SparkSigningLeafDerivation) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{399}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{400}
 }
 
 func (x *SparkSigningLeafDerivation) GetLeafId() string {
@@ -30038,7 +30254,7 @@ type SparkDepositDerivation struct {
 
 func (x *SparkDepositDerivation) Reset() {
 	*x = SparkDepositDerivation{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[400]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[401]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30050,7 +30266,7 @@ func (x *SparkDepositDerivation) String() string {
 func (*SparkDepositDerivation) ProtoMessage() {}
 
 func (x *SparkDepositDerivation) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[400]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[401]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30063,7 +30279,7 @@ func (x *SparkDepositDerivation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkDepositDerivation.ProtoReflect.Descriptor instead.
 func (*SparkDepositDerivation) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{400}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{401}
 }
 
 type SparkStaticDepositDerivation struct {
@@ -30075,7 +30291,7 @@ type SparkStaticDepositDerivation struct {
 
 func (x *SparkStaticDepositDerivation) Reset() {
 	*x = SparkStaticDepositDerivation{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[401]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[402]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30087,7 +30303,7 @@ func (x *SparkStaticDepositDerivation) String() string {
 func (*SparkStaticDepositDerivation) ProtoMessage() {}
 
 func (x *SparkStaticDepositDerivation) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[401]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[402]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30100,7 +30316,7 @@ func (x *SparkStaticDepositDerivation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkStaticDepositDerivation.ProtoReflect.Descriptor instead.
 func (*SparkStaticDepositDerivation) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{401}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{402}
 }
 
 func (x *SparkStaticDepositDerivation) GetIndex() uint32 {
@@ -30118,7 +30334,7 @@ type SparkHtlcPreimageDerivation struct {
 
 func (x *SparkHtlcPreimageDerivation) Reset() {
 	*x = SparkHtlcPreimageDerivation{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[402]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[403]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30130,7 +30346,7 @@ func (x *SparkHtlcPreimageDerivation) String() string {
 func (*SparkHtlcPreimageDerivation) ProtoMessage() {}
 
 func (x *SparkHtlcPreimageDerivation) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[402]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[403]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30143,7 +30359,7 @@ func (x *SparkHtlcPreimageDerivation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SparkHtlcPreimageDerivation.ProtoReflect.Descriptor instead.
 func (*SparkHtlcPreimageDerivation) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{402}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{403}
 }
 
 type EthUndelegate7702Intent struct {
@@ -30160,7 +30376,7 @@ type EthUndelegate7702Intent struct {
 
 func (x *EthUndelegate7702Intent) Reset() {
 	*x = EthUndelegate7702Intent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[403]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[404]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30172,7 +30388,7 @@ func (x *EthUndelegate7702Intent) String() string {
 func (*EthUndelegate7702Intent) ProtoMessage() {}
 
 func (x *EthUndelegate7702Intent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[403]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[404]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30185,7 +30401,7 @@ func (x *EthUndelegate7702Intent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EthUndelegate7702Intent.ProtoReflect.Descriptor instead.
 func (*EthUndelegate7702Intent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{403}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{404}
 }
 
 func (x *EthUndelegate7702Intent) GetFrom() string {
@@ -30239,7 +30455,7 @@ type EthUndelegate7702Result struct {
 
 func (x *EthUndelegate7702Result) Reset() {
 	*x = EthUndelegate7702Result{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[404]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[405]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30251,7 +30467,7 @@ func (x *EthUndelegate7702Result) String() string {
 func (*EthUndelegate7702Result) ProtoMessage() {}
 
 func (x *EthUndelegate7702Result) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[404]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[405]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30264,7 +30480,7 @@ func (x *EthUndelegate7702Result) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EthUndelegate7702Result.ProtoReflect.Descriptor instead.
 func (*EthUndelegate7702Result) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{404}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{405}
 }
 
 func (x *EthUndelegate7702Result) GetSendTransactionStatusId() string {
@@ -30292,7 +30508,7 @@ type ExecuteSwapIntentV2 struct {
 
 func (x *ExecuteSwapIntentV2) Reset() {
 	*x = ExecuteSwapIntentV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[405]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[406]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30304,7 +30520,7 @@ func (x *ExecuteSwapIntentV2) String() string {
 func (*ExecuteSwapIntentV2) ProtoMessage() {}
 
 func (x *ExecuteSwapIntentV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[405]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[406]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30317,7 +30533,7 @@ func (x *ExecuteSwapIntentV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteSwapIntentV2.ProtoReflect.Descriptor instead.
 func (*ExecuteSwapIntentV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{405}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{406}
 }
 
 func (x *ExecuteSwapIntentV2) GetQuoteId() string {
@@ -30409,7 +30625,7 @@ type ExecuteSwapIntentV3 struct {
 
 func (x *ExecuteSwapIntentV3) Reset() {
 	*x = ExecuteSwapIntentV3{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[406]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[407]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30421,7 +30637,7 @@ func (x *ExecuteSwapIntentV3) String() string {
 func (*ExecuteSwapIntentV3) ProtoMessage() {}
 
 func (x *ExecuteSwapIntentV3) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[406]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[407]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30434,7 +30650,7 @@ func (x *ExecuteSwapIntentV3) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteSwapIntentV3.ProtoReflect.Descriptor instead.
 func (*ExecuteSwapIntentV3) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{406}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{407}
 }
 
 func (x *ExecuteSwapIntentV3) GetQuoteId() string {
@@ -30527,7 +30743,7 @@ type CreateSwapQuoteIntent struct {
 
 func (x *CreateSwapQuoteIntent) Reset() {
 	*x = CreateSwapQuoteIntent{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[407]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[408]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30539,7 +30755,7 @@ func (x *CreateSwapQuoteIntent) String() string {
 func (*CreateSwapQuoteIntent) ProtoMessage() {}
 
 func (x *CreateSwapQuoteIntent) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[407]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[408]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30552,7 +30768,7 @@ func (x *CreateSwapQuoteIntent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSwapQuoteIntent.ProtoReflect.Descriptor instead.
 func (*CreateSwapQuoteIntent) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{407}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{408}
 }
 
 func (x *CreateSwapQuoteIntent) GetSignWith() string {
@@ -30604,7 +30820,7 @@ type CreateSwapQuoteIntentV2 struct {
 
 func (x *CreateSwapQuoteIntentV2) Reset() {
 	*x = CreateSwapQuoteIntentV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[408]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[409]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30616,7 +30832,7 @@ func (x *CreateSwapQuoteIntentV2) String() string {
 func (*CreateSwapQuoteIntentV2) ProtoMessage() {}
 
 func (x *CreateSwapQuoteIntentV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[408]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[409]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30629,7 +30845,7 @@ func (x *CreateSwapQuoteIntentV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSwapQuoteIntentV2.ProtoReflect.Descriptor instead.
 func (*CreateSwapQuoteIntentV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{408}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{409}
 }
 
 func (x *CreateSwapQuoteIntentV2) GetSignWith() string {
@@ -30690,7 +30906,7 @@ type CreateSwapQuoteIntentV3 struct {
 
 func (x *CreateSwapQuoteIntentV3) Reset() {
 	*x = CreateSwapQuoteIntentV3{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[409]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[410]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30702,7 +30918,7 @@ func (x *CreateSwapQuoteIntentV3) String() string {
 func (*CreateSwapQuoteIntentV3) ProtoMessage() {}
 
 func (x *CreateSwapQuoteIntentV3) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[409]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[410]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30715,7 +30931,7 @@ func (x *CreateSwapQuoteIntentV3) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSwapQuoteIntentV3.ProtoReflect.Descriptor instead.
 func (*CreateSwapQuoteIntentV3) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{409}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{410}
 }
 
 func (x *CreateSwapQuoteIntentV3) GetSignWith() string {
@@ -30795,7 +31011,7 @@ type SwapQuoteV2 struct {
 
 func (x *SwapQuoteV2) Reset() {
 	*x = SwapQuoteV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[410]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[411]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30807,7 +31023,7 @@ func (x *SwapQuoteV2) String() string {
 func (*SwapQuoteV2) ProtoMessage() {}
 
 func (x *SwapQuoteV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[410]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[411]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30820,7 +31036,7 @@ func (x *SwapQuoteV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SwapQuoteV2.ProtoReflect.Descriptor instead.
 func (*SwapQuoteV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{410}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{411}
 }
 
 func (x *SwapQuoteV2) GetQuoteId() string {
@@ -30925,7 +31141,7 @@ type SwapExecutionCall struct {
 
 func (x *SwapExecutionCall) Reset() {
 	*x = SwapExecutionCall{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[411]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[412]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30937,7 +31153,7 @@ func (x *SwapExecutionCall) String() string {
 func (*SwapExecutionCall) ProtoMessage() {}
 
 func (x *SwapExecutionCall) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[411]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[412]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30950,7 +31166,7 @@ func (x *SwapExecutionCall) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SwapExecutionCall.ProtoReflect.Descriptor instead.
 func (*SwapExecutionCall) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{411}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{412}
 }
 
 func (x *SwapExecutionCall) GetTo() string {
@@ -30985,7 +31201,7 @@ type SwapCharges struct {
 
 func (x *SwapCharges) Reset() {
 	*x = SwapCharges{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[412]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[413]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30997,7 +31213,7 @@ func (x *SwapCharges) String() string {
 func (*SwapCharges) ProtoMessage() {}
 
 func (x *SwapCharges) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[412]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[413]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31010,7 +31226,7 @@ func (x *SwapCharges) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SwapCharges.ProtoReflect.Descriptor instead.
 func (*SwapCharges) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{412}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{413}
 }
 
 func (x *SwapCharges) GetExecutionUsd() string {
@@ -31043,7 +31259,7 @@ type CreateSwapQuoteResultV2 struct {
 
 func (x *CreateSwapQuoteResultV2) Reset() {
 	*x = CreateSwapQuoteResultV2{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[413]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[414]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31055,7 +31271,7 @@ func (x *CreateSwapQuoteResultV2) String() string {
 func (*CreateSwapQuoteResultV2) ProtoMessage() {}
 
 func (x *CreateSwapQuoteResultV2) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[413]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[414]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31068,7 +31284,7 @@ func (x *CreateSwapQuoteResultV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSwapQuoteResultV2.ProtoReflect.Descriptor instead.
 func (*CreateSwapQuoteResultV2) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{413}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{414}
 }
 
 func (x *CreateSwapQuoteResultV2) GetQuotes() []*SwapQuoteV2 {
@@ -31099,7 +31315,7 @@ type ExecuteSwapIntentV4 struct {
 
 func (x *ExecuteSwapIntentV4) Reset() {
 	*x = ExecuteSwapIntentV4{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[414]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[415]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31111,7 +31327,7 @@ func (x *ExecuteSwapIntentV4) String() string {
 func (*ExecuteSwapIntentV4) ProtoMessage() {}
 
 func (x *ExecuteSwapIntentV4) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[414]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[415]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31124,7 +31340,7 @@ func (x *ExecuteSwapIntentV4) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteSwapIntentV4.ProtoReflect.Descriptor instead.
 func (*ExecuteSwapIntentV4) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{414}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{415}
 }
 
 func (x *ExecuteSwapIntentV4) GetInputToken() string {
@@ -31235,7 +31451,7 @@ type ExecuteSwapBoundQuote struct {
 
 func (x *ExecuteSwapBoundQuote) Reset() {
 	*x = ExecuteSwapBoundQuote{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[415]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[416]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31247,7 +31463,7 @@ func (x *ExecuteSwapBoundQuote) String() string {
 func (*ExecuteSwapBoundQuote) ProtoMessage() {}
 
 func (x *ExecuteSwapBoundQuote) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[415]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[416]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31260,7 +31476,7 @@ func (x *ExecuteSwapBoundQuote) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteSwapBoundQuote.ProtoReflect.Descriptor instead.
 func (*ExecuteSwapBoundQuote) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{415}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{416}
 }
 
 func (x *ExecuteSwapBoundQuote) GetQuoteId() string {
@@ -31297,7 +31513,7 @@ type ExecuteSwapMarketTerms struct {
 
 func (x *ExecuteSwapMarketTerms) Reset() {
 	*x = ExecuteSwapMarketTerms{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[416]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[417]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31309,7 +31525,7 @@ func (x *ExecuteSwapMarketTerms) String() string {
 func (*ExecuteSwapMarketTerms) ProtoMessage() {}
 
 func (x *ExecuteSwapMarketTerms) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[416]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[417]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31322,7 +31538,7 @@ func (x *ExecuteSwapMarketTerms) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecuteSwapMarketTerms.ProtoReflect.Descriptor instead.
 func (*ExecuteSwapMarketTerms) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{416}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{417}
 }
 
 func (x *ExecuteSwapMarketTerms) GetSignWith() string {
@@ -31370,7 +31586,7 @@ type CreateExternalSignerIntentV1 struct {
 
 func (x *CreateExternalSignerIntentV1) Reset() {
 	*x = CreateExternalSignerIntentV1{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[417]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[418]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31382,7 +31598,7 @@ func (x *CreateExternalSignerIntentV1) String() string {
 func (*CreateExternalSignerIntentV1) ProtoMessage() {}
 
 func (x *CreateExternalSignerIntentV1) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[417]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[418]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31395,7 +31611,7 @@ func (x *CreateExternalSignerIntentV1) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateExternalSignerIntentV1.ProtoReflect.Descriptor instead.
 func (*CreateExternalSignerIntentV1) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{417}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{418}
 }
 
 func (x *CreateExternalSignerIntentV1) GetName() string {
@@ -31421,7 +31637,7 @@ type CreateExternalSignerResultV1 struct {
 
 func (x *CreateExternalSignerResultV1) Reset() {
 	*x = CreateExternalSignerResultV1{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[418]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[419]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31433,7 +31649,7 @@ func (x *CreateExternalSignerResultV1) String() string {
 func (*CreateExternalSignerResultV1) ProtoMessage() {}
 
 func (x *CreateExternalSignerResultV1) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[418]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[419]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31446,7 +31662,7 @@ func (x *CreateExternalSignerResultV1) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateExternalSignerResultV1.ProtoReflect.Descriptor instead.
 func (*CreateExternalSignerResultV1) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{418}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{419}
 }
 
 func (x *CreateExternalSignerResultV1) GetPublicKey() string {
@@ -31466,7 +31682,7 @@ type DeleteExternalSignerIntentV1 struct {
 
 func (x *DeleteExternalSignerIntentV1) Reset() {
 	*x = DeleteExternalSignerIntentV1{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[419]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[420]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31478,7 +31694,7 @@ func (x *DeleteExternalSignerIntentV1) String() string {
 func (*DeleteExternalSignerIntentV1) ProtoMessage() {}
 
 func (x *DeleteExternalSignerIntentV1) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[419]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[420]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31491,7 +31707,7 @@ func (x *DeleteExternalSignerIntentV1) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteExternalSignerIntentV1.ProtoReflect.Descriptor instead.
 func (*DeleteExternalSignerIntentV1) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{419}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{420}
 }
 
 func (x *DeleteExternalSignerIntentV1) GetPublicKey() string {
@@ -31517,7 +31733,7 @@ type DeleteExternalSignerResultV1 struct {
 
 func (x *DeleteExternalSignerResultV1) Reset() {
 	*x = DeleteExternalSignerResultV1{}
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[420]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[421]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31529,7 +31745,7 @@ func (x *DeleteExternalSignerResultV1) String() string {
 func (*DeleteExternalSignerResultV1) ProtoMessage() {}
 
 func (x *DeleteExternalSignerResultV1) ProtoReflect() protoreflect.Message {
-	mi := &file_immutable_activity_v1_activity_proto_msgTypes[420]
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[421]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31542,7 +31758,7 @@ func (x *DeleteExternalSignerResultV1) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteExternalSignerResultV1.ProtoReflect.Descriptor instead.
 func (*DeleteExternalSignerResultV1) Descriptor() ([]byte, []int) {
-	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{420}
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{421}
 }
 
 func (x *DeleteExternalSignerResultV1) GetPublicKey() string {
@@ -31552,11 +31768,431 @@ func (x *DeleteExternalSignerResultV1) GetPublicKey() string {
 	return ""
 }
 
+type IpAllowlistParams struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	AllowlistType string                   `protobuf:"bytes,1,opt,name=allowlist_type,json=allowlistType,proto3" json:"allowlist_type,omitempty"`
+	PublicKey     *string                  `protobuf:"bytes,2,opt,name=public_key,json=publicKey,proto3,oneof" json:"public_key,omitempty"`
+	Enforced      bool                     `protobuf:"varint,3,opt,name=enforced,proto3" json:"enforced,omitempty"`
+	Rules         []*IpAllowlistIntentRule `protobuf:"bytes,4,rep,name=rules,proto3" json:"rules,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IpAllowlistParams) Reset() {
+	*x = IpAllowlistParams{}
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[422]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IpAllowlistParams) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IpAllowlistParams) ProtoMessage() {}
+
+func (x *IpAllowlistParams) ProtoReflect() protoreflect.Message {
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[422]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IpAllowlistParams.ProtoReflect.Descriptor instead.
+func (*IpAllowlistParams) Descriptor() ([]byte, []int) {
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{422}
+}
+
+func (x *IpAllowlistParams) GetAllowlistType() string {
+	if x != nil {
+		return x.AllowlistType
+	}
+	return ""
+}
+
+func (x *IpAllowlistParams) GetPublicKey() string {
+	if x != nil && x.PublicKey != nil {
+		return *x.PublicKey
+	}
+	return ""
+}
+
+func (x *IpAllowlistParams) GetEnforced() bool {
+	if x != nil {
+		return x.Enforced
+	}
+	return false
+}
+
+func (x *IpAllowlistParams) GetRules() []*IpAllowlistIntentRule {
+	if x != nil {
+		return x.Rules
+	}
+	return nil
+}
+
+type CreateIpAllowlistsIntent struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Allowlists    []*IpAllowlistParams   `protobuf:"bytes,1,rep,name=allowlists,proto3" json:"allowlists,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateIpAllowlistsIntent) Reset() {
+	*x = CreateIpAllowlistsIntent{}
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[423]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateIpAllowlistsIntent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateIpAllowlistsIntent) ProtoMessage() {}
+
+func (x *CreateIpAllowlistsIntent) ProtoReflect() protoreflect.Message {
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[423]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateIpAllowlistsIntent.ProtoReflect.Descriptor instead.
+func (*CreateIpAllowlistsIntent) Descriptor() ([]byte, []int) {
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{423}
+}
+
+func (x *CreateIpAllowlistsIntent) GetAllowlists() []*IpAllowlistParams {
+	if x != nil {
+		return x.Allowlists
+	}
+	return nil
+}
+
+type CreateIpAllowlistsResult struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AllowlistIds  []string               `protobuf:"bytes,1,rep,name=allowlist_ids,json=allowlistIds,proto3" json:"allowlist_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateIpAllowlistsResult) Reset() {
+	*x = CreateIpAllowlistsResult{}
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[424]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateIpAllowlistsResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateIpAllowlistsResult) ProtoMessage() {}
+
+func (x *CreateIpAllowlistsResult) ProtoReflect() protoreflect.Message {
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[424]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateIpAllowlistsResult.ProtoReflect.Descriptor instead.
+func (*CreateIpAllowlistsResult) Descriptor() ([]byte, []int) {
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{424}
+}
+
+func (x *CreateIpAllowlistsResult) GetAllowlistIds() []string {
+	if x != nil {
+		return x.AllowlistIds
+	}
+	return nil
+}
+
+type UpdateIpAllowlistRulesIntent struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	AllowlistId   string                   `protobuf:"bytes,1,opt,name=allowlist_id,json=allowlistId,proto3" json:"allowlist_id,omitempty"`
+	AddRules      []*IpAllowlistIntentRule `protobuf:"bytes,2,rep,name=add_rules,json=addRules,proto3" json:"add_rules,omitempty"`
+	RemoveRules   []string                 `protobuf:"bytes,3,rep,name=remove_rules,json=removeRules,proto3" json:"remove_rules,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateIpAllowlistRulesIntent) Reset() {
+	*x = UpdateIpAllowlistRulesIntent{}
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[425]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateIpAllowlistRulesIntent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateIpAllowlistRulesIntent) ProtoMessage() {}
+
+func (x *UpdateIpAllowlistRulesIntent) ProtoReflect() protoreflect.Message {
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[425]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateIpAllowlistRulesIntent.ProtoReflect.Descriptor instead.
+func (*UpdateIpAllowlistRulesIntent) Descriptor() ([]byte, []int) {
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{425}
+}
+
+func (x *UpdateIpAllowlistRulesIntent) GetAllowlistId() string {
+	if x != nil {
+		return x.AllowlistId
+	}
+	return ""
+}
+
+func (x *UpdateIpAllowlistRulesIntent) GetAddRules() []*IpAllowlistIntentRule {
+	if x != nil {
+		return x.AddRules
+	}
+	return nil
+}
+
+func (x *UpdateIpAllowlistRulesIntent) GetRemoveRules() []string {
+	if x != nil {
+		return x.RemoveRules
+	}
+	return nil
+}
+
+type UpdateIpAllowlistRulesResult struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateIpAllowlistRulesResult) Reset() {
+	*x = UpdateIpAllowlistRulesResult{}
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[426]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateIpAllowlistRulesResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateIpAllowlistRulesResult) ProtoMessage() {}
+
+func (x *UpdateIpAllowlistRulesResult) ProtoReflect() protoreflect.Message {
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[426]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateIpAllowlistRulesResult.ProtoReflect.Descriptor instead.
+func (*UpdateIpAllowlistRulesResult) Descriptor() ([]byte, []int) {
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{426}
+}
+
+type SetIpAllowlistEnforcementIntent struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AllowlistId   string                 `protobuf:"bytes,1,opt,name=allowlist_id,json=allowlistId,proto3" json:"allowlist_id,omitempty"`
+	Enforced      bool                   `protobuf:"varint,2,opt,name=enforced,proto3" json:"enforced,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetIpAllowlistEnforcementIntent) Reset() {
+	*x = SetIpAllowlistEnforcementIntent{}
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[427]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetIpAllowlistEnforcementIntent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetIpAllowlistEnforcementIntent) ProtoMessage() {}
+
+func (x *SetIpAllowlistEnforcementIntent) ProtoReflect() protoreflect.Message {
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[427]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetIpAllowlistEnforcementIntent.ProtoReflect.Descriptor instead.
+func (*SetIpAllowlistEnforcementIntent) Descriptor() ([]byte, []int) {
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{427}
+}
+
+func (x *SetIpAllowlistEnforcementIntent) GetAllowlistId() string {
+	if x != nil {
+		return x.AllowlistId
+	}
+	return ""
+}
+
+func (x *SetIpAllowlistEnforcementIntent) GetEnforced() bool {
+	if x != nil {
+		return x.Enforced
+	}
+	return false
+}
+
+type SetIpAllowlistEnforcementResult struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetIpAllowlistEnforcementResult) Reset() {
+	*x = SetIpAllowlistEnforcementResult{}
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[428]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetIpAllowlistEnforcementResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetIpAllowlistEnforcementResult) ProtoMessage() {}
+
+func (x *SetIpAllowlistEnforcementResult) ProtoReflect() protoreflect.Message {
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[428]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetIpAllowlistEnforcementResult.ProtoReflect.Descriptor instead.
+func (*SetIpAllowlistEnforcementResult) Descriptor() ([]byte, []int) {
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{428}
+}
+
+type DeleteIpAllowlistsIntent struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AllowlistIds  []string               `protobuf:"bytes,1,rep,name=allowlist_ids,json=allowlistIds,proto3" json:"allowlist_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteIpAllowlistsIntent) Reset() {
+	*x = DeleteIpAllowlistsIntent{}
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[429]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteIpAllowlistsIntent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteIpAllowlistsIntent) ProtoMessage() {}
+
+func (x *DeleteIpAllowlistsIntent) ProtoReflect() protoreflect.Message {
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[429]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteIpAllowlistsIntent.ProtoReflect.Descriptor instead.
+func (*DeleteIpAllowlistsIntent) Descriptor() ([]byte, []int) {
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{429}
+}
+
+func (x *DeleteIpAllowlistsIntent) GetAllowlistIds() []string {
+	if x != nil {
+		return x.AllowlistIds
+	}
+	return nil
+}
+
+type DeleteIpAllowlistsResult struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteIpAllowlistsResult) Reset() {
+	*x = DeleteIpAllowlistsResult{}
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[430]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteIpAllowlistsResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteIpAllowlistsResult) ProtoMessage() {}
+
+func (x *DeleteIpAllowlistsResult) ProtoReflect() protoreflect.Message {
+	mi := &file_immutable_activity_v1_activity_proto_msgTypes[430]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteIpAllowlistsResult.ProtoReflect.Descriptor instead.
+func (*DeleteIpAllowlistsResult) Descriptor() ([]byte, []int) {
+	return file_immutable_activity_v1_activity_proto_rawDescGZIP(), []int{430}
+}
+
 var File_immutable_activity_v1_activity_proto protoreflect.FileDescriptor
 
 const file_immutable_activity_v1_activity_proto_rawDesc = "" +
 	"\n" +
-	"$immutable/activity/v1/activity.proto\x12\x15immutable.activity.v1\x1a$external/data/v1/usage_control.proto\x1a$immutable/activity/api/api_key.proto\x1a6immutable/activity/billing/activate_billing_tier.proto\x1a6immutable/activity/billing/delete_payment_method.proto\x1a3immutable/activity/billing/set_payment_method.proto\x1a6immutable/activity/billing/update_payment_method.proto\x1a immutable/common/v1/common.proto\x1a\x1eimmutable/data/v1/common.proto\x1a immutable/models/v1/models.proto\x1a$immutable/webauthn/v1/webauthn.proto\"\x8f\xa9\x01\n" +
+	"$immutable/activity/v1/activity.proto\x12\x15immutable.activity.v1\x1a$external/data/v1/usage_control.proto\x1a$immutable/activity/api/api_key.proto\x1a6immutable/activity/billing/activate_billing_tier.proto\x1a6immutable/activity/billing/delete_payment_method.proto\x1a3immutable/activity/billing/set_payment_method.proto\x1a6immutable/activity/billing/update_payment_method.proto\x1a immutable/common/v1/common.proto\x1a\x1eimmutable/data/v1/common.proto\x1a immutable/models/v1/models.proto\x1a$immutable/webauthn/v1/webauthn.proto\"\xff\xac\x01\n" +
 	"\x06Intent\x12o\n" +
 	"\x1acreate_organization_intent\x18\x01 \x01(\v2/.immutable.activity.v1.CreateOrganizationIntentH\x00R\x18createOrganizationIntent\x12u\n" +
 	"\x1ccreate_authenticators_intent\x18\x03 \x01(\v21.immutable.activity.v1.CreateAuthenticatorsIntentH\x00R\x1acreateAuthenticatorsIntent\x12Z\n" +
@@ -31748,7 +32384,11 @@ const file_immutable_activity_v1_activity_proto_rawDesc = "" +
 	"\x1fadd_notification_domains_intent\x18\xbe\x01 \x01(\v23.immutable.activity.v1.AddNotificationDomainsIntentH\x00R\x1caddNotificationDomainsIntent\x12\x86\x01\n" +
 	"\"delete_notification_domains_intent\x18\xbf\x01 \x01(\v26.immutable.activity.v1.DeleteNotificationDomainsIntentH\x00R\x1fdeleteNotificationDomainsIntent\x12}\n" +
 	"\x1finit_oauth2_authenticate_intent\x18\xc0\x01 \x01(\v23.immutable.activity.v1.InitOauth2AuthenticateIntentH\x00R\x1cinitOauth2AuthenticateIntent\x12w\n" +
-	"\x1doauth2_authenticate_intent_v2\x18\xc1\x01 \x01(\v21.immutable.activity.v1.Oauth2AuthenticateIntentV2H\x00R\x1aoauth2AuthenticateIntentV2B\a\n" +
+	"\x1doauth2_authenticate_intent_v2\x18\xc1\x01 \x01(\v21.immutable.activity.v1.Oauth2AuthenticateIntentV2H\x00R\x1aoauth2AuthenticateIntentV2\x12q\n" +
+	"\x1bcreate_ip_allowlists_intent\x18\xc2\x01 \x01(\v2/.immutable.activity.v1.CreateIpAllowlistsIntentH\x00R\x18createIpAllowlistsIntent\x12~\n" +
+	" update_ip_allowlist_rules_intent\x18\xc3\x01 \x01(\v23.immutable.activity.v1.UpdateIpAllowlistRulesIntentH\x00R\x1cupdateIpAllowlistRulesIntent\x12\x87\x01\n" +
+	"#set_ip_allowlist_enforcement_intent\x18\xc4\x01 \x01(\v26.immutable.activity.v1.SetIpAllowlistEnforcementIntentH\x00R\x1fsetIpAllowlistEnforcementIntent\x12q\n" +
+	"\x1bdelete_ip_allowlists_intent\x18\xc5\x01 \x01(\v2/.immutable.activity.v1.DeleteIpAllowlistsIntentH\x00R\x18deleteIpAllowlistsIntentB\a\n" +
 	"\x05innerJ\x06\b\x94\x01\x10\x95\x01J\x06\b\xad\x01\x10\xae\x01R$upsert_earn_client_fee_config_intent\"\xa9\r\n" +
 	"\x1bUpdateAuthProxyConfigIntent\x12)\n" +
 	"\x0fallowed_origins\x18\x01 \x03(\tB\x00R\x0eallowedOrigins\x122\n" +
@@ -33019,7 +33659,7 @@ const file_immutable_activity_v1_activity_proto_rawDesc = "" +
 	"_is_active\"@\n" +
 	"\x1bDeleteWebhookEndpointIntent\x12!\n" +
 	"\vendpoint_id\x18\x01 \x01(\tB\x00R\n" +
-	"endpointId\"\xc1\x92\x01\n" +
+	"endpointId\"\xb1\x96\x01\n" +
 	"\x06Result\x12o\n" +
 	"\x1acreate_organization_result\x18\x01 \x01(\v2/.immutable.activity.v1.CreateOrganizationResultH\x00R\x18createOrganizationResult\x12u\n" +
 	"\x1ccreate_authenticators_result\x18\x03 \x01(\v21.immutable.activity.v1.CreateAuthenticatorsResultH\x00R\x1acreateAuthenticatorsResult\x12Z\n" +
@@ -33184,7 +33824,11 @@ const file_immutable_activity_v1_activity_proto_rawDesc = "" +
 	"\x0fmint_jwt_result\x18\xa5\x01 \x01(\v2$.immutable.activity.v1.MintJwtResultH\x00R\rmintJwtResult\x12}\n" +
 	"\x1fadd_notification_domains_result\x18\xa6\x01 \x01(\v23.immutable.activity.v1.AddNotificationDomainsResultH\x00R\x1caddNotificationDomainsResult\x12\x86\x01\n" +
 	"\"delete_notification_domains_result\x18\xa7\x01 \x01(\v26.immutable.activity.v1.DeleteNotificationDomainsResultH\x00R\x1fdeleteNotificationDomainsResult\x12}\n" +
-	"\x1finit_oauth2_authenticate_result\x18\xa8\x01 \x01(\v23.immutable.activity.v1.InitOauth2AuthenticateResultH\x00R\x1cinitOauth2AuthenticateResultB\a\n" +
+	"\x1finit_oauth2_authenticate_result\x18\xa8\x01 \x01(\v23.immutable.activity.v1.InitOauth2AuthenticateResultH\x00R\x1cinitOauth2AuthenticateResult\x12q\n" +
+	"\x1bcreate_ip_allowlists_result\x18\xa9\x01 \x01(\v2/.immutable.activity.v1.CreateIpAllowlistsResultH\x00R\x18createIpAllowlistsResult\x12~\n" +
+	" update_ip_allowlist_rules_result\x18\xaa\x01 \x01(\v23.immutable.activity.v1.UpdateIpAllowlistRulesResultH\x00R\x1cupdateIpAllowlistRulesResult\x12\x87\x01\n" +
+	"#set_ip_allowlist_enforcement_result\x18\xab\x01 \x01(\v26.immutable.activity.v1.SetIpAllowlistEnforcementResultH\x00R\x1fsetIpAllowlistEnforcementResult\x12q\n" +
+	"\x1bdelete_ip_allowlists_result\x18\xac\x01 \x01(\v2/.immutable.activity.v1.DeleteIpAllowlistsResultH\x00R\x18deleteIpAllowlistsResultB\a\n" +
 	"\x05innerJ\x05\b\x7f\x10\x80\x01R$upsert_earn_client_fee_config_result\"M\n" +
 	"\x1aUpsertGasUsageConfigResult\x12/\n" +
 	"\x13gas_usage_config_id\x18\x01 \x01(\tB\x00R\x10gasUsageConfigId\"2\n" +
@@ -33234,9 +33878,15 @@ const file_immutable_activity_v1_activity_proto_rawDesc = "" +
 	"\rinvitation_id\x18\x01 \x01(\tB\x00R\finvitationId\x12\x19\n" +
 	"\auser_id\x18\x02 \x01(\tB\x00R\x06userId\"C\n" +
 	"\x17CreatePrivateKeysResult\x12(\n" +
-	"\x0fprivate_key_ids\x18\x02 \x03(\tB\x00R\rprivateKeyIds\"i\n" +
+	"\x0fprivate_key_ids\x18\x02 \x03(\tB\x00R\rprivateKeyIds\"\xfa\x01\n" +
 	"\x19CreatePrivateKeysResultV2\x12L\n" +
-	"\fprivate_keys\x18\x01 \x03(\v2'.immutable.activity.v1.PrivateKeyResultB\x00R\vprivateKeys\"v\n" +
+	"\fprivate_keys\x18\x01 \x03(\v2'.immutable.activity.v1.PrivateKeyResultB\x00R\vprivateKeys\x12\x8e\x01\n" +
+	"&external_signer_encrypted_private_keys\x18\x02 \x03(\v28.immutable.activity.v1.ExternalSignerEncryptedPrivateKeyB\x00R\"externalSignerEncryptedPrivateKeys\"\xf5\x01\n" +
+	"!ExternalSignerEncryptedPrivateKey\x12&\n" +
+	"\x0eprivate_key_id\x18\x01 \x01(\tB\x00R\fprivateKeyId\x12(\n" +
+	"\x0fwrapping_key_id\x18\x02 \x01(\tB\x00R\rwrappingKeyId\x120\n" +
+	"\x13wrapped_private_key\x18\x03 \x01(\tB\x00R\x11wrappedPrivateKey\x12L\n" +
+	"\x11signed_key_record\x18\x04 \x01(\v2\x1e.immutable.models.v1.SignatureB\x00R\x0fsignedKeyRecord\"v\n" +
 	"\x10PrivateKeyResult\x12$\n" +
 	"\x0eprivate_key_id\x18\x01 \x01(\tR\fprivateKeyId\x12<\n" +
 	"\taddresses\x18\x02 \x03(\v2\x1e.immutable.activity.v1.AddressR\taddresses\"_\n" +
@@ -34145,7 +34795,32 @@ const file_immutable_activity_v1_activity_proto_rawDesc = "" +
 	"\x16_delete_without_export\"?\n" +
 	"\x1cDeleteExternalSignerResultV1\x12\x1f\n" +
 	"\n" +
-	"public_key\x18\x01 \x01(\tB\x00R\tpublicKey*\xab<\n" +
+	"public_key\x18\x01 \x01(\tB\x00R\tpublicKey\"\xd5\x01\n" +
+	"\x11IpAllowlistParams\x12'\n" +
+	"\x0eallowlist_type\x18\x01 \x01(\tB\x00R\rallowlistType\x12$\n" +
+	"\n" +
+	"public_key\x18\x02 \x01(\tB\x00H\x00R\tpublicKey\x88\x01\x01\x12\x1c\n" +
+	"\benforced\x18\x03 \x01(\bB\x00R\benforced\x12D\n" +
+	"\x05rules\x18\x04 \x03(\v2,.immutable.activity.v1.IpAllowlistIntentRuleB\x00R\x05rulesB\r\n" +
+	"\v_public_key\"f\n" +
+	"\x18CreateIpAllowlistsIntent\x12J\n" +
+	"\n" +
+	"allowlists\x18\x01 \x03(\v2(.immutable.activity.v1.IpAllowlistParamsB\x00R\n" +
+	"allowlists\"A\n" +
+	"\x18CreateIpAllowlistsResult\x12%\n" +
+	"\rallowlist_ids\x18\x01 \x03(\tB\x00R\fallowlistIds\"\xb5\x01\n" +
+	"\x1cUpdateIpAllowlistRulesIntent\x12#\n" +
+	"\fallowlist_id\x18\x01 \x01(\tB\x00R\vallowlistId\x12K\n" +
+	"\tadd_rules\x18\x02 \x03(\v2,.immutable.activity.v1.IpAllowlistIntentRuleB\x00R\baddRules\x12#\n" +
+	"\fremove_rules\x18\x03 \x03(\tB\x00R\vremoveRules\"\x1e\n" +
+	"\x1cUpdateIpAllowlistRulesResult\"d\n" +
+	"\x1fSetIpAllowlistEnforcementIntent\x12#\n" +
+	"\fallowlist_id\x18\x01 \x01(\tB\x00R\vallowlistId\x12\x1c\n" +
+	"\benforced\x18\x02 \x01(\bB\x00R\benforced\"!\n" +
+	"\x1fSetIpAllowlistEnforcementResult\"A\n" +
+	"\x18DeleteIpAllowlistsIntent\x12%\n" +
+	"\rallowlist_ids\x18\x01 \x03(\tB\x00R\fallowlistIds\"\x1a\n" +
+	"\x18DeleteIpAllowlistsResult*\xdc=\n" +
 	"\fActivityType\x12\x1d\n" +
 	"\x19ACTIVITY_TYPE_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dACTIVITY_TYPE_CREATE_API_KEYS\x10\x01\x12\x1e\n" +
@@ -34338,7 +35013,11 @@ const file_immutable_activity_v1_activity_proto_rawDesc = "" +
 	"&ACTIVITY_TYPE_ADD_NOTIFICATION_DOMAINS\x10\xbd\x01\x12.\n" +
 	")ACTIVITY_TYPE_DELETE_NOTIFICATION_DOMAINS\x10\xbe\x01\x12+\n" +
 	"&ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE\x10\xbf\x01\x12)\n" +
-	"$ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2\x10\xc0\x01\"\x06\b\x93\x01\x10\x93\x01\"\x06\b\xac\x01\x10\xac\x01*+ACTIVITY_TYPE_UPSERT_EARN_CLIENT_FEE_CONFIG*\x95\x02\n" +
+	"$ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2\x10\xc0\x01\x12'\n" +
+	"\"ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS\x10\xc1\x01\x12,\n" +
+	"'ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES\x10\xc2\x01\x12/\n" +
+	"*ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT\x10\xc3\x01\x12'\n" +
+	"\"ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS\x10\xc4\x01\"\x06\b\x93\x01\x10\x93\x01\"\x06\b\xac\x01\x10\xac\x01*+ACTIVITY_TYPE_UPSERT_EARN_CLIENT_FEE_CONFIG*\x95\x02\n" +
 	"\x0eActivityStatus\x12\x1f\n" +
 	"\x1bACTIVITY_STATUS_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17ACTIVITY_STATUS_CREATED\x10\x01\x12\x1b\n" +
@@ -34372,7 +35051,7 @@ func file_immutable_activity_v1_activity_proto_rawDescGZIP() []byte {
 }
 
 var file_immutable_activity_v1_activity_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_immutable_activity_v1_activity_proto_msgTypes = make([]protoimpl.MessageInfo, 422)
+var file_immutable_activity_v1_activity_proto_msgTypes = make([]protoimpl.MessageInfo, 432)
 var file_immutable_activity_v1_activity_proto_goTypes = []any{
 	(ActivityType)(0),                                 // 0: immutable.activity.v1.ActivityType
 	(ActivityStatus)(0),                               // 1: immutable.activity.v1.ActivityStatus
@@ -34578,271 +35257,282 @@ var file_immutable_activity_v1_activity_proto_goTypes = []any{
 	(*AcceptInvitationResult)(nil),                    // 201: immutable.activity.v1.AcceptInvitationResult
 	(*CreatePrivateKeysResult)(nil),                   // 202: immutable.activity.v1.CreatePrivateKeysResult
 	(*CreatePrivateKeysResultV2)(nil),                 // 203: immutable.activity.v1.CreatePrivateKeysResultV2
-	(*PrivateKeyResult)(nil),                          // 204: immutable.activity.v1.PrivateKeyResult
-	(*Address)(nil),                                   // 205: immutable.activity.v1.Address
-	(*SignRawPayloadResult)(nil),                      // 206: immutable.activity.v1.SignRawPayloadResult
-	(*SignRawPayloadsResult)(nil),                     // 207: immutable.activity.v1.SignRawPayloadsResult
-	(*CreateWalletResult)(nil),                        // 208: immutable.activity.v1.CreateWalletResult
-	(*CreateWalletAccountsResult)(nil),                // 209: immutable.activity.v1.CreateWalletAccountsResult
-	(*InitUserEmailRecoveryResult)(nil),               // 210: immutable.activity.v1.InitUserEmailRecoveryResult
-	(*OauthLoginResult)(nil),                          // 211: immutable.activity.v1.OauthLoginResult
-	(*CreateFiatOffRampSessionIntent)(nil),            // 212: immutable.activity.v1.CreateFiatOffRampSessionIntent
-	(*CreateFiatOffRampSessionResult)(nil),            // 213: immutable.activity.v1.CreateFiatOffRampSessionResult
-	(*MintJwtIntent)(nil),                             // 214: immutable.activity.v1.MintJwtIntent
-	(*HttpAuthzV1Inputs)(nil),                         // 215: immutable.activity.v1.HttpAuthzV1Inputs
-	(*MintJwtResult)(nil),                             // 216: immutable.activity.v1.MintJwtResult
-	(*InitFiatOnRampResult)(nil),                      // 217: immutable.activity.v1.InitFiatOnRampResult
-	(*CreateFiatOnRampSessionResult)(nil),             // 218: immutable.activity.v1.CreateFiatOnRampSessionResult
-	(*StampLoginResult)(nil),                          // 219: immutable.activity.v1.StampLoginResult
-	(*OtpLoginResult)(nil),                            // 220: immutable.activity.v1.OtpLoginResult
-	(*InitOtpResult)(nil),                             // 221: immutable.activity.v1.InitOtpResult
-	(*InitOtpResultV2)(nil),                           // 222: immutable.activity.v1.InitOtpResultV2
-	(*InitOtpAuthResult)(nil),                         // 223: immutable.activity.v1.InitOtpAuthResult
-	(*InitOtpAuthResultV2)(nil),                       // 224: immutable.activity.v1.InitOtpAuthResultV2
-	(*OtpAuthResult)(nil),                             // 225: immutable.activity.v1.OtpAuthResult
-	(*VerifyWalletAuthenticatorIntent)(nil),           // 226: immutable.activity.v1.VerifyWalletAuthenticatorIntent
-	(*VerifyWalletAuthenticatorResult)(nil),           // 227: immutable.activity.v1.VerifyWalletAuthenticatorResult
-	(*VerifyOtpResult)(nil),                           // 228: immutable.activity.v1.VerifyOtpResult
-	(*OauthResult)(nil),                               // 229: immutable.activity.v1.OauthResult
-	(*EmailAuthResult)(nil),                           // 230: immutable.activity.v1.EmailAuthResult
-	(*CreatePolicyResult)(nil),                        // 231: immutable.activity.v1.CreatePolicyResult
-	(*CreatePoliciesResult)(nil),                      // 232: immutable.activity.v1.CreatePoliciesResult
-	(*UpdatePolicyResult)(nil),                        // 233: immutable.activity.v1.UpdatePolicyResult
-	(*UpdatePolicyResultV2)(nil),                      // 234: immutable.activity.v1.UpdatePolicyResultV2
-	(*CreateReadOnlySessionResult)(nil),               // 235: immutable.activity.v1.CreateReadOnlySessionResult
-	(*CreateReadWriteSessionResult)(nil),              // 236: immutable.activity.v1.CreateReadWriteSessionResult
-	(*CreateReadWriteSessionResultV2)(nil),            // 237: immutable.activity.v1.CreateReadWriteSessionResultV2
-	(*DisablePrivateKeyResult)(nil),                   // 238: immutable.activity.v1.DisablePrivateKeyResult
-	(*DeleteUsersResult)(nil),                         // 239: immutable.activity.v1.DeleteUsersResult
-	(*DeleteInvitationResult)(nil),                    // 240: immutable.activity.v1.DeleteInvitationResult
-	(*DeleteAuthenticatorsResult)(nil),                // 241: immutable.activity.v1.DeleteAuthenticatorsResult
-	(*DeleteApiKeysResult)(nil),                       // 242: immutable.activity.v1.DeleteApiKeysResult
-	(*DeleteOrganizationResult)(nil),                  // 243: immutable.activity.v1.DeleteOrganizationResult
-	(*DeletePolicyResult)(nil),                        // 244: immutable.activity.v1.DeletePolicyResult
-	(*CreateUserTagResult)(nil),                       // 245: immutable.activity.v1.CreateUserTagResult
-	(*UpdateUserTagResult)(nil),                       // 246: immutable.activity.v1.UpdateUserTagResult
-	(*DeleteUserTagsResult)(nil),                      // 247: immutable.activity.v1.DeleteUserTagsResult
-	(*CreatePrivateKeyTagResult)(nil),                 // 248: immutable.activity.v1.CreatePrivateKeyTagResult
-	(*UpdatePrivateKeyTagResult)(nil),                 // 249: immutable.activity.v1.UpdatePrivateKeyTagResult
-	(*DeletePrivateKeyTagsResult)(nil),                // 250: immutable.activity.v1.DeletePrivateKeyTagsResult
-	(*UpdateOrganizationNameResult)(nil),              // 251: immutable.activity.v1.UpdateOrganizationNameResult
-	(*SignTransactionResult)(nil),                     // 252: immutable.activity.v1.SignTransactionResult
-	(*CreateSmartContractInterfaceResult)(nil),        // 253: immutable.activity.v1.CreateSmartContractInterfaceResult
-	(*DeleteSmartContractInterfaceResult)(nil),        // 254: immutable.activity.v1.DeleteSmartContractInterfaceResult
-	(*UpdateRootQuorumResult)(nil),                    // 255: immutable.activity.v1.UpdateRootQuorumResult
-	(*UpdateAllowedOriginsResult)(nil),                // 256: immutable.activity.v1.UpdateAllowedOriginsResult
-	(*CreateSubOrganizationResult)(nil),               // 257: immutable.activity.v1.CreateSubOrganizationResult
-	(*CreateSubOrganizationResultV3)(nil),             // 258: immutable.activity.v1.CreateSubOrganizationResultV3
-	(*WalletResult)(nil),                              // 259: immutable.activity.v1.WalletResult
-	(*CreateSubOrganizationResultV4)(nil),             // 260: immutable.activity.v1.CreateSubOrganizationResultV4
-	(*CreateSubOrganizationResultV5)(nil),             // 261: immutable.activity.v1.CreateSubOrganizationResultV5
-	(*CreateSubOrganizationResultV6)(nil),             // 262: immutable.activity.v1.CreateSubOrganizationResultV6
-	(*CreateSubOrganizationResultV7)(nil),             // 263: immutable.activity.v1.CreateSubOrganizationResultV7
-	(*CreateSubOrganizationResultV8)(nil),             // 264: immutable.activity.v1.CreateSubOrganizationResultV8
-	(*CreateSubOrganizationResultV9)(nil),             // 265: immutable.activity.v1.CreateSubOrganizationResultV9
-	(*RecoverUserResult)(nil),                         // 266: immutable.activity.v1.RecoverUserResult
-	(*SetOrganizationFeatureResult)(nil),              // 267: immutable.activity.v1.SetOrganizationFeatureResult
-	(*RemoveOrganizationFeatureResult)(nil),           // 268: immutable.activity.v1.RemoveOrganizationFeatureResult
-	(*ExportPrivateKeyResult)(nil),                    // 269: immutable.activity.v1.ExportPrivateKeyResult
-	(*ExportWalletResult)(nil),                        // 270: immutable.activity.v1.ExportWalletResult
-	(*ExportWalletAccountResult)(nil),                 // 271: immutable.activity.v1.ExportWalletAccountResult
-	(*InitImportWalletResult)(nil),                    // 272: immutable.activity.v1.InitImportWalletResult
-	(*ImportWalletResult)(nil),                        // 273: immutable.activity.v1.ImportWalletResult
-	(*InitImportPrivateKeyResult)(nil),                // 274: immutable.activity.v1.InitImportPrivateKeyResult
-	(*ImportPrivateKeyResult)(nil),                    // 275: immutable.activity.v1.ImportPrivateKeyResult
-	(*CreateOauthProvidersResult)(nil),                // 276: immutable.activity.v1.CreateOauthProvidersResult
-	(*CreateOauthProvidersResultV2)(nil),              // 277: immutable.activity.v1.CreateOauthProvidersResultV2
-	(*DeleteOauthProvidersResult)(nil),                // 278: immutable.activity.v1.DeleteOauthProvidersResult
-	(*DeletePrivateKeysResult)(nil),                   // 279: immutable.activity.v1.DeletePrivateKeysResult
-	(*DeleteWalletsResult)(nil),                       // 280: immutable.activity.v1.DeleteWalletsResult
-	(*DeleteSubOrganizationResult)(nil),               // 281: immutable.activity.v1.DeleteSubOrganizationResult
-	(*CreateOauth2CredentialResult)(nil),              // 282: immutable.activity.v1.CreateOauth2CredentialResult
-	(*UpdateOauth2CredentialResult)(nil),              // 283: immutable.activity.v1.UpdateOauth2CredentialResult
-	(*DeleteOauth2CredentialResult)(nil),              // 284: immutable.activity.v1.DeleteOauth2CredentialResult
-	(*InitOauth2AuthenticateResult)(nil),              // 285: immutable.activity.v1.InitOauth2AuthenticateResult
-	(*Oauth2AuthenticateResult)(nil),                  // 286: immutable.activity.v1.Oauth2AuthenticateResult
-	(*DeleteWalletAccountsResult)(nil),                // 287: immutable.activity.v1.DeleteWalletAccountsResult
-	(*DeletePoliciesResult)(nil),                      // 288: immutable.activity.v1.DeletePoliciesResult
-	(*CreateTvcAppResult)(nil),                        // 289: immutable.activity.v1.CreateTvcAppResult
-	(*CreateTvcDeploymentResult)(nil),                 // 290: immutable.activity.v1.CreateTvcDeploymentResult
-	(*CreateTvcManifestApprovalsResult)(nil),          // 291: immutable.activity.v1.CreateTvcManifestApprovalsResult
-	(*PostTvcQuorumKeyShareResult)(nil),               // 292: immutable.activity.v1.PostTvcQuorumKeyShareResult
-	(*CreateTvcOperatorResult)(nil),                   // 293: immutable.activity.v1.CreateTvcOperatorResult
-	(*CreateTvcQuorumKeyResult)(nil),                  // 294: immutable.activity.v1.CreateTvcQuorumKeyResult
-	(*ReEncryptTvcQuorumKeyShareResult)(nil),          // 295: immutable.activity.v1.ReEncryptTvcQuorumKeyShareResult
-	(*EthSendRawTransactionResult)(nil),               // 296: immutable.activity.v1.EthSendRawTransactionResult
-	(*CreateFiatOnRampCredentialResult)(nil),          // 297: immutable.activity.v1.CreateFiatOnRampCredentialResult
-	(*CreateFiatRampCredentialResult)(nil),            // 298: immutable.activity.v1.CreateFiatRampCredentialResult
-	(*UpdateFiatOnRampCredentialResult)(nil),          // 299: immutable.activity.v1.UpdateFiatOnRampCredentialResult
-	(*UpdateFiatRampCredentialResult)(nil),            // 300: immutable.activity.v1.UpdateFiatRampCredentialResult
-	(*DeleteFiatOnRampCredentialResult)(nil),          // 301: immutable.activity.v1.DeleteFiatOnRampCredentialResult
-	(*EthSendTransactionResult)(nil),                  // 302: immutable.activity.v1.EthSendTransactionResult
-	(*EthSendTransactionResultV2)(nil),                // 303: immutable.activity.v1.EthSendTransactionResultV2
-	(*SolSendTransactionResult)(nil),                  // 304: immutable.activity.v1.SolSendTransactionResult
-	(*SolSendTransactionResultV2)(nil),                // 305: immutable.activity.v1.SolSendTransactionResultV2
-	(*ExecuteSwapResult)(nil),                         // 306: immutable.activity.v1.ExecuteSwapResult
-	(*SwapQuote)(nil),                                 // 307: immutable.activity.v1.SwapQuote
-	(*CreateSwapQuoteResult)(nil),                     // 308: immutable.activity.v1.CreateSwapQuoteResult
-	(*WebhookEndpointData)(nil),                       // 309: immutable.activity.v1.WebhookEndpointData
-	(*CreateWebhookEndpointResult)(nil),               // 310: immutable.activity.v1.CreateWebhookEndpointResult
-	(*UpdateWebhookEndpointResult)(nil),               // 311: immutable.activity.v1.UpdateWebhookEndpointResult
-	(*DeleteWebhookEndpointResult)(nil),               // 312: immutable.activity.v1.DeleteWebhookEndpointResult
-	(*WebhookSubscriptionParams)(nil),                 // 313: immutable.activity.v1.WebhookSubscriptionParams
-	(*CreateMfaPolicyResult)(nil),                     // 314: immutable.activity.v1.CreateMfaPolicyResult
-	(*UpdateMfaPolicyResult)(nil),                     // 315: immutable.activity.v1.UpdateMfaPolicyResult
-	(*DeleteMfaPolicyResult)(nil),                     // 316: immutable.activity.v1.DeleteMfaPolicyResult
-	(*CreateSessionProfileResult)(nil),                // 317: immutable.activity.v1.CreateSessionProfileResult
-	(*EarnDeployWrapperResult)(nil),                   // 318: immutable.activity.v1.EarnDeployWrapperResult
-	(*EarnDepositResult)(nil),                         // 319: immutable.activity.v1.EarnDepositResult
-	(*EarnWithdrawResult)(nil),                        // 320: immutable.activity.v1.EarnWithdrawResult
-	(*EarnSetWrapperStateResult)(nil),                 // 321: immutable.activity.v1.EarnSetWrapperStateResult
-	(*ClaimEarnFeesResult)(nil),                       // 322: immutable.activity.v1.ClaimEarnFeesResult
-	(*EarnClaimRewardsResult)(nil),                    // 323: immutable.activity.v1.EarnClaimRewardsResult
-	(*OauthProviderParams)(nil),                       // 324: immutable.activity.v1.OauthProviderParams
-	(*OauthProviderParamsV2)(nil),                     // 325: immutable.activity.v1.OauthProviderParamsV2
-	(*OidcClaims)(nil),                                // 326: immutable.activity.v1.OidcClaims
-	(*ApiKeyParamsV2)(nil),                            // 327: immutable.activity.v1.ApiKeyParamsV2
-	(*UserParams)(nil),                                // 328: immutable.activity.v1.UserParams
-	(*UserParamsV2)(nil),                              // 329: immutable.activity.v1.UserParamsV2
-	(*UserParamsV3)(nil),                              // 330: immutable.activity.v1.UserParamsV3
-	(*UserParamsV4)(nil),                              // 331: immutable.activity.v1.UserParamsV4
-	(*AuthenticatorParams)(nil),                       // 332: immutable.activity.v1.AuthenticatorParams
-	(*AuthenticatorParamsV2)(nil),                     // 333: immutable.activity.v1.AuthenticatorParamsV2
-	(*Attestation)(nil),                               // 334: immutable.activity.v1.Attestation
-	(*InvitationParams)(nil),                          // 335: immutable.activity.v1.InvitationParams
-	(*ApiOnlyUserParams)(nil),                         // 336: immutable.activity.v1.ApiOnlyUserParams
-	(*PrivateKeyParams)(nil),                          // 337: immutable.activity.v1.PrivateKeyParams
-	(*WalletParams)(nil),                              // 338: immutable.activity.v1.WalletParams
-	(*WalletAccountParams)(nil),                       // 339: immutable.activity.v1.WalletAccountParams
-	(*DeletePrivateKeysParams)(nil),                   // 340: immutable.activity.v1.DeletePrivateKeysParams
-	(*DeleteWalletsParams)(nil),                       // 341: immutable.activity.v1.DeleteWalletsParams
-	(*DeleteWalletAccountsParams)(nil),                // 342: immutable.activity.v1.DeleteWalletAccountsParams
-	(*DeletePoliciesParams)(nil),                      // 343: immutable.activity.v1.DeletePoliciesParams
-	(*IpAllowlistIntentRule)(nil),                     // 344: immutable.activity.v1.IpAllowlistIntentRule
-	(*SetIpAllowlistIntent)(nil),                      // 345: immutable.activity.v1.SetIpAllowlistIntent
-	(*RemoveIpAllowlistIntent)(nil),                   // 346: immutable.activity.v1.RemoveIpAllowlistIntent
-	(*SetIpAllowlistResult)(nil),                      // 347: immutable.activity.v1.SetIpAllowlistResult
-	(*RemoveIpAllowlistResult)(nil),                   // 348: immutable.activity.v1.RemoveIpAllowlistResult
-	(*EnableSmsForCountriesIntent)(nil),               // 349: immutable.activity.v1.EnableSmsForCountriesIntent
-	(*DisableSmsForCountriesIntent)(nil),              // 350: immutable.activity.v1.DisableSmsForCountriesIntent
-	(*EnableSmsForCountriesResult)(nil),               // 351: immutable.activity.v1.EnableSmsForCountriesResult
-	(*DisableSmsForCountriesResult)(nil),              // 352: immutable.activity.v1.DisableSmsForCountriesResult
-	(*AddNotificationDomainsIntent)(nil),              // 353: immutable.activity.v1.AddNotificationDomainsIntent
-	(*DeleteNotificationDomainsIntent)(nil),           // 354: immutable.activity.v1.DeleteNotificationDomainsIntent
-	(*AddNotificationDomainsResult)(nil),              // 355: immutable.activity.v1.AddNotificationDomainsResult
-	(*DeleteNotificationDomainsResult)(nil),           // 356: immutable.activity.v1.DeleteNotificationDomainsResult
-	(*SparkFrostCommitment)(nil),                      // 357: immutable.activity.v1.SparkFrostCommitment
-	(*SparkOperatorRecipient)(nil),                    // 358: immutable.activity.v1.SparkOperatorRecipient
-	(*SparkTransferLeaf)(nil),                         // 359: immutable.activity.v1.SparkTransferLeaf
-	(*SparkClaimLeaf)(nil),                            // 360: immutable.activity.v1.SparkClaimLeaf
-	(*SparkTransferPackage)(nil),                      // 361: immutable.activity.v1.SparkTransferPackage
-	(*SparkClaimPackage)(nil),                         // 362: immutable.activity.v1.SparkClaimPackage
-	(*SparkLightningReceivePackage)(nil),              // 363: immutable.activity.v1.SparkLightningReceivePackage
-	(*SparkEncryptedOperatorPackage)(nil),             // 364: immutable.activity.v1.SparkEncryptedOperatorPackage
-	(*SparkSignatureRequest)(nil),                     // 365: immutable.activity.v1.SparkSignatureRequest
-	(*SparkPartialSignature)(nil),                     // 366: immutable.activity.v1.SparkPartialSignature
-	(*SparkLeafPublicKey)(nil),                        // 367: immutable.activity.v1.SparkLeafPublicKey
-	(*SparkSignFrostIntent)(nil),                      // 368: immutable.activity.v1.SparkSignFrostIntent
-	(*SparkSignFrostResult)(nil),                      // 369: immutable.activity.v1.SparkSignFrostResult
-	(*SparkPrepareTransferIntent)(nil),                // 370: immutable.activity.v1.SparkPrepareTransferIntent
-	(*SparkPrepareTransferResult)(nil),                // 371: immutable.activity.v1.SparkPrepareTransferResult
-	(*SparkClaimTransferIntent)(nil),                  // 372: immutable.activity.v1.SparkClaimTransferIntent
-	(*SparkClaimTransferResult)(nil),                  // 373: immutable.activity.v1.SparkClaimTransferResult
-	(*SparkPrepareLightningReceiveIntent)(nil),        // 374: immutable.activity.v1.SparkPrepareLightningReceiveIntent
-	(*SparkPrepareLightningReceiveResult)(nil),        // 375: immutable.activity.v1.SparkPrepareLightningReceiveResult
-	(*InitImportSecretsIntent)(nil),                   // 376: immutable.activity.v1.InitImportSecretsIntent
-	(*InitImportSecretsResult)(nil),                   // 377: immutable.activity.v1.InitImportSecretsResult
-	(*ImportSecretsIntent)(nil),                       // 378: immutable.activity.v1.ImportSecretsIntent
-	(*ImportSecretParams)(nil),                        // 379: immutable.activity.v1.ImportSecretParams
-	(*ImportSecretsResult)(nil),                       // 380: immutable.activity.v1.ImportSecretsResult
-	(*DeleteSecretsIntent)(nil),                       // 381: immutable.activity.v1.DeleteSecretsIntent
-	(*DeleteSecretsResult)(nil),                       // 382: immutable.activity.v1.DeleteSecretsResult
-	(*ExportSecretsIntent)(nil),                       // 383: immutable.activity.v1.ExportSecretsIntent
-	(*ExportSecretParams)(nil),                        // 384: immutable.activity.v1.ExportSecretParams
-	(*ExportSecretsResult)(nil),                       // 385: immutable.activity.v1.ExportSecretsResult
-	(*CreateUsageControlIntent)(nil),                  // 386: immutable.activity.v1.CreateUsageControlIntent
-	(*CreateUsageControlResult)(nil),                  // 387: immutable.activity.v1.CreateUsageControlResult
-	(*DeleteUsageControlsIntent)(nil),                 // 388: immutable.activity.v1.DeleteUsageControlsIntent
-	(*DeleteUsageControlsResult)(nil),                 // 389: immutable.activity.v1.DeleteUsageControlsResult
-	(*ClientSignature)(nil),                           // 390: immutable.activity.v1.ClientSignature
-	(*UpdateTvcAppLiveDeploymentIntent)(nil),          // 391: immutable.activity.v1.UpdateTvcAppLiveDeploymentIntent
-	(*UpdateTvcAppLiveDeploymentResult)(nil),          // 392: immutable.activity.v1.UpdateTvcAppLiveDeploymentResult
-	(*DeleteTvcDeploymentIntent)(nil),                 // 393: immutable.activity.v1.DeleteTvcDeploymentIntent
-	(*DeleteTvcDeploymentResult)(nil),                 // 394: immutable.activity.v1.DeleteTvcDeploymentResult
-	(*DeleteTvcAppAndDeploymentsIntent)(nil),          // 395: immutable.activity.v1.DeleteTvcAppAndDeploymentsIntent
-	(*DeleteTvcAppAndDeploymentsResult)(nil),          // 396: immutable.activity.v1.DeleteTvcAppAndDeploymentsResult
-	(*RestoreTvcDeploymentIntent)(nil),                // 397: immutable.activity.v1.RestoreTvcDeploymentIntent
-	(*RestoreTvcDeploymentResult)(nil),                // 398: immutable.activity.v1.RestoreTvcDeploymentResult
-	(*RequiredAuthenticationMethodParams)(nil),        // 399: immutable.activity.v1.RequiredAuthenticationMethodParams
-	(*AuthenticationMethodParams)(nil),                // 400: immutable.activity.v1.AuthenticationMethodParams
-	(*SparkKeyDerivation)(nil),                        // 401: immutable.activity.v1.SparkKeyDerivation
-	(*SparkIdentityDerivation)(nil),                   // 402: immutable.activity.v1.SparkIdentityDerivation
-	(*SparkSigningLeafDerivation)(nil),                // 403: immutable.activity.v1.SparkSigningLeafDerivation
-	(*SparkDepositDerivation)(nil),                    // 404: immutable.activity.v1.SparkDepositDerivation
-	(*SparkStaticDepositDerivation)(nil),              // 405: immutable.activity.v1.SparkStaticDepositDerivation
-	(*SparkHtlcPreimageDerivation)(nil),               // 406: immutable.activity.v1.SparkHtlcPreimageDerivation
-	(*EthUndelegate7702Intent)(nil),                   // 407: immutable.activity.v1.EthUndelegate7702Intent
-	(*EthUndelegate7702Result)(nil),                   // 408: immutable.activity.v1.EthUndelegate7702Result
-	(*ExecuteSwapIntentV2)(nil),                       // 409: immutable.activity.v1.ExecuteSwapIntentV2
-	(*ExecuteSwapIntentV3)(nil),                       // 410: immutable.activity.v1.ExecuteSwapIntentV3
-	(*CreateSwapQuoteIntent)(nil),                     // 411: immutable.activity.v1.CreateSwapQuoteIntent
-	(*CreateSwapQuoteIntentV2)(nil),                   // 412: immutable.activity.v1.CreateSwapQuoteIntentV2
-	(*CreateSwapQuoteIntentV3)(nil),                   // 413: immutable.activity.v1.CreateSwapQuoteIntentV3
-	(*SwapQuoteV2)(nil),                               // 414: immutable.activity.v1.SwapQuoteV2
-	(*SwapExecutionCall)(nil),                         // 415: immutable.activity.v1.SwapExecutionCall
-	(*SwapCharges)(nil),                               // 416: immutable.activity.v1.SwapCharges
-	(*CreateSwapQuoteResultV2)(nil),                   // 417: immutable.activity.v1.CreateSwapQuoteResultV2
-	(*ExecuteSwapIntentV4)(nil),                       // 418: immutable.activity.v1.ExecuteSwapIntentV4
-	(*ExecuteSwapBoundQuote)(nil),                     // 419: immutable.activity.v1.ExecuteSwapBoundQuote
-	(*ExecuteSwapMarketTerms)(nil),                    // 420: immutable.activity.v1.ExecuteSwapMarketTerms
-	(*CreateExternalSignerIntentV1)(nil),              // 421: immutable.activity.v1.CreateExternalSignerIntentV1
-	(*CreateExternalSignerResultV1)(nil),              // 422: immutable.activity.v1.CreateExternalSignerResultV1
-	(*DeleteExternalSignerIntentV1)(nil),              // 423: immutable.activity.v1.DeleteExternalSignerIntentV1
-	(*DeleteExternalSignerResultV1)(nil),              // 424: immutable.activity.v1.DeleteExternalSignerResultV1
-	nil,                                               // 425: immutable.activity.v1.WalletKitSettingsParams.OauthClientIdsEntry
-	(*billing.SetPaymentMethodIntent)(nil),            // 426: immutable.activity.billing.SetPaymentMethodIntent
-	(*billing.ActivateBillingTierIntent)(nil),         // 427: immutable.activity.billing.ActivateBillingTierIntent
-	(*billing.DeletePaymentMethodIntent)(nil),         // 428: immutable.activity.billing.DeletePaymentMethodIntent
-	(*billing.SetPaymentMethodIntentV2)(nil),          // 429: immutable.activity.billing.SetPaymentMethodIntentV2
-	(*billing.UpdatePaymentMethodIntent)(nil),         // 430: immutable.activity.billing.UpdatePaymentMethodIntent
-	(*api.ApiKeyParams)(nil),                          // 431: immutable.activity.api.ApiKeyParams
-	(v1.PayloadEncoding)(0),                           // 432: immutable.common.v1.PayloadEncoding
-	(v1.HashFunction)(0),                              // 433: immutable.common.v1.HashFunction
-	(v1.Effect)(0),                                    // 434: immutable.common.v1.Effect
-	(v1.Operator)(0),                                  // 435: immutable.common.v1.Operator
-	(v1.TransactionType)(0),                           // 436: immutable.common.v1.TransactionType
-	(v1.SmartContractInterfaceType)(0),                // 437: immutable.common.v1.SmartContractInterfaceType
-	(v1.FeatureName)(0),                               // 438: immutable.common.v1.FeatureName
-	(v1.MnemonicLanguage)(0),                          // 439: immutable.common.v1.MnemonicLanguage
-	(v1.WalletAuthenticatorType)(0),                   // 440: immutable.common.v1.WalletAuthenticatorType
-	(v1.FiatOnRampProvider)(0),                        // 441: immutable.common.v1.FiatOnRampProvider
-	(v1.FiatOnRampBlockchainNetwork)(0),               // 442: immutable.common.v1.FiatOnRampBlockchainNetwork
-	(v1.FiatOnRampCryptoCurrency)(0),                  // 443: immutable.common.v1.FiatOnRampCryptoCurrency
-	(v1.FiatOnRampCurrency)(0),                        // 444: immutable.common.v1.FiatOnRampCurrency
-	(v1.FiatOnRampPaymentMethod)(0),                   // 445: immutable.common.v1.FiatOnRampPaymentMethod
-	(v1.Curve)(0),                                     // 446: immutable.common.v1.Curve
-	(v1.AddressFormat)(0),                             // 447: immutable.common.v1.AddressFormat
-	(v1.Oauth2Provider)(0),                            // 448: immutable.common.v1.Oauth2Provider
-	(v11.TransportEncryptionSuite)(0),                 // 449: immutable.models.v1.TransportEncryptionSuite
-	(v1.FiatRampProvider)(0),                          // 450: immutable.common.v1.FiatRampProvider
-	(v1.TvcHealthCheckType)(0),                        // 451: immutable.common.v1.TvcHealthCheckType
-	(*billing.SetPaymentMethodResult)(nil),            // 452: immutable.activity.billing.SetPaymentMethodResult
-	(*billing.ActivateBillingTierResult)(nil),         // 453: immutable.activity.billing.ActivateBillingTierResult
-	(*billing.DeletePaymentMethodResult)(nil),         // 454: immutable.activity.billing.DeletePaymentMethodResult
-	(*billing.UpdatePaymentMethodResult)(nil),         // 455: immutable.activity.billing.UpdatePaymentMethodResult
-	(v1.JwtProfile)(0),                                // 456: immutable.common.v1.JwtProfile
-	(*v12.Feature)(nil),                               // 457: immutable.data.v1.Feature
-	(v1.ApiKeyCurve)(0),                               // 458: immutable.common.v1.ApiKeyCurve
-	(v1.AccessType)(0),                                // 459: immutable.common.v1.AccessType
-	(*v13.PublicKeyCredentialWithAttestation)(nil),    // 460: immutable.webauthn.v1.PublicKeyCredentialWithAttestation
-	(v13.AuthenticatorTransport)(0),                   // 461: immutable.webauthn.v1.AuthenticatorTransport
-	(v1.PathFormat)(0),                                // 462: immutable.common.v1.PathFormat
-	(*v11.KeyValue)(nil),                              // 463: immutable.models.v1.KeyValue
-	(*v14.UsageControlDataSource)(nil),                // 464: external.data.v1.UsageControlDataSource
-	(*v14.UsageControlBudget)(nil),                    // 465: external.data.v1.UsageControlBudget
-	(*v14.UsageControlScope)(nil),                     // 466: external.data.v1.UsageControlScope
-	(v1.ClientSignatureScheme)(0),                     // 467: immutable.common.v1.ClientSignatureScheme
-	(v1.AuthenticationType)(0),                        // 468: immutable.common.v1.AuthenticationType
+	(*ExternalSignerEncryptedPrivateKey)(nil),         // 204: immutable.activity.v1.ExternalSignerEncryptedPrivateKey
+	(*PrivateKeyResult)(nil),                          // 205: immutable.activity.v1.PrivateKeyResult
+	(*Address)(nil),                                   // 206: immutable.activity.v1.Address
+	(*SignRawPayloadResult)(nil),                      // 207: immutable.activity.v1.SignRawPayloadResult
+	(*SignRawPayloadsResult)(nil),                     // 208: immutable.activity.v1.SignRawPayloadsResult
+	(*CreateWalletResult)(nil),                        // 209: immutable.activity.v1.CreateWalletResult
+	(*CreateWalletAccountsResult)(nil),                // 210: immutable.activity.v1.CreateWalletAccountsResult
+	(*InitUserEmailRecoveryResult)(nil),               // 211: immutable.activity.v1.InitUserEmailRecoveryResult
+	(*OauthLoginResult)(nil),                          // 212: immutable.activity.v1.OauthLoginResult
+	(*CreateFiatOffRampSessionIntent)(nil),            // 213: immutable.activity.v1.CreateFiatOffRampSessionIntent
+	(*CreateFiatOffRampSessionResult)(nil),            // 214: immutable.activity.v1.CreateFiatOffRampSessionResult
+	(*MintJwtIntent)(nil),                             // 215: immutable.activity.v1.MintJwtIntent
+	(*HttpAuthzV1Inputs)(nil),                         // 216: immutable.activity.v1.HttpAuthzV1Inputs
+	(*MintJwtResult)(nil),                             // 217: immutable.activity.v1.MintJwtResult
+	(*InitFiatOnRampResult)(nil),                      // 218: immutable.activity.v1.InitFiatOnRampResult
+	(*CreateFiatOnRampSessionResult)(nil),             // 219: immutable.activity.v1.CreateFiatOnRampSessionResult
+	(*StampLoginResult)(nil),                          // 220: immutable.activity.v1.StampLoginResult
+	(*OtpLoginResult)(nil),                            // 221: immutable.activity.v1.OtpLoginResult
+	(*InitOtpResult)(nil),                             // 222: immutable.activity.v1.InitOtpResult
+	(*InitOtpResultV2)(nil),                           // 223: immutable.activity.v1.InitOtpResultV2
+	(*InitOtpAuthResult)(nil),                         // 224: immutable.activity.v1.InitOtpAuthResult
+	(*InitOtpAuthResultV2)(nil),                       // 225: immutable.activity.v1.InitOtpAuthResultV2
+	(*OtpAuthResult)(nil),                             // 226: immutable.activity.v1.OtpAuthResult
+	(*VerifyWalletAuthenticatorIntent)(nil),           // 227: immutable.activity.v1.VerifyWalletAuthenticatorIntent
+	(*VerifyWalletAuthenticatorResult)(nil),           // 228: immutable.activity.v1.VerifyWalletAuthenticatorResult
+	(*VerifyOtpResult)(nil),                           // 229: immutable.activity.v1.VerifyOtpResult
+	(*OauthResult)(nil),                               // 230: immutable.activity.v1.OauthResult
+	(*EmailAuthResult)(nil),                           // 231: immutable.activity.v1.EmailAuthResult
+	(*CreatePolicyResult)(nil),                        // 232: immutable.activity.v1.CreatePolicyResult
+	(*CreatePoliciesResult)(nil),                      // 233: immutable.activity.v1.CreatePoliciesResult
+	(*UpdatePolicyResult)(nil),                        // 234: immutable.activity.v1.UpdatePolicyResult
+	(*UpdatePolicyResultV2)(nil),                      // 235: immutable.activity.v1.UpdatePolicyResultV2
+	(*CreateReadOnlySessionResult)(nil),               // 236: immutable.activity.v1.CreateReadOnlySessionResult
+	(*CreateReadWriteSessionResult)(nil),              // 237: immutable.activity.v1.CreateReadWriteSessionResult
+	(*CreateReadWriteSessionResultV2)(nil),            // 238: immutable.activity.v1.CreateReadWriteSessionResultV2
+	(*DisablePrivateKeyResult)(nil),                   // 239: immutable.activity.v1.DisablePrivateKeyResult
+	(*DeleteUsersResult)(nil),                         // 240: immutable.activity.v1.DeleteUsersResult
+	(*DeleteInvitationResult)(nil),                    // 241: immutable.activity.v1.DeleteInvitationResult
+	(*DeleteAuthenticatorsResult)(nil),                // 242: immutable.activity.v1.DeleteAuthenticatorsResult
+	(*DeleteApiKeysResult)(nil),                       // 243: immutable.activity.v1.DeleteApiKeysResult
+	(*DeleteOrganizationResult)(nil),                  // 244: immutable.activity.v1.DeleteOrganizationResult
+	(*DeletePolicyResult)(nil),                        // 245: immutable.activity.v1.DeletePolicyResult
+	(*CreateUserTagResult)(nil),                       // 246: immutable.activity.v1.CreateUserTagResult
+	(*UpdateUserTagResult)(nil),                       // 247: immutable.activity.v1.UpdateUserTagResult
+	(*DeleteUserTagsResult)(nil),                      // 248: immutable.activity.v1.DeleteUserTagsResult
+	(*CreatePrivateKeyTagResult)(nil),                 // 249: immutable.activity.v1.CreatePrivateKeyTagResult
+	(*UpdatePrivateKeyTagResult)(nil),                 // 250: immutable.activity.v1.UpdatePrivateKeyTagResult
+	(*DeletePrivateKeyTagsResult)(nil),                // 251: immutable.activity.v1.DeletePrivateKeyTagsResult
+	(*UpdateOrganizationNameResult)(nil),              // 252: immutable.activity.v1.UpdateOrganizationNameResult
+	(*SignTransactionResult)(nil),                     // 253: immutable.activity.v1.SignTransactionResult
+	(*CreateSmartContractInterfaceResult)(nil),        // 254: immutable.activity.v1.CreateSmartContractInterfaceResult
+	(*DeleteSmartContractInterfaceResult)(nil),        // 255: immutable.activity.v1.DeleteSmartContractInterfaceResult
+	(*UpdateRootQuorumResult)(nil),                    // 256: immutable.activity.v1.UpdateRootQuorumResult
+	(*UpdateAllowedOriginsResult)(nil),                // 257: immutable.activity.v1.UpdateAllowedOriginsResult
+	(*CreateSubOrganizationResult)(nil),               // 258: immutable.activity.v1.CreateSubOrganizationResult
+	(*CreateSubOrganizationResultV3)(nil),             // 259: immutable.activity.v1.CreateSubOrganizationResultV3
+	(*WalletResult)(nil),                              // 260: immutable.activity.v1.WalletResult
+	(*CreateSubOrganizationResultV4)(nil),             // 261: immutable.activity.v1.CreateSubOrganizationResultV4
+	(*CreateSubOrganizationResultV5)(nil),             // 262: immutable.activity.v1.CreateSubOrganizationResultV5
+	(*CreateSubOrganizationResultV6)(nil),             // 263: immutable.activity.v1.CreateSubOrganizationResultV6
+	(*CreateSubOrganizationResultV7)(nil),             // 264: immutable.activity.v1.CreateSubOrganizationResultV7
+	(*CreateSubOrganizationResultV8)(nil),             // 265: immutable.activity.v1.CreateSubOrganizationResultV8
+	(*CreateSubOrganizationResultV9)(nil),             // 266: immutable.activity.v1.CreateSubOrganizationResultV9
+	(*RecoverUserResult)(nil),                         // 267: immutable.activity.v1.RecoverUserResult
+	(*SetOrganizationFeatureResult)(nil),              // 268: immutable.activity.v1.SetOrganizationFeatureResult
+	(*RemoveOrganizationFeatureResult)(nil),           // 269: immutable.activity.v1.RemoveOrganizationFeatureResult
+	(*ExportPrivateKeyResult)(nil),                    // 270: immutable.activity.v1.ExportPrivateKeyResult
+	(*ExportWalletResult)(nil),                        // 271: immutable.activity.v1.ExportWalletResult
+	(*ExportWalletAccountResult)(nil),                 // 272: immutable.activity.v1.ExportWalletAccountResult
+	(*InitImportWalletResult)(nil),                    // 273: immutable.activity.v1.InitImportWalletResult
+	(*ImportWalletResult)(nil),                        // 274: immutable.activity.v1.ImportWalletResult
+	(*InitImportPrivateKeyResult)(nil),                // 275: immutable.activity.v1.InitImportPrivateKeyResult
+	(*ImportPrivateKeyResult)(nil),                    // 276: immutable.activity.v1.ImportPrivateKeyResult
+	(*CreateOauthProvidersResult)(nil),                // 277: immutable.activity.v1.CreateOauthProvidersResult
+	(*CreateOauthProvidersResultV2)(nil),              // 278: immutable.activity.v1.CreateOauthProvidersResultV2
+	(*DeleteOauthProvidersResult)(nil),                // 279: immutable.activity.v1.DeleteOauthProvidersResult
+	(*DeletePrivateKeysResult)(nil),                   // 280: immutable.activity.v1.DeletePrivateKeysResult
+	(*DeleteWalletsResult)(nil),                       // 281: immutable.activity.v1.DeleteWalletsResult
+	(*DeleteSubOrganizationResult)(nil),               // 282: immutable.activity.v1.DeleteSubOrganizationResult
+	(*CreateOauth2CredentialResult)(nil),              // 283: immutable.activity.v1.CreateOauth2CredentialResult
+	(*UpdateOauth2CredentialResult)(nil),              // 284: immutable.activity.v1.UpdateOauth2CredentialResult
+	(*DeleteOauth2CredentialResult)(nil),              // 285: immutable.activity.v1.DeleteOauth2CredentialResult
+	(*InitOauth2AuthenticateResult)(nil),              // 286: immutable.activity.v1.InitOauth2AuthenticateResult
+	(*Oauth2AuthenticateResult)(nil),                  // 287: immutable.activity.v1.Oauth2AuthenticateResult
+	(*DeleteWalletAccountsResult)(nil),                // 288: immutable.activity.v1.DeleteWalletAccountsResult
+	(*DeletePoliciesResult)(nil),                      // 289: immutable.activity.v1.DeletePoliciesResult
+	(*CreateTvcAppResult)(nil),                        // 290: immutable.activity.v1.CreateTvcAppResult
+	(*CreateTvcDeploymentResult)(nil),                 // 291: immutable.activity.v1.CreateTvcDeploymentResult
+	(*CreateTvcManifestApprovalsResult)(nil),          // 292: immutable.activity.v1.CreateTvcManifestApprovalsResult
+	(*PostTvcQuorumKeyShareResult)(nil),               // 293: immutable.activity.v1.PostTvcQuorumKeyShareResult
+	(*CreateTvcOperatorResult)(nil),                   // 294: immutable.activity.v1.CreateTvcOperatorResult
+	(*CreateTvcQuorumKeyResult)(nil),                  // 295: immutable.activity.v1.CreateTvcQuorumKeyResult
+	(*ReEncryptTvcQuorumKeyShareResult)(nil),          // 296: immutable.activity.v1.ReEncryptTvcQuorumKeyShareResult
+	(*EthSendRawTransactionResult)(nil),               // 297: immutable.activity.v1.EthSendRawTransactionResult
+	(*CreateFiatOnRampCredentialResult)(nil),          // 298: immutable.activity.v1.CreateFiatOnRampCredentialResult
+	(*CreateFiatRampCredentialResult)(nil),            // 299: immutable.activity.v1.CreateFiatRampCredentialResult
+	(*UpdateFiatOnRampCredentialResult)(nil),          // 300: immutable.activity.v1.UpdateFiatOnRampCredentialResult
+	(*UpdateFiatRampCredentialResult)(nil),            // 301: immutable.activity.v1.UpdateFiatRampCredentialResult
+	(*DeleteFiatOnRampCredentialResult)(nil),          // 302: immutable.activity.v1.DeleteFiatOnRampCredentialResult
+	(*EthSendTransactionResult)(nil),                  // 303: immutable.activity.v1.EthSendTransactionResult
+	(*EthSendTransactionResultV2)(nil),                // 304: immutable.activity.v1.EthSendTransactionResultV2
+	(*SolSendTransactionResult)(nil),                  // 305: immutable.activity.v1.SolSendTransactionResult
+	(*SolSendTransactionResultV2)(nil),                // 306: immutable.activity.v1.SolSendTransactionResultV2
+	(*ExecuteSwapResult)(nil),                         // 307: immutable.activity.v1.ExecuteSwapResult
+	(*SwapQuote)(nil),                                 // 308: immutable.activity.v1.SwapQuote
+	(*CreateSwapQuoteResult)(nil),                     // 309: immutable.activity.v1.CreateSwapQuoteResult
+	(*WebhookEndpointData)(nil),                       // 310: immutable.activity.v1.WebhookEndpointData
+	(*CreateWebhookEndpointResult)(nil),               // 311: immutable.activity.v1.CreateWebhookEndpointResult
+	(*UpdateWebhookEndpointResult)(nil),               // 312: immutable.activity.v1.UpdateWebhookEndpointResult
+	(*DeleteWebhookEndpointResult)(nil),               // 313: immutable.activity.v1.DeleteWebhookEndpointResult
+	(*WebhookSubscriptionParams)(nil),                 // 314: immutable.activity.v1.WebhookSubscriptionParams
+	(*CreateMfaPolicyResult)(nil),                     // 315: immutable.activity.v1.CreateMfaPolicyResult
+	(*UpdateMfaPolicyResult)(nil),                     // 316: immutable.activity.v1.UpdateMfaPolicyResult
+	(*DeleteMfaPolicyResult)(nil),                     // 317: immutable.activity.v1.DeleteMfaPolicyResult
+	(*CreateSessionProfileResult)(nil),                // 318: immutable.activity.v1.CreateSessionProfileResult
+	(*EarnDeployWrapperResult)(nil),                   // 319: immutable.activity.v1.EarnDeployWrapperResult
+	(*EarnDepositResult)(nil),                         // 320: immutable.activity.v1.EarnDepositResult
+	(*EarnWithdrawResult)(nil),                        // 321: immutable.activity.v1.EarnWithdrawResult
+	(*EarnSetWrapperStateResult)(nil),                 // 322: immutable.activity.v1.EarnSetWrapperStateResult
+	(*ClaimEarnFeesResult)(nil),                       // 323: immutable.activity.v1.ClaimEarnFeesResult
+	(*EarnClaimRewardsResult)(nil),                    // 324: immutable.activity.v1.EarnClaimRewardsResult
+	(*OauthProviderParams)(nil),                       // 325: immutable.activity.v1.OauthProviderParams
+	(*OauthProviderParamsV2)(nil),                     // 326: immutable.activity.v1.OauthProviderParamsV2
+	(*OidcClaims)(nil),                                // 327: immutable.activity.v1.OidcClaims
+	(*ApiKeyParamsV2)(nil),                            // 328: immutable.activity.v1.ApiKeyParamsV2
+	(*UserParams)(nil),                                // 329: immutable.activity.v1.UserParams
+	(*UserParamsV2)(nil),                              // 330: immutable.activity.v1.UserParamsV2
+	(*UserParamsV3)(nil),                              // 331: immutable.activity.v1.UserParamsV3
+	(*UserParamsV4)(nil),                              // 332: immutable.activity.v1.UserParamsV4
+	(*AuthenticatorParams)(nil),                       // 333: immutable.activity.v1.AuthenticatorParams
+	(*AuthenticatorParamsV2)(nil),                     // 334: immutable.activity.v1.AuthenticatorParamsV2
+	(*Attestation)(nil),                               // 335: immutable.activity.v1.Attestation
+	(*InvitationParams)(nil),                          // 336: immutable.activity.v1.InvitationParams
+	(*ApiOnlyUserParams)(nil),                         // 337: immutable.activity.v1.ApiOnlyUserParams
+	(*PrivateKeyParams)(nil),                          // 338: immutable.activity.v1.PrivateKeyParams
+	(*WalletParams)(nil),                              // 339: immutable.activity.v1.WalletParams
+	(*WalletAccountParams)(nil),                       // 340: immutable.activity.v1.WalletAccountParams
+	(*DeletePrivateKeysParams)(nil),                   // 341: immutable.activity.v1.DeletePrivateKeysParams
+	(*DeleteWalletsParams)(nil),                       // 342: immutable.activity.v1.DeleteWalletsParams
+	(*DeleteWalletAccountsParams)(nil),                // 343: immutable.activity.v1.DeleteWalletAccountsParams
+	(*DeletePoliciesParams)(nil),                      // 344: immutable.activity.v1.DeletePoliciesParams
+	(*IpAllowlistIntentRule)(nil),                     // 345: immutable.activity.v1.IpAllowlistIntentRule
+	(*SetIpAllowlistIntent)(nil),                      // 346: immutable.activity.v1.SetIpAllowlistIntent
+	(*RemoveIpAllowlistIntent)(nil),                   // 347: immutable.activity.v1.RemoveIpAllowlistIntent
+	(*SetIpAllowlistResult)(nil),                      // 348: immutable.activity.v1.SetIpAllowlistResult
+	(*RemoveIpAllowlistResult)(nil),                   // 349: immutable.activity.v1.RemoveIpAllowlistResult
+	(*EnableSmsForCountriesIntent)(nil),               // 350: immutable.activity.v1.EnableSmsForCountriesIntent
+	(*DisableSmsForCountriesIntent)(nil),              // 351: immutable.activity.v1.DisableSmsForCountriesIntent
+	(*EnableSmsForCountriesResult)(nil),               // 352: immutable.activity.v1.EnableSmsForCountriesResult
+	(*DisableSmsForCountriesResult)(nil),              // 353: immutable.activity.v1.DisableSmsForCountriesResult
+	(*AddNotificationDomainsIntent)(nil),              // 354: immutable.activity.v1.AddNotificationDomainsIntent
+	(*DeleteNotificationDomainsIntent)(nil),           // 355: immutable.activity.v1.DeleteNotificationDomainsIntent
+	(*AddNotificationDomainsResult)(nil),              // 356: immutable.activity.v1.AddNotificationDomainsResult
+	(*DeleteNotificationDomainsResult)(nil),           // 357: immutable.activity.v1.DeleteNotificationDomainsResult
+	(*SparkFrostCommitment)(nil),                      // 358: immutable.activity.v1.SparkFrostCommitment
+	(*SparkOperatorRecipient)(nil),                    // 359: immutable.activity.v1.SparkOperatorRecipient
+	(*SparkTransferLeaf)(nil),                         // 360: immutable.activity.v1.SparkTransferLeaf
+	(*SparkClaimLeaf)(nil),                            // 361: immutable.activity.v1.SparkClaimLeaf
+	(*SparkTransferPackage)(nil),                      // 362: immutable.activity.v1.SparkTransferPackage
+	(*SparkClaimPackage)(nil),                         // 363: immutable.activity.v1.SparkClaimPackage
+	(*SparkLightningReceivePackage)(nil),              // 364: immutable.activity.v1.SparkLightningReceivePackage
+	(*SparkEncryptedOperatorPackage)(nil),             // 365: immutable.activity.v1.SparkEncryptedOperatorPackage
+	(*SparkSignatureRequest)(nil),                     // 366: immutable.activity.v1.SparkSignatureRequest
+	(*SparkPartialSignature)(nil),                     // 367: immutable.activity.v1.SparkPartialSignature
+	(*SparkLeafPublicKey)(nil),                        // 368: immutable.activity.v1.SparkLeafPublicKey
+	(*SparkSignFrostIntent)(nil),                      // 369: immutable.activity.v1.SparkSignFrostIntent
+	(*SparkSignFrostResult)(nil),                      // 370: immutable.activity.v1.SparkSignFrostResult
+	(*SparkPrepareTransferIntent)(nil),                // 371: immutable.activity.v1.SparkPrepareTransferIntent
+	(*SparkPrepareTransferResult)(nil),                // 372: immutable.activity.v1.SparkPrepareTransferResult
+	(*SparkClaimTransferIntent)(nil),                  // 373: immutable.activity.v1.SparkClaimTransferIntent
+	(*SparkClaimTransferResult)(nil),                  // 374: immutable.activity.v1.SparkClaimTransferResult
+	(*SparkPrepareLightningReceiveIntent)(nil),        // 375: immutable.activity.v1.SparkPrepareLightningReceiveIntent
+	(*SparkPrepareLightningReceiveResult)(nil),        // 376: immutable.activity.v1.SparkPrepareLightningReceiveResult
+	(*InitImportSecretsIntent)(nil),                   // 377: immutable.activity.v1.InitImportSecretsIntent
+	(*InitImportSecretsResult)(nil),                   // 378: immutable.activity.v1.InitImportSecretsResult
+	(*ImportSecretsIntent)(nil),                       // 379: immutable.activity.v1.ImportSecretsIntent
+	(*ImportSecretParams)(nil),                        // 380: immutable.activity.v1.ImportSecretParams
+	(*ImportSecretsResult)(nil),                       // 381: immutable.activity.v1.ImportSecretsResult
+	(*DeleteSecretsIntent)(nil),                       // 382: immutable.activity.v1.DeleteSecretsIntent
+	(*DeleteSecretsResult)(nil),                       // 383: immutable.activity.v1.DeleteSecretsResult
+	(*ExportSecretsIntent)(nil),                       // 384: immutable.activity.v1.ExportSecretsIntent
+	(*ExportSecretParams)(nil),                        // 385: immutable.activity.v1.ExportSecretParams
+	(*ExportSecretsResult)(nil),                       // 386: immutable.activity.v1.ExportSecretsResult
+	(*CreateUsageControlIntent)(nil),                  // 387: immutable.activity.v1.CreateUsageControlIntent
+	(*CreateUsageControlResult)(nil),                  // 388: immutable.activity.v1.CreateUsageControlResult
+	(*DeleteUsageControlsIntent)(nil),                 // 389: immutable.activity.v1.DeleteUsageControlsIntent
+	(*DeleteUsageControlsResult)(nil),                 // 390: immutable.activity.v1.DeleteUsageControlsResult
+	(*ClientSignature)(nil),                           // 391: immutable.activity.v1.ClientSignature
+	(*UpdateTvcAppLiveDeploymentIntent)(nil),          // 392: immutable.activity.v1.UpdateTvcAppLiveDeploymentIntent
+	(*UpdateTvcAppLiveDeploymentResult)(nil),          // 393: immutable.activity.v1.UpdateTvcAppLiveDeploymentResult
+	(*DeleteTvcDeploymentIntent)(nil),                 // 394: immutable.activity.v1.DeleteTvcDeploymentIntent
+	(*DeleteTvcDeploymentResult)(nil),                 // 395: immutable.activity.v1.DeleteTvcDeploymentResult
+	(*DeleteTvcAppAndDeploymentsIntent)(nil),          // 396: immutable.activity.v1.DeleteTvcAppAndDeploymentsIntent
+	(*DeleteTvcAppAndDeploymentsResult)(nil),          // 397: immutable.activity.v1.DeleteTvcAppAndDeploymentsResult
+	(*RestoreTvcDeploymentIntent)(nil),                // 398: immutable.activity.v1.RestoreTvcDeploymentIntent
+	(*RestoreTvcDeploymentResult)(nil),                // 399: immutable.activity.v1.RestoreTvcDeploymentResult
+	(*RequiredAuthenticationMethodParams)(nil),        // 400: immutable.activity.v1.RequiredAuthenticationMethodParams
+	(*AuthenticationMethodParams)(nil),                // 401: immutable.activity.v1.AuthenticationMethodParams
+	(*SparkKeyDerivation)(nil),                        // 402: immutable.activity.v1.SparkKeyDerivation
+	(*SparkIdentityDerivation)(nil),                   // 403: immutable.activity.v1.SparkIdentityDerivation
+	(*SparkSigningLeafDerivation)(nil),                // 404: immutable.activity.v1.SparkSigningLeafDerivation
+	(*SparkDepositDerivation)(nil),                    // 405: immutable.activity.v1.SparkDepositDerivation
+	(*SparkStaticDepositDerivation)(nil),              // 406: immutable.activity.v1.SparkStaticDepositDerivation
+	(*SparkHtlcPreimageDerivation)(nil),               // 407: immutable.activity.v1.SparkHtlcPreimageDerivation
+	(*EthUndelegate7702Intent)(nil),                   // 408: immutable.activity.v1.EthUndelegate7702Intent
+	(*EthUndelegate7702Result)(nil),                   // 409: immutable.activity.v1.EthUndelegate7702Result
+	(*ExecuteSwapIntentV2)(nil),                       // 410: immutable.activity.v1.ExecuteSwapIntentV2
+	(*ExecuteSwapIntentV3)(nil),                       // 411: immutable.activity.v1.ExecuteSwapIntentV3
+	(*CreateSwapQuoteIntent)(nil),                     // 412: immutable.activity.v1.CreateSwapQuoteIntent
+	(*CreateSwapQuoteIntentV2)(nil),                   // 413: immutable.activity.v1.CreateSwapQuoteIntentV2
+	(*CreateSwapQuoteIntentV3)(nil),                   // 414: immutable.activity.v1.CreateSwapQuoteIntentV3
+	(*SwapQuoteV2)(nil),                               // 415: immutable.activity.v1.SwapQuoteV2
+	(*SwapExecutionCall)(nil),                         // 416: immutable.activity.v1.SwapExecutionCall
+	(*SwapCharges)(nil),                               // 417: immutable.activity.v1.SwapCharges
+	(*CreateSwapQuoteResultV2)(nil),                   // 418: immutable.activity.v1.CreateSwapQuoteResultV2
+	(*ExecuteSwapIntentV4)(nil),                       // 419: immutable.activity.v1.ExecuteSwapIntentV4
+	(*ExecuteSwapBoundQuote)(nil),                     // 420: immutable.activity.v1.ExecuteSwapBoundQuote
+	(*ExecuteSwapMarketTerms)(nil),                    // 421: immutable.activity.v1.ExecuteSwapMarketTerms
+	(*CreateExternalSignerIntentV1)(nil),              // 422: immutable.activity.v1.CreateExternalSignerIntentV1
+	(*CreateExternalSignerResultV1)(nil),              // 423: immutable.activity.v1.CreateExternalSignerResultV1
+	(*DeleteExternalSignerIntentV1)(nil),              // 424: immutable.activity.v1.DeleteExternalSignerIntentV1
+	(*DeleteExternalSignerResultV1)(nil),              // 425: immutable.activity.v1.DeleteExternalSignerResultV1
+	(*IpAllowlistParams)(nil),                         // 426: immutable.activity.v1.IpAllowlistParams
+	(*CreateIpAllowlistsIntent)(nil),                  // 427: immutable.activity.v1.CreateIpAllowlistsIntent
+	(*CreateIpAllowlistsResult)(nil),                  // 428: immutable.activity.v1.CreateIpAllowlistsResult
+	(*UpdateIpAllowlistRulesIntent)(nil),              // 429: immutable.activity.v1.UpdateIpAllowlistRulesIntent
+	(*UpdateIpAllowlistRulesResult)(nil),              // 430: immutable.activity.v1.UpdateIpAllowlistRulesResult
+	(*SetIpAllowlistEnforcementIntent)(nil),           // 431: immutable.activity.v1.SetIpAllowlistEnforcementIntent
+	(*SetIpAllowlistEnforcementResult)(nil),           // 432: immutable.activity.v1.SetIpAllowlistEnforcementResult
+	(*DeleteIpAllowlistsIntent)(nil),                  // 433: immutable.activity.v1.DeleteIpAllowlistsIntent
+	(*DeleteIpAllowlistsResult)(nil),                  // 434: immutable.activity.v1.DeleteIpAllowlistsResult
+	nil,                                               // 435: immutable.activity.v1.WalletKitSettingsParams.OauthClientIdsEntry
+	(*billing.SetPaymentMethodIntent)(nil),            // 436: immutable.activity.billing.SetPaymentMethodIntent
+	(*billing.ActivateBillingTierIntent)(nil),         // 437: immutable.activity.billing.ActivateBillingTierIntent
+	(*billing.DeletePaymentMethodIntent)(nil),         // 438: immutable.activity.billing.DeletePaymentMethodIntent
+	(*billing.SetPaymentMethodIntentV2)(nil),          // 439: immutable.activity.billing.SetPaymentMethodIntentV2
+	(*billing.UpdatePaymentMethodIntent)(nil),         // 440: immutable.activity.billing.UpdatePaymentMethodIntent
+	(*api.ApiKeyParams)(nil),                          // 441: immutable.activity.api.ApiKeyParams
+	(v1.PayloadEncoding)(0),                           // 442: immutable.common.v1.PayloadEncoding
+	(v1.HashFunction)(0),                              // 443: immutable.common.v1.HashFunction
+	(v1.Effect)(0),                                    // 444: immutable.common.v1.Effect
+	(v1.Operator)(0),                                  // 445: immutable.common.v1.Operator
+	(v1.TransactionType)(0),                           // 446: immutable.common.v1.TransactionType
+	(v1.SmartContractInterfaceType)(0),                // 447: immutable.common.v1.SmartContractInterfaceType
+	(v1.FeatureName)(0),                               // 448: immutable.common.v1.FeatureName
+	(v1.MnemonicLanguage)(0),                          // 449: immutable.common.v1.MnemonicLanguage
+	(v1.WalletAuthenticatorType)(0),                   // 450: immutable.common.v1.WalletAuthenticatorType
+	(v1.FiatOnRampProvider)(0),                        // 451: immutable.common.v1.FiatOnRampProvider
+	(v1.FiatOnRampBlockchainNetwork)(0),               // 452: immutable.common.v1.FiatOnRampBlockchainNetwork
+	(v1.FiatOnRampCryptoCurrency)(0),                  // 453: immutable.common.v1.FiatOnRampCryptoCurrency
+	(v1.FiatOnRampCurrency)(0),                        // 454: immutable.common.v1.FiatOnRampCurrency
+	(v1.FiatOnRampPaymentMethod)(0),                   // 455: immutable.common.v1.FiatOnRampPaymentMethod
+	(v1.Curve)(0),                                     // 456: immutable.common.v1.Curve
+	(v1.AddressFormat)(0),                             // 457: immutable.common.v1.AddressFormat
+	(v1.Oauth2Provider)(0),                            // 458: immutable.common.v1.Oauth2Provider
+	(v11.TransportEncryptionSuite)(0),                 // 459: immutable.models.v1.TransportEncryptionSuite
+	(v1.FiatRampProvider)(0),                          // 460: immutable.common.v1.FiatRampProvider
+	(v1.TvcHealthCheckType)(0),                        // 461: immutable.common.v1.TvcHealthCheckType
+	(*billing.SetPaymentMethodResult)(nil),            // 462: immutable.activity.billing.SetPaymentMethodResult
+	(*billing.ActivateBillingTierResult)(nil),         // 463: immutable.activity.billing.ActivateBillingTierResult
+	(*billing.DeletePaymentMethodResult)(nil),         // 464: immutable.activity.billing.DeletePaymentMethodResult
+	(*billing.UpdatePaymentMethodResult)(nil),         // 465: immutable.activity.billing.UpdatePaymentMethodResult
+	(*v11.Signature)(nil),                             // 466: immutable.models.v1.Signature
+	(v1.JwtProfile)(0),                                // 467: immutable.common.v1.JwtProfile
+	(*v12.Feature)(nil),                               // 468: immutable.data.v1.Feature
+	(v1.ApiKeyCurve)(0),                               // 469: immutable.common.v1.ApiKeyCurve
+	(v1.AccessType)(0),                                // 470: immutable.common.v1.AccessType
+	(*v13.PublicKeyCredentialWithAttestation)(nil),    // 471: immutable.webauthn.v1.PublicKeyCredentialWithAttestation
+	(v13.AuthenticatorTransport)(0),                   // 472: immutable.webauthn.v1.AuthenticatorTransport
+	(v1.PathFormat)(0),                                // 473: immutable.common.v1.PathFormat
+	(*v11.KeyValue)(nil),                              // 474: immutable.models.v1.KeyValue
+	(*v14.UsageControlDataSource)(nil),                // 475: external.data.v1.UsageControlDataSource
+	(*v14.UsageControlBudget)(nil),                    // 476: external.data.v1.UsageControlBudget
+	(*v14.UsageControlScope)(nil),                     // 477: external.data.v1.UsageControlScope
+	(v1.ClientSignatureScheme)(0),                     // 478: immutable.common.v1.ClientSignatureScheme
+	(v1.AuthenticationType)(0),                        // 479: immutable.common.v1.AuthenticationType
 }
 var file_immutable_activity_v1_activity_proto_depIdxs = []int32{
 	11,  // 0: immutable.activity.v1.Intent.create_organization_intent:type_name -> immutable.activity.v1.CreateOrganizationIntent
@@ -34869,9 +35559,9 @@ var file_immutable_activity_v1_activity_proto_depIdxs = []int32{
 	58,  // 21: immutable.activity.v1.Intent.create_private_key_tag_intent:type_name -> immutable.activity.v1.CreatePrivateKeyTagIntent
 	60,  // 22: immutable.activity.v1.Intent.delete_private_key_tags_intent:type_name -> immutable.activity.v1.DeletePrivateKeyTagsIntent
 	40,  // 23: immutable.activity.v1.Intent.create_policy_intent_v2:type_name -> immutable.activity.v1.CreatePolicyIntentV2
-	426, // 24: immutable.activity.v1.Intent.set_payment_method_intent:type_name -> immutable.activity.billing.SetPaymentMethodIntent
-	427, // 25: immutable.activity.v1.Intent.activate_billing_tier_intent:type_name -> immutable.activity.billing.ActivateBillingTierIntent
-	428, // 26: immutable.activity.v1.Intent.delete_payment_method_intent:type_name -> immutable.activity.billing.DeletePaymentMethodIntent
+	436, // 24: immutable.activity.v1.Intent.set_payment_method_intent:type_name -> immutable.activity.billing.SetPaymentMethodIntent
+	437, // 25: immutable.activity.v1.Intent.activate_billing_tier_intent:type_name -> immutable.activity.billing.ActivateBillingTierIntent
+	438, // 26: immutable.activity.v1.Intent.delete_payment_method_intent:type_name -> immutable.activity.billing.DeletePaymentMethodIntent
 	41,  // 27: immutable.activity.v1.Intent.create_policy_intent_v3:type_name -> immutable.activity.v1.CreatePolicyIntentV3
 	31,  // 28: immutable.activity.v1.Intent.create_api_only_users_intent:type_name -> immutable.activity.v1.CreateApiOnlyUsersIntent
 	71,  // 29: immutable.activity.v1.Intent.update_root_quorum_intent:type_name -> immutable.activity.v1.UpdateRootQuorumIntent
@@ -34887,7 +35577,7 @@ var file_immutable_activity_v1_activity_proto_depIdxs = []int32{
 	35,  // 39: immutable.activity.v1.Intent.create_private_keys_intent_v2:type_name -> immutable.activity.v1.CreatePrivateKeysIntentV2
 	21,  // 40: immutable.activity.v1.Intent.update_user_intent:type_name -> immutable.activity.v1.UpdateUserIntent
 	84,  // 41: immutable.activity.v1.Intent.update_policy_intent:type_name -> immutable.activity.v1.UpdatePolicyIntent
-	429, // 42: immutable.activity.v1.Intent.set_payment_method_intent_v2:type_name -> immutable.activity.billing.SetPaymentMethodIntentV2
+	439, // 42: immutable.activity.v1.Intent.set_payment_method_intent_v2:type_name -> immutable.activity.billing.SetPaymentMethodIntentV2
 	77,  // 43: immutable.activity.v1.Intent.create_sub_organization_intent_v3:type_name -> immutable.activity.v1.CreateSubOrganizationIntentV3
 	32,  // 44: immutable.activity.v1.Intent.create_wallet_intent:type_name -> immutable.activity.v1.CreateWalletIntent
 	33,  // 45: immutable.activity.v1.Intent.create_wallet_accounts_intent:type_name -> immutable.activity.v1.CreateWalletAccountsIntent
@@ -34972,16 +35662,16 @@ var file_immutable_activity_v1_activity_proto_depIdxs = []int32{
 	178, // 124: immutable.activity.v1.Intent.create_webhook_endpoint_intent:type_name -> immutable.activity.v1.CreateWebhookEndpointIntent
 	179, // 125: immutable.activity.v1.Intent.update_webhook_endpoint_intent:type_name -> immutable.activity.v1.UpdateWebhookEndpointIntent
 	180, // 126: immutable.activity.v1.Intent.delete_webhook_endpoint_intent:type_name -> immutable.activity.v1.DeleteWebhookEndpointIntent
-	345, // 127: immutable.activity.v1.Intent.set_ip_allowlist_intent:type_name -> immutable.activity.v1.SetIpAllowlistIntent
-	346, // 128: immutable.activity.v1.Intent.remove_ip_allowlist_intent:type_name -> immutable.activity.v1.RemoveIpAllowlistIntent
-	391, // 129: immutable.activity.v1.Intent.update_tvc_app_live_deployment_intent:type_name -> immutable.activity.v1.UpdateTvcAppLiveDeploymentIntent
-	393, // 130: immutable.activity.v1.Intent.delete_tvc_deployment_intent:type_name -> immutable.activity.v1.DeleteTvcDeploymentIntent
-	395, // 131: immutable.activity.v1.Intent.delete_tvc_app_and_deployments_intent:type_name -> immutable.activity.v1.DeleteTvcAppAndDeploymentsIntent
-	397, // 132: immutable.activity.v1.Intent.restore_tvc_deployment_intent:type_name -> immutable.activity.v1.RestoreTvcDeploymentIntent
-	368, // 133: immutable.activity.v1.Intent.spark_sign_frost_intent:type_name -> immutable.activity.v1.SparkSignFrostIntent
-	370, // 134: immutable.activity.v1.Intent.spark_prepare_transfer_intent:type_name -> immutable.activity.v1.SparkPrepareTransferIntent
-	372, // 135: immutable.activity.v1.Intent.spark_claim_transfer_intent:type_name -> immutable.activity.v1.SparkClaimTransferIntent
-	374, // 136: immutable.activity.v1.Intent.spark_prepare_lightning_receive_intent:type_name -> immutable.activity.v1.SparkPrepareLightningReceiveIntent
+	346, // 127: immutable.activity.v1.Intent.set_ip_allowlist_intent:type_name -> immutable.activity.v1.SetIpAllowlistIntent
+	347, // 128: immutable.activity.v1.Intent.remove_ip_allowlist_intent:type_name -> immutable.activity.v1.RemoveIpAllowlistIntent
+	392, // 129: immutable.activity.v1.Intent.update_tvc_app_live_deployment_intent:type_name -> immutable.activity.v1.UpdateTvcAppLiveDeploymentIntent
+	394, // 130: immutable.activity.v1.Intent.delete_tvc_deployment_intent:type_name -> immutable.activity.v1.DeleteTvcDeploymentIntent
+	396, // 131: immutable.activity.v1.Intent.delete_tvc_app_and_deployments_intent:type_name -> immutable.activity.v1.DeleteTvcAppAndDeploymentsIntent
+	398, // 132: immutable.activity.v1.Intent.restore_tvc_deployment_intent:type_name -> immutable.activity.v1.RestoreTvcDeploymentIntent
+	369, // 133: immutable.activity.v1.Intent.spark_sign_frost_intent:type_name -> immutable.activity.v1.SparkSignFrostIntent
+	371, // 134: immutable.activity.v1.Intent.spark_prepare_transfer_intent:type_name -> immutable.activity.v1.SparkPrepareTransferIntent
+	373, // 135: immutable.activity.v1.Intent.spark_claim_transfer_intent:type_name -> immutable.activity.v1.SparkClaimTransferIntent
+	375, // 136: immutable.activity.v1.Intent.spark_prepare_lightning_receive_intent:type_name -> immutable.activity.v1.SparkPrepareLightningReceiveIntent
 	174, // 137: immutable.activity.v1.Intent.post_tvc_quorum_key_share_intent:type_name -> immutable.activity.v1.PostTvcQuorumKeyShareIntent
 	67,  // 138: immutable.activity.v1.Intent.eth_send_transaction_intent_v2:type_name -> immutable.activity.v1.EthSendTransactionIntentV2
 	94,  // 139: immutable.activity.v1.Intent.create_mfa_policy_intent:type_name -> immutable.activity.v1.CreateMfaPolicyIntent
@@ -34996,432 +35686,445 @@ var file_immutable_activity_v1_activity_proto_depIdxs = []int32{
 	168, // 148: immutable.activity.v1.Intent.create_tvc_operator_intent:type_name -> immutable.activity.v1.CreateTvcOperatorIntent
 	176, // 149: immutable.activity.v1.Intent.create_tvc_quorum_key_intent:type_name -> immutable.activity.v1.CreateTvcQuorumKeyIntent
 	177, // 150: immutable.activity.v1.Intent.re_encrypt_tvc_quorum_key_share_intent:type_name -> immutable.activity.v1.ReEncryptTvcQuorumKeyShareIntent
-	376, // 151: immutable.activity.v1.Intent.init_import_secrets_intent:type_name -> immutable.activity.v1.InitImportSecretsIntent
+	377, // 151: immutable.activity.v1.Intent.init_import_secrets_intent:type_name -> immutable.activity.v1.InitImportSecretsIntent
 	64,  // 152: immutable.activity.v1.Intent.sol_send_transaction_intent_v2:type_name -> immutable.activity.v1.SolSendTransactionIntentV2
 	10,  // 153: immutable.activity.v1.Intent.claim_swap_fees_intent:type_name -> immutable.activity.v1.ClaimSwapFeesIntent
 	101, // 154: immutable.activity.v1.Intent.earn_set_wrapper_state_intent:type_name -> immutable.activity.v1.EarnSetWrapperStateIntent
 	102, // 155: immutable.activity.v1.Intent.claim_earn_fees_intent:type_name -> immutable.activity.v1.ClaimEarnFeesIntent
 	26,  // 156: immutable.activity.v1.Intent.update_wallet_account_name_intent:type_name -> immutable.activity.v1.UpdateWalletAccountNameIntent
-	407, // 157: immutable.activity.v1.Intent.eth_undelegate7702_intent:type_name -> immutable.activity.v1.EthUndelegate7702Intent
-	409, // 158: immutable.activity.v1.Intent.execute_swap_intent_v2:type_name -> immutable.activity.v1.ExecuteSwapIntentV2
-	411, // 159: immutable.activity.v1.Intent.create_swap_quote_intent:type_name -> immutable.activity.v1.CreateSwapQuoteIntent
-	378, // 160: immutable.activity.v1.Intent.import_secrets_intent:type_name -> immutable.activity.v1.ImportSecretsIntent
-	383, // 161: immutable.activity.v1.Intent.export_secrets_intent:type_name -> immutable.activity.v1.ExportSecretsIntent
-	386, // 162: immutable.activity.v1.Intent.create_usage_control_intent:type_name -> immutable.activity.v1.CreateUsageControlIntent
-	388, // 163: immutable.activity.v1.Intent.delete_usage_controls_intent:type_name -> immutable.activity.v1.DeleteUsageControlsIntent
-	430, // 164: immutable.activity.v1.Intent.update_payment_method_intent:type_name -> immutable.activity.billing.UpdatePaymentMethodIntent
-	412, // 165: immutable.activity.v1.Intent.create_swap_quote_intent_v2:type_name -> immutable.activity.v1.CreateSwapQuoteIntentV2
-	410, // 166: immutable.activity.v1.Intent.execute_swap_intent_v3:type_name -> immutable.activity.v1.ExecuteSwapIntentV3
-	381, // 167: immutable.activity.v1.Intent.delete_secrets_intent:type_name -> immutable.activity.v1.DeleteSecretsIntent
+	408, // 157: immutable.activity.v1.Intent.eth_undelegate7702_intent:type_name -> immutable.activity.v1.EthUndelegate7702Intent
+	410, // 158: immutable.activity.v1.Intent.execute_swap_intent_v2:type_name -> immutable.activity.v1.ExecuteSwapIntentV2
+	412, // 159: immutable.activity.v1.Intent.create_swap_quote_intent:type_name -> immutable.activity.v1.CreateSwapQuoteIntent
+	379, // 160: immutable.activity.v1.Intent.import_secrets_intent:type_name -> immutable.activity.v1.ImportSecretsIntent
+	384, // 161: immutable.activity.v1.Intent.export_secrets_intent:type_name -> immutable.activity.v1.ExportSecretsIntent
+	387, // 162: immutable.activity.v1.Intent.create_usage_control_intent:type_name -> immutable.activity.v1.CreateUsageControlIntent
+	389, // 163: immutable.activity.v1.Intent.delete_usage_controls_intent:type_name -> immutable.activity.v1.DeleteUsageControlsIntent
+	440, // 164: immutable.activity.v1.Intent.update_payment_method_intent:type_name -> immutable.activity.billing.UpdatePaymentMethodIntent
+	413, // 165: immutable.activity.v1.Intent.create_swap_quote_intent_v2:type_name -> immutable.activity.v1.CreateSwapQuoteIntentV2
+	411, // 166: immutable.activity.v1.Intent.execute_swap_intent_v3:type_name -> immutable.activity.v1.ExecuteSwapIntentV3
+	382, // 167: immutable.activity.v1.Intent.delete_secrets_intent:type_name -> immutable.activity.v1.DeleteSecretsIntent
 	103, // 168: immutable.activity.v1.Intent.earn_claim_rewards_intent:type_name -> immutable.activity.v1.EarnClaimRewardsIntent
-	413, // 169: immutable.activity.v1.Intent.create_swap_quote_intent_v3:type_name -> immutable.activity.v1.CreateSwapQuoteIntentV3
+	414, // 169: immutable.activity.v1.Intent.create_swap_quote_intent_v3:type_name -> immutable.activity.v1.CreateSwapQuoteIntentV3
 	83,  // 170: immutable.activity.v1.Intent.create_sub_organization_intent_v9:type_name -> immutable.activity.v1.CreateSubOrganizationIntentV9
-	226, // 171: immutable.activity.v1.Intent.verify_wallet_authenticator_intent:type_name -> immutable.activity.v1.VerifyWalletAuthenticatorIntent
+	227, // 171: immutable.activity.v1.Intent.verify_wallet_authenticator_intent:type_name -> immutable.activity.v1.VerifyWalletAuthenticatorIntent
 	131, // 172: immutable.activity.v1.Intent.upsert_swap_fee_sponsorship_limit_config_intent:type_name -> immutable.activity.v1.UpsertSwapFeeSponsorshipLimitConfigIntent
 	133, // 173: immutable.activity.v1.Intent.upsert_swap_fixed_rate_limit_config_intent:type_name -> immutable.activity.v1.UpsertSwapFixedRateLimitConfigIntent
 	144, // 174: immutable.activity.v1.Intent.create_fiat_on_ramp_session_intent:type_name -> immutable.activity.v1.CreateFiatOnRampSessionIntent
-	212, // 175: immutable.activity.v1.Intent.create_fiat_off_ramp_session_intent:type_name -> immutable.activity.v1.CreateFiatOffRampSessionIntent
-	418, // 176: immutable.activity.v1.Intent.execute_swap_intent_v4:type_name -> immutable.activity.v1.ExecuteSwapIntentV4
+	213, // 175: immutable.activity.v1.Intent.create_fiat_off_ramp_session_intent:type_name -> immutable.activity.v1.CreateFiatOffRampSessionIntent
+	419, // 176: immutable.activity.v1.Intent.execute_swap_intent_v4:type_name -> immutable.activity.v1.ExecuteSwapIntentV4
 	111, // 177: immutable.activity.v1.Intent.create_wallet_authenticators_intent:type_name -> immutable.activity.v1.CreateWalletAuthenticatorsIntent
 	112, // 178: immutable.activity.v1.Intent.delete_wallet_authenticators_intent:type_name -> immutable.activity.v1.DeleteWalletAuthenticatorsIntent
-	349, // 179: immutable.activity.v1.Intent.enable_sms_for_countries_intent:type_name -> immutable.activity.v1.EnableSmsForCountriesIntent
-	350, // 180: immutable.activity.v1.Intent.disable_sms_for_countries_intent:type_name -> immutable.activity.v1.DisableSmsForCountriesIntent
+	350, // 179: immutable.activity.v1.Intent.enable_sms_for_countries_intent:type_name -> immutable.activity.v1.EnableSmsForCountriesIntent
+	351, // 180: immutable.activity.v1.Intent.disable_sms_for_countries_intent:type_name -> immutable.activity.v1.DisableSmsForCountriesIntent
 	163, // 181: immutable.activity.v1.Intent.create_fiat_ramp_credential_intent:type_name -> immutable.activity.v1.CreateFiatRampCredentialIntent
 	165, // 182: immutable.activity.v1.Intent.update_fiat_ramp_credential_intent:type_name -> immutable.activity.v1.UpdateFiatRampCredentialIntent
-	421, // 183: immutable.activity.v1.Intent.create_external_signer_intent_v1:type_name -> immutable.activity.v1.CreateExternalSignerIntentV1
-	423, // 184: immutable.activity.v1.Intent.delete_external_signer_intent_v1:type_name -> immutable.activity.v1.DeleteExternalSignerIntentV1
-	214, // 185: immutable.activity.v1.Intent.mint_jwt_intent:type_name -> immutable.activity.v1.MintJwtIntent
-	353, // 186: immutable.activity.v1.Intent.add_notification_domains_intent:type_name -> immutable.activity.v1.AddNotificationDomainsIntent
-	354, // 187: immutable.activity.v1.Intent.delete_notification_domains_intent:type_name -> immutable.activity.v1.DeleteNotificationDomainsIntent
+	422, // 183: immutable.activity.v1.Intent.create_external_signer_intent_v1:type_name -> immutable.activity.v1.CreateExternalSignerIntentV1
+	424, // 184: immutable.activity.v1.Intent.delete_external_signer_intent_v1:type_name -> immutable.activity.v1.DeleteExternalSignerIntentV1
+	215, // 185: immutable.activity.v1.Intent.mint_jwt_intent:type_name -> immutable.activity.v1.MintJwtIntent
+	354, // 186: immutable.activity.v1.Intent.add_notification_domains_intent:type_name -> immutable.activity.v1.AddNotificationDomainsIntent
+	355, // 187: immutable.activity.v1.Intent.delete_notification_domains_intent:type_name -> immutable.activity.v1.DeleteNotificationDomainsIntent
 	156, // 188: immutable.activity.v1.Intent.init_oauth2_authenticate_intent:type_name -> immutable.activity.v1.InitOauth2AuthenticateIntent
 	157, // 189: immutable.activity.v1.Intent.oauth2_authenticate_intent_v2:type_name -> immutable.activity.v1.Oauth2AuthenticateIntentV2
-	113, // 190: immutable.activity.v1.UpdateAuthProxyConfigIntent.email_customization_params:type_name -> immutable.activity.v1.EmailCustomizationParams
-	116, // 191: immutable.activity.v1.UpdateAuthProxyConfigIntent.sms_customization_params:type_name -> immutable.activity.v1.SmsCustomizationParams
-	117, // 192: immutable.activity.v1.UpdateAuthProxyConfigIntent.wallet_kit_settings:type_name -> immutable.activity.v1.WalletKitSettingsParams
-	332, // 193: immutable.activity.v1.CreateOrganizationIntent.root_authenticator:type_name -> immutable.activity.v1.AuthenticatorParams
-	333, // 194: immutable.activity.v1.CreateOrganizationIntentV2.root_authenticator:type_name -> immutable.activity.v1.AuthenticatorParamsV2
-	332, // 195: immutable.activity.v1.CreateAuthenticatorsIntent.authenticators:type_name -> immutable.activity.v1.AuthenticatorParams
-	333, // 196: immutable.activity.v1.CreateAuthenticatorsIntentV2.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
-	431, // 197: immutable.activity.v1.CreateApiKeysIntent.api_keys:type_name -> immutable.activity.api.ApiKeyParams
-	327, // 198: immutable.activity.v1.CreateApiKeysIntentV2.api_keys:type_name -> immutable.activity.v1.ApiKeyParamsV2
-	328, // 199: immutable.activity.v1.CreateUsersIntent.users:type_name -> immutable.activity.v1.UserParams
-	329, // 200: immutable.activity.v1.CreateUsersIntentV2.users:type_name -> immutable.activity.v1.UserParamsV2
-	330, // 201: immutable.activity.v1.CreateUsersIntentV3.users:type_name -> immutable.activity.v1.UserParamsV3
-	331, // 202: immutable.activity.v1.CreateUsersIntentV4.users:type_name -> immutable.activity.v1.UserParamsV4
-	335, // 203: immutable.activity.v1.CreateInvitationsIntent.invitations:type_name -> immutable.activity.v1.InvitationParams
-	332, // 204: immutable.activity.v1.AcceptInvitationIntent.authenticator:type_name -> immutable.activity.v1.AuthenticatorParams
-	333, // 205: immutable.activity.v1.AcceptInvitationIntentV2.authenticator:type_name -> immutable.activity.v1.AuthenticatorParamsV2
-	336, // 206: immutable.activity.v1.CreateApiOnlyUsersIntent.api_only_users:type_name -> immutable.activity.v1.ApiOnlyUserParams
-	339, // 207: immutable.activity.v1.CreateWalletIntent.accounts:type_name -> immutable.activity.v1.WalletAccountParams
-	339, // 208: immutable.activity.v1.CreateWalletAccountsIntent.accounts:type_name -> immutable.activity.v1.WalletAccountParams
-	337, // 209: immutable.activity.v1.CreatePrivateKeysIntent.private_keys:type_name -> immutable.activity.v1.PrivateKeyParams
-	337, // 210: immutable.activity.v1.CreatePrivateKeysIntentV2.private_keys:type_name -> immutable.activity.v1.PrivateKeyParams
-	432, // 211: immutable.activity.v1.SignRawPayloadIntent.encoding:type_name -> immutable.common.v1.PayloadEncoding
-	433, // 212: immutable.activity.v1.SignRawPayloadIntent.hash_function:type_name -> immutable.common.v1.HashFunction
-	432, // 213: immutable.activity.v1.SignRawPayloadIntentV2.encoding:type_name -> immutable.common.v1.PayloadEncoding
-	433, // 214: immutable.activity.v1.SignRawPayloadIntentV2.hash_function:type_name -> immutable.common.v1.HashFunction
-	432, // 215: immutable.activity.v1.SignRawPayloadsIntent.encoding:type_name -> immutable.common.v1.PayloadEncoding
-	433, // 216: immutable.activity.v1.SignRawPayloadsIntent.hash_function:type_name -> immutable.common.v1.HashFunction
-	46,  // 217: immutable.activity.v1.CreatePolicyIntent.selectors:type_name -> immutable.activity.v1.Selector
-	434, // 218: immutable.activity.v1.CreatePolicyIntent.effect:type_name -> immutable.common.v1.Effect
-	47,  // 219: immutable.activity.v1.CreatePolicyIntentV2.selectors:type_name -> immutable.activity.v1.SelectorV2
-	434, // 220: immutable.activity.v1.CreatePolicyIntentV2.effect:type_name -> immutable.common.v1.Effect
-	434, // 221: immutable.activity.v1.CreatePolicyIntentV3.effect:type_name -> immutable.common.v1.Effect
-	41,  // 222: immutable.activity.v1.CreatePoliciesIntent.policies:type_name -> immutable.activity.v1.CreatePolicyIntentV3
-	435, // 223: immutable.activity.v1.Selector.operator:type_name -> immutable.common.v1.Operator
-	435, // 224: immutable.activity.v1.SelectorV2.operator:type_name -> immutable.common.v1.Operator
-	436, // 225: immutable.activity.v1.SignTransactionIntent.type:type_name -> immutable.common.v1.TransactionType
-	436, // 226: immutable.activity.v1.SignTransactionIntentV2.type:type_name -> immutable.common.v1.TransactionType
-	66,  // 227: immutable.activity.v1.EthSendTransactionIntentV2.calls:type_name -> immutable.activity.v1.EthCallParams
-	437, // 228: immutable.activity.v1.CreateSmartContractInterfaceIntent.type:type_name -> immutable.common.v1.SmartContractInterfaceType
-	333, // 229: immutable.activity.v1.CreateSubOrganizationIntent.root_authenticator:type_name -> immutable.activity.v1.AuthenticatorParamsV2
-	104, // 230: immutable.activity.v1.CreateSubOrganizationIntentV2.root_users:type_name -> immutable.activity.v1.RootUserParams
-	104, // 231: immutable.activity.v1.CreateSubOrganizationIntentV3.root_users:type_name -> immutable.activity.v1.RootUserParams
-	337, // 232: immutable.activity.v1.CreateSubOrganizationIntentV3.private_keys:type_name -> immutable.activity.v1.PrivateKeyParams
-	104, // 233: immutable.activity.v1.CreateSubOrganizationIntentV4.root_users:type_name -> immutable.activity.v1.RootUserParams
-	338, // 234: immutable.activity.v1.CreateSubOrganizationIntentV4.wallet:type_name -> immutable.activity.v1.WalletParams
-	105, // 235: immutable.activity.v1.CreateSubOrganizationIntentV5.root_users:type_name -> immutable.activity.v1.RootUserParamsV2
-	338, // 236: immutable.activity.v1.CreateSubOrganizationIntentV5.wallet:type_name -> immutable.activity.v1.WalletParams
-	106, // 237: immutable.activity.v1.CreateSubOrganizationIntentV6.root_users:type_name -> immutable.activity.v1.RootUserParamsV3
-	338, // 238: immutable.activity.v1.CreateSubOrganizationIntentV6.wallet:type_name -> immutable.activity.v1.WalletParams
-	107, // 239: immutable.activity.v1.CreateSubOrganizationIntentV7.root_users:type_name -> immutable.activity.v1.RootUserParamsV4
-	338, // 240: immutable.activity.v1.CreateSubOrganizationIntentV7.wallet:type_name -> immutable.activity.v1.WalletParams
-	390, // 241: immutable.activity.v1.CreateSubOrganizationIntentV7.client_signature:type_name -> immutable.activity.v1.ClientSignature
-	108, // 242: immutable.activity.v1.CreateSubOrganizationIntentV8.root_users:type_name -> immutable.activity.v1.RootUserParamsV5
-	338, // 243: immutable.activity.v1.CreateSubOrganizationIntentV8.wallet:type_name -> immutable.activity.v1.WalletParams
-	390, // 244: immutable.activity.v1.CreateSubOrganizationIntentV8.client_signature:type_name -> immutable.activity.v1.ClientSignature
-	109, // 245: immutable.activity.v1.CreateSubOrganizationIntentV9.root_users:type_name -> immutable.activity.v1.RootUserParamsV6
-	338, // 246: immutable.activity.v1.CreateSubOrganizationIntentV9.wallet:type_name -> immutable.activity.v1.WalletParams
-	390, // 247: immutable.activity.v1.CreateSubOrganizationIntentV9.client_signature:type_name -> immutable.activity.v1.ClientSignature
-	434, // 248: immutable.activity.v1.UpdatePolicyIntent.policy_effect:type_name -> immutable.common.v1.Effect
-	434, // 249: immutable.activity.v1.UpdatePolicyIntentV2.policy_effect:type_name -> immutable.common.v1.Effect
-	333, // 250: immutable.activity.v1.RecoverUserIntent.authenticator:type_name -> immutable.activity.v1.AuthenticatorParamsV2
-	438, // 251: immutable.activity.v1.SetOrganizationFeatureIntent.name:type_name -> immutable.common.v1.FeatureName
-	438, // 252: immutable.activity.v1.RemoveOrganizationFeatureIntent.name:type_name -> immutable.common.v1.FeatureName
-	439, // 253: immutable.activity.v1.ExportWalletIntent.language:type_name -> immutable.common.v1.MnemonicLanguage
-	399, // 254: immutable.activity.v1.CreateMfaPolicyIntent.required_authentication_methods:type_name -> immutable.activity.v1.RequiredAuthenticationMethodParams
-	399, // 255: immutable.activity.v1.UpdateMfaPolicyIntent.required_authentication_methods:type_name -> immutable.activity.v1.RequiredAuthenticationMethodParams
-	431, // 256: immutable.activity.v1.RootUserParams.api_keys:type_name -> immutable.activity.api.ApiKeyParams
-	333, // 257: immutable.activity.v1.RootUserParams.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
-	431, // 258: immutable.activity.v1.RootUserParamsV2.api_keys:type_name -> immutable.activity.api.ApiKeyParams
-	333, // 259: immutable.activity.v1.RootUserParamsV2.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
-	324, // 260: immutable.activity.v1.RootUserParamsV2.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParams
-	327, // 261: immutable.activity.v1.RootUserParamsV3.api_keys:type_name -> immutable.activity.v1.ApiKeyParamsV2
-	333, // 262: immutable.activity.v1.RootUserParamsV3.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
-	324, // 263: immutable.activity.v1.RootUserParamsV3.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParams
-	327, // 264: immutable.activity.v1.RootUserParamsV4.api_keys:type_name -> immutable.activity.v1.ApiKeyParamsV2
-	333, // 265: immutable.activity.v1.RootUserParamsV4.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
-	324, // 266: immutable.activity.v1.RootUserParamsV4.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParams
-	327, // 267: immutable.activity.v1.RootUserParamsV5.api_keys:type_name -> immutable.activity.v1.ApiKeyParamsV2
-	333, // 268: immutable.activity.v1.RootUserParamsV5.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
-	325, // 269: immutable.activity.v1.RootUserParamsV5.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParamsV2
-	327, // 270: immutable.activity.v1.RootUserParamsV6.api_keys:type_name -> immutable.activity.v1.ApiKeyParamsV2
-	333, // 271: immutable.activity.v1.RootUserParamsV6.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
-	325, // 272: immutable.activity.v1.RootUserParamsV6.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParamsV2
-	110, // 273: immutable.activity.v1.RootUserParamsV6.wallet_authenticators:type_name -> immutable.activity.v1.WalletAuthenticatorParams
-	440, // 274: immutable.activity.v1.WalletAuthenticatorParams.type:type_name -> immutable.common.v1.WalletAuthenticatorType
-	110, // 275: immutable.activity.v1.CreateWalletAuthenticatorsIntent.wallet_authenticators:type_name -> immutable.activity.v1.WalletAuthenticatorParams
-	425, // 276: immutable.activity.v1.WalletKitSettingsParams.oauth_client_ids:type_name -> immutable.activity.v1.WalletKitSettingsParams.OauthClientIdsEntry
-	113, // 277: immutable.activity.v1.InitUserEmailRecoveryIntent.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParams
-	115, // 278: immutable.activity.v1.InitUserEmailRecoveryIntentV2.email_customization:type_name -> immutable.activity.v1.EmailAuthCustomizationParams
-	390, // 279: immutable.activity.v1.OtpLoginIntent.client_signature:type_name -> immutable.activity.v1.ClientSignature
-	390, // 280: immutable.activity.v1.OtpLoginIntentV2.client_signature:type_name -> immutable.activity.v1.ClientSignature
-	113, // 281: immutable.activity.v1.InitOtpAuthIntent.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParams
-	116, // 282: immutable.activity.v1.InitOtpAuthIntent.sms_customization:type_name -> immutable.activity.v1.SmsCustomizationParams
-	113, // 283: immutable.activity.v1.InitOtpIntent.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParams
-	116, // 284: immutable.activity.v1.InitOtpIntent.sms_customization:type_name -> immutable.activity.v1.SmsCustomizationParams
-	114, // 285: immutable.activity.v1.InitOtpIntentV2.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParamsV2
-	116, // 286: immutable.activity.v1.InitOtpIntentV2.sms_customization:type_name -> immutable.activity.v1.SmsCustomizationParams
-	114, // 287: immutable.activity.v1.InitOtpIntentV3.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParamsV2
-	116, // 288: immutable.activity.v1.InitOtpIntentV3.sms_customization:type_name -> immutable.activity.v1.SmsCustomizationParams
-	113, // 289: immutable.activity.v1.InitOtpAuthIntentV2.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParams
-	116, // 290: immutable.activity.v1.InitOtpAuthIntentV2.sms_customization:type_name -> immutable.activity.v1.SmsCustomizationParams
-	114, // 291: immutable.activity.v1.InitOtpAuthIntentV3.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParamsV2
-	116, // 292: immutable.activity.v1.InitOtpAuthIntentV3.sms_customization:type_name -> immutable.activity.v1.SmsCustomizationParams
-	130, // 293: immutable.activity.v1.UpsertGasUsageConfigIntent.solana_config:type_name -> immutable.activity.v1.SolanaConfig
-	113, // 294: immutable.activity.v1.EmailAuthIntent.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParams
-	113, // 295: immutable.activity.v1.EmailAuthIntentV2.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParams
-	115, // 296: immutable.activity.v1.EmailAuthIntentV3.email_customization:type_name -> immutable.activity.v1.EmailAuthCustomizationParams
-	441, // 297: immutable.activity.v1.InitFiatOnRampIntent.onramp_provider:type_name -> immutable.common.v1.FiatOnRampProvider
-	442, // 298: immutable.activity.v1.InitFiatOnRampIntent.network:type_name -> immutable.common.v1.FiatOnRampBlockchainNetwork
-	443, // 299: immutable.activity.v1.InitFiatOnRampIntent.crypto_currency_code:type_name -> immutable.common.v1.FiatOnRampCryptoCurrency
-	444, // 300: immutable.activity.v1.InitFiatOnRampIntent.fiat_currency_code:type_name -> immutable.common.v1.FiatOnRampCurrency
-	445, // 301: immutable.activity.v1.InitFiatOnRampIntent.payment_method:type_name -> immutable.common.v1.FiatOnRampPaymentMethod
-	339, // 302: immutable.activity.v1.ImportWalletIntent.accounts:type_name -> immutable.activity.v1.WalletAccountParams
-	446, // 303: immutable.activity.v1.ImportPrivateKeyIntent.curve:type_name -> immutable.common.v1.Curve
-	447, // 304: immutable.activity.v1.ImportPrivateKeyIntent.address_formats:type_name -> immutable.common.v1.AddressFormat
-	324, // 305: immutable.activity.v1.CreateOauthProvidersIntent.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParams
-	325, // 306: immutable.activity.v1.CreateOauthProvidersIntentV2.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParamsV2
-	448, // 307: immutable.activity.v1.CreateOauth2CredentialIntent.provider:type_name -> immutable.common.v1.Oauth2Provider
-	448, // 308: immutable.activity.v1.UpdateOauth2CredentialIntent.provider:type_name -> immutable.common.v1.Oauth2Provider
-	449, // 309: immutable.activity.v1.InitOauth2AuthenticateIntent.encryption_suite:type_name -> immutable.models.v1.TransportEncryptionSuite
-	441, // 310: immutable.activity.v1.CreateFiatOnRampCredentialIntent.onramp_provider:type_name -> immutable.common.v1.FiatOnRampProvider
-	450, // 311: immutable.activity.v1.CreateFiatRampCredentialIntent.provider:type_name -> immutable.common.v1.FiatRampProvider
-	441, // 312: immutable.activity.v1.UpdateFiatOnRampCredentialIntent.onramp_provider:type_name -> immutable.common.v1.FiatOnRampProvider
-	450, // 313: immutable.activity.v1.UpdateFiatRampCredentialIntent.provider:type_name -> immutable.common.v1.FiatRampProvider
-	169, // 314: immutable.activity.v1.CreateTvcAppIntent.manifest_set_params:type_name -> immutable.activity.v1.TvcOperatorSetParams
-	169, // 315: immutable.activity.v1.CreateTvcAppIntent.share_set_params:type_name -> immutable.activity.v1.TvcOperatorSetParams
-	170, // 316: immutable.activity.v1.TvcOperatorSetParams.new_operators:type_name -> immutable.activity.v1.TvcOperatorParams
-	451, // 317: immutable.activity.v1.CreateTvcDeploymentIntent.health_check_type:type_name -> immutable.common.v1.TvcHealthCheckType
-	173, // 318: immutable.activity.v1.CreateTvcManifestApprovalsIntent.approvals:type_name -> immutable.activity.v1.TvcManifestApproval
-	175, // 319: immutable.activity.v1.PostTvcQuorumKeyShareIntent.share_approval_bundle:type_name -> immutable.activity.v1.QuorumKeyShareApprovalBundle
-	313, // 320: immutable.activity.v1.CreateWebhookEndpointIntent.subscriptions:type_name -> immutable.activity.v1.WebhookSubscriptionParams
-	187, // 321: immutable.activity.v1.Result.create_organization_result:type_name -> immutable.activity.v1.CreateOrganizationResult
-	190, // 322: immutable.activity.v1.Result.create_authenticators_result:type_name -> immutable.activity.v1.CreateAuthenticatorsResult
-	192, // 323: immutable.activity.v1.Result.create_users_result:type_name -> immutable.activity.v1.CreateUsersResult
-	202, // 324: immutable.activity.v1.Result.create_private_keys_result:type_name -> immutable.activity.v1.CreatePrivateKeysResult
-	200, // 325: immutable.activity.v1.Result.create_invitations_result:type_name -> immutable.activity.v1.CreateInvitationsResult
-	201, // 326: immutable.activity.v1.Result.accept_invitation_result:type_name -> immutable.activity.v1.AcceptInvitationResult
-	206, // 327: immutable.activity.v1.Result.sign_raw_payload_result:type_name -> immutable.activity.v1.SignRawPayloadResult
-	231, // 328: immutable.activity.v1.Result.create_policy_result:type_name -> immutable.activity.v1.CreatePolicyResult
-	238, // 329: immutable.activity.v1.Result.disable_private_key_result:type_name -> immutable.activity.v1.DisablePrivateKeyResult
-	239, // 330: immutable.activity.v1.Result.delete_users_result:type_name -> immutable.activity.v1.DeleteUsersResult
-	241, // 331: immutable.activity.v1.Result.delete_authenticators_result:type_name -> immutable.activity.v1.DeleteAuthenticatorsResult
-	240, // 332: immutable.activity.v1.Result.delete_invitation_result:type_name -> immutable.activity.v1.DeleteInvitationResult
-	243, // 333: immutable.activity.v1.Result.delete_organization_result:type_name -> immutable.activity.v1.DeleteOrganizationResult
-	244, // 334: immutable.activity.v1.Result.delete_policy_result:type_name -> immutable.activity.v1.DeletePolicyResult
-	245, // 335: immutable.activity.v1.Result.create_user_tag_result:type_name -> immutable.activity.v1.CreateUserTagResult
-	247, // 336: immutable.activity.v1.Result.delete_user_tags_result:type_name -> immutable.activity.v1.DeleteUserTagsResult
-	252, // 337: immutable.activity.v1.Result.sign_transaction_result:type_name -> immutable.activity.v1.SignTransactionResult
-	242, // 338: immutable.activity.v1.Result.delete_api_keys_result:type_name -> immutable.activity.v1.DeleteApiKeysResult
-	191, // 339: immutable.activity.v1.Result.create_api_keys_result:type_name -> immutable.activity.v1.CreateApiKeysResult
-	248, // 340: immutable.activity.v1.Result.create_private_key_tag_result:type_name -> immutable.activity.v1.CreatePrivateKeyTagResult
-	250, // 341: immutable.activity.v1.Result.delete_private_key_tags_result:type_name -> immutable.activity.v1.DeletePrivateKeyTagsResult
-	452, // 342: immutable.activity.v1.Result.set_payment_method_result:type_name -> immutable.activity.billing.SetPaymentMethodResult
-	453, // 343: immutable.activity.v1.Result.activate_billing_tier_result:type_name -> immutable.activity.billing.ActivateBillingTierResult
-	454, // 344: immutable.activity.v1.Result.delete_payment_method_result:type_name -> immutable.activity.billing.DeletePaymentMethodResult
-	199, // 345: immutable.activity.v1.Result.create_api_only_users_result:type_name -> immutable.activity.v1.CreateApiOnlyUsersResult
-	255, // 346: immutable.activity.v1.Result.update_root_quorum_result:type_name -> immutable.activity.v1.UpdateRootQuorumResult
-	246, // 347: immutable.activity.v1.Result.update_user_tag_result:type_name -> immutable.activity.v1.UpdateUserTagResult
-	249, // 348: immutable.activity.v1.Result.update_private_key_tag_result:type_name -> immutable.activity.v1.UpdatePrivateKeyTagResult
-	257, // 349: immutable.activity.v1.Result.create_sub_organization_result:type_name -> immutable.activity.v1.CreateSubOrganizationResult
-	256, // 350: immutable.activity.v1.Result.update_allowed_origins_result:type_name -> immutable.activity.v1.UpdateAllowedOriginsResult
-	203, // 351: immutable.activity.v1.Result.create_private_keys_result_v2:type_name -> immutable.activity.v1.CreatePrivateKeysResultV2
-	193, // 352: immutable.activity.v1.Result.update_user_result:type_name -> immutable.activity.v1.UpdateUserResult
-	233, // 353: immutable.activity.v1.Result.update_policy_result:type_name -> immutable.activity.v1.UpdatePolicyResult
-	258, // 354: immutable.activity.v1.Result.create_sub_organization_result_v3:type_name -> immutable.activity.v1.CreateSubOrganizationResultV3
-	208, // 355: immutable.activity.v1.Result.create_wallet_result:type_name -> immutable.activity.v1.CreateWalletResult
-	209, // 356: immutable.activity.v1.Result.create_wallet_accounts_result:type_name -> immutable.activity.v1.CreateWalletAccountsResult
-	210, // 357: immutable.activity.v1.Result.init_user_email_recovery_result:type_name -> immutable.activity.v1.InitUserEmailRecoveryResult
-	266, // 358: immutable.activity.v1.Result.recover_user_result:type_name -> immutable.activity.v1.RecoverUserResult
-	267, // 359: immutable.activity.v1.Result.set_organization_feature_result:type_name -> immutable.activity.v1.SetOrganizationFeatureResult
-	268, // 360: immutable.activity.v1.Result.remove_organization_feature_result:type_name -> immutable.activity.v1.RemoveOrganizationFeatureResult
-	269, // 361: immutable.activity.v1.Result.export_private_key_result:type_name -> immutable.activity.v1.ExportPrivateKeyResult
-	270, // 362: immutable.activity.v1.Result.export_wallet_result:type_name -> immutable.activity.v1.ExportWalletResult
-	260, // 363: immutable.activity.v1.Result.create_sub_organization_result_v4:type_name -> immutable.activity.v1.CreateSubOrganizationResultV4
-	230, // 364: immutable.activity.v1.Result.email_auth_result:type_name -> immutable.activity.v1.EmailAuthResult
-	271, // 365: immutable.activity.v1.Result.export_wallet_account_result:type_name -> immutable.activity.v1.ExportWalletAccountResult
-	272, // 366: immutable.activity.v1.Result.init_import_wallet_result:type_name -> immutable.activity.v1.InitImportWalletResult
-	273, // 367: immutable.activity.v1.Result.import_wallet_result:type_name -> immutable.activity.v1.ImportWalletResult
-	274, // 368: immutable.activity.v1.Result.init_import_private_key_result:type_name -> immutable.activity.v1.InitImportPrivateKeyResult
-	275, // 369: immutable.activity.v1.Result.import_private_key_result:type_name -> immutable.activity.v1.ImportPrivateKeyResult
-	232, // 370: immutable.activity.v1.Result.create_policies_result:type_name -> immutable.activity.v1.CreatePoliciesResult
-	207, // 371: immutable.activity.v1.Result.sign_raw_payloads_result:type_name -> immutable.activity.v1.SignRawPayloadsResult
-	235, // 372: immutable.activity.v1.Result.create_read_only_session_result:type_name -> immutable.activity.v1.CreateReadOnlySessionResult
-	276, // 373: immutable.activity.v1.Result.create_oauth_providers_result:type_name -> immutable.activity.v1.CreateOauthProvidersResult
-	278, // 374: immutable.activity.v1.Result.delete_oauth_providers_result:type_name -> immutable.activity.v1.DeleteOauthProvidersResult
-	261, // 375: immutable.activity.v1.Result.create_sub_organization_result_v5:type_name -> immutable.activity.v1.CreateSubOrganizationResultV5
-	229, // 376: immutable.activity.v1.Result.oauth_result:type_name -> immutable.activity.v1.OauthResult
-	236, // 377: immutable.activity.v1.Result.create_read_write_session_result:type_name -> immutable.activity.v1.CreateReadWriteSessionResult
-	262, // 378: immutable.activity.v1.Result.create_sub_organization_result_v6:type_name -> immutable.activity.v1.CreateSubOrganizationResultV6
-	279, // 379: immutable.activity.v1.Result.delete_private_keys_result:type_name -> immutable.activity.v1.DeletePrivateKeysResult
-	280, // 380: immutable.activity.v1.Result.delete_wallets_result:type_name -> immutable.activity.v1.DeleteWalletsResult
-	237, // 381: immutable.activity.v1.Result.create_read_write_session_result_v2:type_name -> immutable.activity.v1.CreateReadWriteSessionResultV2
-	281, // 382: immutable.activity.v1.Result.delete_sub_organization_result:type_name -> immutable.activity.v1.DeleteSubOrganizationResult
-	223, // 383: immutable.activity.v1.Result.init_otp_auth_result:type_name -> immutable.activity.v1.InitOtpAuthResult
-	225, // 384: immutable.activity.v1.Result.otp_auth_result:type_name -> immutable.activity.v1.OtpAuthResult
-	263, // 385: immutable.activity.v1.Result.create_sub_organization_result_v7:type_name -> immutable.activity.v1.CreateSubOrganizationResultV7
-	197, // 386: immutable.activity.v1.Result.update_wallet_result:type_name -> immutable.activity.v1.UpdateWalletResult
-	234, // 387: immutable.activity.v1.Result.update_policy_result_v2:type_name -> immutable.activity.v1.UpdatePolicyResultV2
-	224, // 388: immutable.activity.v1.Result.init_otp_auth_result_v2:type_name -> immutable.activity.v1.InitOtpAuthResultV2
-	221, // 389: immutable.activity.v1.Result.init_otp_result:type_name -> immutable.activity.v1.InitOtpResult
-	228, // 390: immutable.activity.v1.Result.verify_otp_result:type_name -> immutable.activity.v1.VerifyOtpResult
-	220, // 391: immutable.activity.v1.Result.otp_login_result:type_name -> immutable.activity.v1.OtpLoginResult
-	219, // 392: immutable.activity.v1.Result.stamp_login_result:type_name -> immutable.activity.v1.StampLoginResult
-	211, // 393: immutable.activity.v1.Result.oauth_login_result:type_name -> immutable.activity.v1.OauthLoginResult
-	194, // 394: immutable.activity.v1.Result.update_user_name_result:type_name -> immutable.activity.v1.UpdateUserNameResult
-	195, // 395: immutable.activity.v1.Result.update_user_email_result:type_name -> immutable.activity.v1.UpdateUserEmailResult
-	196, // 396: immutable.activity.v1.Result.update_user_phone_number_result:type_name -> immutable.activity.v1.UpdateUserPhoneNumberResult
-	217, // 397: immutable.activity.v1.Result.init_fiat_on_ramp_result:type_name -> immutable.activity.v1.InitFiatOnRampResult
-	253, // 398: immutable.activity.v1.Result.create_smart_contract_interface_result:type_name -> immutable.activity.v1.CreateSmartContractInterfaceResult
-	254, // 399: immutable.activity.v1.Result.delete_smart_contract_interface_result:type_name -> immutable.activity.v1.DeleteSmartContractInterfaceResult
-	183, // 400: immutable.activity.v1.Result.enable_auth_proxy_result:type_name -> immutable.activity.v1.EnableAuthProxyResult
-	184, // 401: immutable.activity.v1.Result.disable_auth_proxy_result:type_name -> immutable.activity.v1.DisableAuthProxyResult
-	6,   // 402: immutable.activity.v1.Result.update_auth_proxy_config_result:type_name -> immutable.activity.v1.UpdateAuthProxyConfigResult
-	282, // 403: immutable.activity.v1.Result.create_oauth2_credential_result:type_name -> immutable.activity.v1.CreateOauth2CredentialResult
-	283, // 404: immutable.activity.v1.Result.update_oauth2_credential_result:type_name -> immutable.activity.v1.UpdateOauth2CredentialResult
-	284, // 405: immutable.activity.v1.Result.delete_oauth2_credential_result:type_name -> immutable.activity.v1.DeleteOauth2CredentialResult
-	286, // 406: immutable.activity.v1.Result.oauth2_authenticate_result:type_name -> immutable.activity.v1.Oauth2AuthenticateResult
-	287, // 407: immutable.activity.v1.Result.delete_wallet_accounts_result:type_name -> immutable.activity.v1.DeleteWalletAccountsResult
-	288, // 408: immutable.activity.v1.Result.delete_policies_result:type_name -> immutable.activity.v1.DeletePoliciesResult
-	296, // 409: immutable.activity.v1.Result.eth_send_raw_transaction_result:type_name -> immutable.activity.v1.EthSendRawTransactionResult
-	297, // 410: immutable.activity.v1.Result.create_fiat_on_ramp_credential_result:type_name -> immutable.activity.v1.CreateFiatOnRampCredentialResult
-	299, // 411: immutable.activity.v1.Result.update_fiat_on_ramp_credential_result:type_name -> immutable.activity.v1.UpdateFiatOnRampCredentialResult
-	301, // 412: immutable.activity.v1.Result.delete_fiat_on_ramp_credential_result:type_name -> immutable.activity.v1.DeleteFiatOnRampCredentialResult
-	302, // 413: immutable.activity.v1.Result.eth_send_transaction_result:type_name -> immutable.activity.v1.EthSendTransactionResult
-	182, // 414: immutable.activity.v1.Result.upsert_gas_usage_config_result:type_name -> immutable.activity.v1.UpsertGasUsageConfigResult
-	289, // 415: immutable.activity.v1.Result.create_tvc_app_result:type_name -> immutable.activity.v1.CreateTvcAppResult
-	290, // 416: immutable.activity.v1.Result.create_tvc_deployment_result:type_name -> immutable.activity.v1.CreateTvcDeploymentResult
-	291, // 417: immutable.activity.v1.Result.create_tvc_manifest_approvals_result:type_name -> immutable.activity.v1.CreateTvcManifestApprovalsResult
-	304, // 418: immutable.activity.v1.Result.sol_send_transaction_result:type_name -> immutable.activity.v1.SolSendTransactionResult
-	222, // 419: immutable.activity.v1.Result.init_otp_result_v2:type_name -> immutable.activity.v1.InitOtpResultV2
-	251, // 420: immutable.activity.v1.Result.update_organization_name_result:type_name -> immutable.activity.v1.UpdateOrganizationNameResult
-	264, // 421: immutable.activity.v1.Result.create_sub_organization_result_v8:type_name -> immutable.activity.v1.CreateSubOrganizationResultV8
-	277, // 422: immutable.activity.v1.Result.create_oauth_providers_result_v2:type_name -> immutable.activity.v1.CreateOauthProvidersResultV2
-	310, // 423: immutable.activity.v1.Result.create_webhook_endpoint_result:type_name -> immutable.activity.v1.CreateWebhookEndpointResult
-	311, // 424: immutable.activity.v1.Result.update_webhook_endpoint_result:type_name -> immutable.activity.v1.UpdateWebhookEndpointResult
-	312, // 425: immutable.activity.v1.Result.delete_webhook_endpoint_result:type_name -> immutable.activity.v1.DeleteWebhookEndpointResult
-	347, // 426: immutable.activity.v1.Result.set_ip_allowlist_result:type_name -> immutable.activity.v1.SetIpAllowlistResult
-	348, // 427: immutable.activity.v1.Result.remove_ip_allowlist_result:type_name -> immutable.activity.v1.RemoveIpAllowlistResult
-	392, // 428: immutable.activity.v1.Result.update_tvc_app_live_deployment_result:type_name -> immutable.activity.v1.UpdateTvcAppLiveDeploymentResult
-	394, // 429: immutable.activity.v1.Result.delete_tvc_deployment_result:type_name -> immutable.activity.v1.DeleteTvcDeploymentResult
-	396, // 430: immutable.activity.v1.Result.delete_tvc_app_and_deployments_result:type_name -> immutable.activity.v1.DeleteTvcAppAndDeploymentsResult
-	398, // 431: immutable.activity.v1.Result.restore_tvc_deployment_result:type_name -> immutable.activity.v1.RestoreTvcDeploymentResult
-	369, // 432: immutable.activity.v1.Result.spark_sign_frost_result:type_name -> immutable.activity.v1.SparkSignFrostResult
-	371, // 433: immutable.activity.v1.Result.spark_prepare_transfer_result:type_name -> immutable.activity.v1.SparkPrepareTransferResult
-	373, // 434: immutable.activity.v1.Result.spark_claim_transfer_result:type_name -> immutable.activity.v1.SparkClaimTransferResult
-	375, // 435: immutable.activity.v1.Result.spark_prepare_lightning_receive_result:type_name -> immutable.activity.v1.SparkPrepareLightningReceiveResult
-	292, // 436: immutable.activity.v1.Result.post_tvc_quorum_key_share_result:type_name -> immutable.activity.v1.PostTvcQuorumKeyShareResult
-	303, // 437: immutable.activity.v1.Result.eth_send_transaction_result_v2:type_name -> immutable.activity.v1.EthSendTransactionResultV2
-	314, // 438: immutable.activity.v1.Result.create_mfa_policy_result:type_name -> immutable.activity.v1.CreateMfaPolicyResult
-	315, // 439: immutable.activity.v1.Result.update_mfa_policy_result:type_name -> immutable.activity.v1.UpdateMfaPolicyResult
-	316, // 440: immutable.activity.v1.Result.delete_mfa_policy_result:type_name -> immutable.activity.v1.DeleteMfaPolicyResult
-	317, // 441: immutable.activity.v1.Result.create_session_profile_result:type_name -> immutable.activity.v1.CreateSessionProfileResult
-	318, // 442: immutable.activity.v1.Result.earn_deploy_wrapper_result:type_name -> immutable.activity.v1.EarnDeployWrapperResult
-	319, // 443: immutable.activity.v1.Result.earn_deposit_result:type_name -> immutable.activity.v1.EarnDepositResult
-	320, // 444: immutable.activity.v1.Result.earn_withdraw_result:type_name -> immutable.activity.v1.EarnWithdrawResult
-	306, // 445: immutable.activity.v1.Result.execute_swap_result:type_name -> immutable.activity.v1.ExecuteSwapResult
-	185, // 446: immutable.activity.v1.Result.upsert_swap_config_result:type_name -> immutable.activity.v1.UpsertSwapConfigResult
-	293, // 447: immutable.activity.v1.Result.create_tvc_operator_result:type_name -> immutable.activity.v1.CreateTvcOperatorResult
-	294, // 448: immutable.activity.v1.Result.create_tvc_quorum_key_result:type_name -> immutable.activity.v1.CreateTvcQuorumKeyResult
-	295, // 449: immutable.activity.v1.Result.re_encrypt_tvc_quorum_key_share_result:type_name -> immutable.activity.v1.ReEncryptTvcQuorumKeyShareResult
-	377, // 450: immutable.activity.v1.Result.init_import_secrets_result:type_name -> immutable.activity.v1.InitImportSecretsResult
-	305, // 451: immutable.activity.v1.Result.sol_send_transaction_result_v2:type_name -> immutable.activity.v1.SolSendTransactionResultV2
-	186, // 452: immutable.activity.v1.Result.claim_swap_fees_result:type_name -> immutable.activity.v1.ClaimSwapFeesResult
-	321, // 453: immutable.activity.v1.Result.earn_set_wrapper_state_result:type_name -> immutable.activity.v1.EarnSetWrapperStateResult
-	322, // 454: immutable.activity.v1.Result.claim_earn_fees_result:type_name -> immutable.activity.v1.ClaimEarnFeesResult
-	198, // 455: immutable.activity.v1.Result.update_wallet_account_name_result:type_name -> immutable.activity.v1.UpdateWalletAccountNameResult
-	408, // 456: immutable.activity.v1.Result.eth_undelegate7702_result:type_name -> immutable.activity.v1.EthUndelegate7702Result
-	308, // 457: immutable.activity.v1.Result.create_swap_quote_result:type_name -> immutable.activity.v1.CreateSwapQuoteResult
-	380, // 458: immutable.activity.v1.Result.import_secrets_result:type_name -> immutable.activity.v1.ImportSecretsResult
-	385, // 459: immutable.activity.v1.Result.export_secrets_result:type_name -> immutable.activity.v1.ExportSecretsResult
-	387, // 460: immutable.activity.v1.Result.create_usage_control_result:type_name -> immutable.activity.v1.CreateUsageControlResult
-	389, // 461: immutable.activity.v1.Result.delete_usage_controls_result:type_name -> immutable.activity.v1.DeleteUsageControlsResult
-	455, // 462: immutable.activity.v1.Result.update_payment_method_result:type_name -> immutable.activity.billing.UpdatePaymentMethodResult
-	382, // 463: immutable.activity.v1.Result.delete_secrets_result:type_name -> immutable.activity.v1.DeleteSecretsResult
-	323, // 464: immutable.activity.v1.Result.earn_claim_rewards_result:type_name -> immutable.activity.v1.EarnClaimRewardsResult
-	417, // 465: immutable.activity.v1.Result.create_swap_quote_result_v2:type_name -> immutable.activity.v1.CreateSwapQuoteResultV2
-	265, // 466: immutable.activity.v1.Result.create_sub_organization_result_v9:type_name -> immutable.activity.v1.CreateSubOrganizationResultV9
-	227, // 467: immutable.activity.v1.Result.verify_wallet_authenticator_result:type_name -> immutable.activity.v1.VerifyWalletAuthenticatorResult
-	132, // 468: immutable.activity.v1.Result.upsert_swap_fee_sponsorship_limit_config_result:type_name -> immutable.activity.v1.UpsertSwapFeeSponsorshipLimitConfigResult
-	134, // 469: immutable.activity.v1.Result.upsert_swap_fixed_rate_limit_config_result:type_name -> immutable.activity.v1.UpsertSwapFixedRateLimitConfigResult
-	218, // 470: immutable.activity.v1.Result.create_fiat_on_ramp_session_result:type_name -> immutable.activity.v1.CreateFiatOnRampSessionResult
-	213, // 471: immutable.activity.v1.Result.create_fiat_off_ramp_session_result:type_name -> immutable.activity.v1.CreateFiatOffRampSessionResult
-	188, // 472: immutable.activity.v1.Result.create_wallet_authenticators_result:type_name -> immutable.activity.v1.CreateWalletAuthenticatorsResult
-	189, // 473: immutable.activity.v1.Result.delete_wallet_authenticators_result:type_name -> immutable.activity.v1.DeleteWalletAuthenticatorsResult
-	351, // 474: immutable.activity.v1.Result.enable_sms_for_countries_result:type_name -> immutable.activity.v1.EnableSmsForCountriesResult
-	352, // 475: immutable.activity.v1.Result.disable_sms_for_countries_result:type_name -> immutable.activity.v1.DisableSmsForCountriesResult
-	298, // 476: immutable.activity.v1.Result.create_fiat_ramp_credential_result:type_name -> immutable.activity.v1.CreateFiatRampCredentialResult
-	300, // 477: immutable.activity.v1.Result.update_fiat_ramp_credential_result:type_name -> immutable.activity.v1.UpdateFiatRampCredentialResult
-	422, // 478: immutable.activity.v1.Result.create_external_signer_result_v1:type_name -> immutable.activity.v1.CreateExternalSignerResultV1
-	424, // 479: immutable.activity.v1.Result.delete_external_signer_result_v1:type_name -> immutable.activity.v1.DeleteExternalSignerResultV1
-	216, // 480: immutable.activity.v1.Result.mint_jwt_result:type_name -> immutable.activity.v1.MintJwtResult
-	355, // 481: immutable.activity.v1.Result.add_notification_domains_result:type_name -> immutable.activity.v1.AddNotificationDomainsResult
-	356, // 482: immutable.activity.v1.Result.delete_notification_domains_result:type_name -> immutable.activity.v1.DeleteNotificationDomainsResult
-	285, // 483: immutable.activity.v1.Result.init_oauth2_authenticate_result:type_name -> immutable.activity.v1.InitOauth2AuthenticateResult
-	204, // 484: immutable.activity.v1.CreatePrivateKeysResultV2.private_keys:type_name -> immutable.activity.v1.PrivateKeyResult
-	205, // 485: immutable.activity.v1.PrivateKeyResult.addresses:type_name -> immutable.activity.v1.Address
-	447, // 486: immutable.activity.v1.Address.format:type_name -> immutable.common.v1.AddressFormat
-	206, // 487: immutable.activity.v1.SignRawPayloadsResult.signatures:type_name -> immutable.activity.v1.SignRawPayloadResult
-	456, // 488: immutable.activity.v1.MintJwtIntent.profile:type_name -> immutable.common.v1.JwtProfile
-	215, // 489: immutable.activity.v1.MintJwtIntent.http_authz_v1:type_name -> immutable.activity.v1.HttpAuthzV1Inputs
-	204, // 490: immutable.activity.v1.CreateSubOrganizationResultV3.private_keys:type_name -> immutable.activity.v1.PrivateKeyResult
-	259, // 491: immutable.activity.v1.CreateSubOrganizationResultV4.wallet:type_name -> immutable.activity.v1.WalletResult
-	259, // 492: immutable.activity.v1.CreateSubOrganizationResultV5.wallet:type_name -> immutable.activity.v1.WalletResult
-	259, // 493: immutable.activity.v1.CreateSubOrganizationResultV6.wallet:type_name -> immutable.activity.v1.WalletResult
-	259, // 494: immutable.activity.v1.CreateSubOrganizationResultV7.wallet:type_name -> immutable.activity.v1.WalletResult
-	259, // 495: immutable.activity.v1.CreateSubOrganizationResultV8.wallet:type_name -> immutable.activity.v1.WalletResult
-	259, // 496: immutable.activity.v1.CreateSubOrganizationResultV9.wallet:type_name -> immutable.activity.v1.WalletResult
-	457, // 497: immutable.activity.v1.SetOrganizationFeatureResult.features:type_name -> immutable.data.v1.Feature
-	457, // 498: immutable.activity.v1.RemoveOrganizationFeatureResult.features:type_name -> immutable.data.v1.Feature
-	205, // 499: immutable.activity.v1.ImportPrivateKeyResult.addresses:type_name -> immutable.activity.v1.Address
-	416, // 500: immutable.activity.v1.ExecuteSwapResult.estimated_charges:type_name -> immutable.activity.v1.SwapCharges
-	307, // 501: immutable.activity.v1.CreateSwapQuoteResult.quotes:type_name -> immutable.activity.v1.SwapQuote
-	313, // 502: immutable.activity.v1.WebhookEndpointData.subscriptions:type_name -> immutable.activity.v1.WebhookSubscriptionParams
-	309, // 503: immutable.activity.v1.CreateWebhookEndpointResult.webhook_endpoint:type_name -> immutable.activity.v1.WebhookEndpointData
-	309, // 504: immutable.activity.v1.UpdateWebhookEndpointResult.webhook_endpoint:type_name -> immutable.activity.v1.WebhookEndpointData
-	326, // 505: immutable.activity.v1.OauthProviderParamsV2.oidc_claims:type_name -> immutable.activity.v1.OidcClaims
-	458, // 506: immutable.activity.v1.ApiKeyParamsV2.curve_type:type_name -> immutable.common.v1.ApiKeyCurve
-	459, // 507: immutable.activity.v1.UserParams.access_type:type_name -> immutable.common.v1.AccessType
-	431, // 508: immutable.activity.v1.UserParams.api_keys:type_name -> immutable.activity.api.ApiKeyParams
-	332, // 509: immutable.activity.v1.UserParams.authenticators:type_name -> immutable.activity.v1.AuthenticatorParams
-	431, // 510: immutable.activity.v1.UserParamsV2.api_keys:type_name -> immutable.activity.api.ApiKeyParams
-	333, // 511: immutable.activity.v1.UserParamsV2.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
-	327, // 512: immutable.activity.v1.UserParamsV3.api_keys:type_name -> immutable.activity.v1.ApiKeyParamsV2
-	333, // 513: immutable.activity.v1.UserParamsV3.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
-	324, // 514: immutable.activity.v1.UserParamsV3.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParams
-	327, // 515: immutable.activity.v1.UserParamsV4.api_keys:type_name -> immutable.activity.v1.ApiKeyParamsV2
-	333, // 516: immutable.activity.v1.UserParamsV4.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
-	325, // 517: immutable.activity.v1.UserParamsV4.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParamsV2
-	460, // 518: immutable.activity.v1.AuthenticatorParams.attestation:type_name -> immutable.webauthn.v1.PublicKeyCredentialWithAttestation
-	334, // 519: immutable.activity.v1.AuthenticatorParamsV2.attestation:type_name -> immutable.activity.v1.Attestation
-	461, // 520: immutable.activity.v1.Attestation.transports:type_name -> immutable.webauthn.v1.AuthenticatorTransport
-	459, // 521: immutable.activity.v1.InvitationParams.access_type:type_name -> immutable.common.v1.AccessType
-	431, // 522: immutable.activity.v1.ApiOnlyUserParams.api_keys:type_name -> immutable.activity.api.ApiKeyParams
-	446, // 523: immutable.activity.v1.PrivateKeyParams.curve:type_name -> immutable.common.v1.Curve
-	447, // 524: immutable.activity.v1.PrivateKeyParams.address_formats:type_name -> immutable.common.v1.AddressFormat
-	339, // 525: immutable.activity.v1.WalletParams.accounts:type_name -> immutable.activity.v1.WalletAccountParams
-	446, // 526: immutable.activity.v1.WalletAccountParams.curve:type_name -> immutable.common.v1.Curve
-	462, // 527: immutable.activity.v1.WalletAccountParams.path_format:type_name -> immutable.common.v1.PathFormat
-	447, // 528: immutable.activity.v1.WalletAccountParams.address_format:type_name -> immutable.common.v1.AddressFormat
-	344, // 529: immutable.activity.v1.SetIpAllowlistIntent.rules:type_name -> immutable.activity.v1.IpAllowlistIntentRule
-	401, // 530: immutable.activity.v1.SparkTransferLeaf.old_leaf_derivation:type_name -> immutable.activity.v1.SparkKeyDerivation
-	401, // 531: immutable.activity.v1.SparkTransferLeaf.new_leaf_derivation:type_name -> immutable.activity.v1.SparkKeyDerivation
-	359, // 532: immutable.activity.v1.SparkTransferPackage.leaves:type_name -> immutable.activity.v1.SparkTransferLeaf
-	358, // 533: immutable.activity.v1.SparkTransferPackage.operator_recipients:type_name -> immutable.activity.v1.SparkOperatorRecipient
-	360, // 534: immutable.activity.v1.SparkClaimPackage.leaves:type_name -> immutable.activity.v1.SparkClaimLeaf
-	358, // 535: immutable.activity.v1.SparkClaimPackage.operator_recipients:type_name -> immutable.activity.v1.SparkOperatorRecipient
-	358, // 536: immutable.activity.v1.SparkLightningReceivePackage.operator_recipients:type_name -> immutable.activity.v1.SparkOperatorRecipient
-	401, // 537: immutable.activity.v1.SparkSignatureRequest.derivation:type_name -> immutable.activity.v1.SparkKeyDerivation
-	357, // 538: immutable.activity.v1.SparkSignatureRequest.operator_commitments:type_name -> immutable.activity.v1.SparkFrostCommitment
-	365, // 539: immutable.activity.v1.SparkSignFrostIntent.signatures:type_name -> immutable.activity.v1.SparkSignatureRequest
-	366, // 540: immutable.activity.v1.SparkSignFrostResult.signatures:type_name -> immutable.activity.v1.SparkPartialSignature
-	361, // 541: immutable.activity.v1.SparkPrepareTransferIntent.transfer:type_name -> immutable.activity.v1.SparkTransferPackage
-	364, // 542: immutable.activity.v1.SparkPrepareTransferResult.operator_packages:type_name -> immutable.activity.v1.SparkEncryptedOperatorPackage
-	367, // 543: immutable.activity.v1.SparkPrepareTransferResult.new_leaf_public_keys:type_name -> immutable.activity.v1.SparkLeafPublicKey
-	362, // 544: immutable.activity.v1.SparkClaimTransferIntent.claim:type_name -> immutable.activity.v1.SparkClaimPackage
-	364, // 545: immutable.activity.v1.SparkClaimTransferResult.operator_packages:type_name -> immutable.activity.v1.SparkEncryptedOperatorPackage
-	367, // 546: immutable.activity.v1.SparkClaimTransferResult.new_leaf_public_keys:type_name -> immutable.activity.v1.SparkLeafPublicKey
-	363, // 547: immutable.activity.v1.SparkPrepareLightningReceiveIntent.lightning_receive:type_name -> immutable.activity.v1.SparkLightningReceivePackage
-	364, // 548: immutable.activity.v1.SparkPrepareLightningReceiveResult.operator_packages:type_name -> immutable.activity.v1.SparkEncryptedOperatorPackage
-	449, // 549: immutable.activity.v1.InitImportSecretsIntent.encryption_suite:type_name -> immutable.models.v1.TransportEncryptionSuite
-	379, // 550: immutable.activity.v1.ImportSecretsIntent.secrets:type_name -> immutable.activity.v1.ImportSecretParams
-	449, // 551: immutable.activity.v1.ImportSecretParams.encryption_suite:type_name -> immutable.models.v1.TransportEncryptionSuite
-	463, // 552: immutable.activity.v1.ImportSecretParams.static_properties:type_name -> immutable.models.v1.KeyValue
-	384, // 553: immutable.activity.v1.ExportSecretsIntent.secrets:type_name -> immutable.activity.v1.ExportSecretParams
-	449, // 554: immutable.activity.v1.ExportSecretParams.encryption_suite:type_name -> immutable.models.v1.TransportEncryptionSuite
-	463, // 555: immutable.activity.v1.ExportSecretParams.request_context:type_name -> immutable.models.v1.KeyValue
-	464, // 556: immutable.activity.v1.CreateUsageControlIntent.data_source:type_name -> external.data.v1.UsageControlDataSource
-	465, // 557: immutable.activity.v1.CreateUsageControlIntent.budget:type_name -> external.data.v1.UsageControlBudget
-	466, // 558: immutable.activity.v1.CreateUsageControlIntent.applies_to:type_name -> external.data.v1.UsageControlScope
-	467, // 559: immutable.activity.v1.ClientSignature.scheme:type_name -> immutable.common.v1.ClientSignatureScheme
-	400, // 560: immutable.activity.v1.RequiredAuthenticationMethodParams.any:type_name -> immutable.activity.v1.AuthenticationMethodParams
-	468, // 561: immutable.activity.v1.AuthenticationMethodParams.type:type_name -> immutable.common.v1.AuthenticationType
-	402, // 562: immutable.activity.v1.SparkKeyDerivation.identity:type_name -> immutable.activity.v1.SparkIdentityDerivation
-	403, // 563: immutable.activity.v1.SparkKeyDerivation.signing_leaf:type_name -> immutable.activity.v1.SparkSigningLeafDerivation
-	404, // 564: immutable.activity.v1.SparkKeyDerivation.deposit:type_name -> immutable.activity.v1.SparkDepositDerivation
-	405, // 565: immutable.activity.v1.SparkKeyDerivation.static_deposit:type_name -> immutable.activity.v1.SparkStaticDepositDerivation
-	406, // 566: immutable.activity.v1.SparkKeyDerivation.htlc_preimage:type_name -> immutable.activity.v1.SparkHtlcPreimageDerivation
-	416, // 567: immutable.activity.v1.SwapQuoteV2.estimated_charges:type_name -> immutable.activity.v1.SwapCharges
-	415, // 568: immutable.activity.v1.SwapQuoteV2.transactions:type_name -> immutable.activity.v1.SwapExecutionCall
-	414, // 569: immutable.activity.v1.CreateSwapQuoteResultV2.quotes:type_name -> immutable.activity.v1.SwapQuoteV2
-	419, // 570: immutable.activity.v1.ExecuteSwapIntentV4.bound_quote:type_name -> immutable.activity.v1.ExecuteSwapBoundQuote
-	420, // 571: immutable.activity.v1.ExecuteSwapIntentV4.market:type_name -> immutable.activity.v1.ExecuteSwapMarketTerms
-	572, // [572:572] is the sub-list for method output_type
-	572, // [572:572] is the sub-list for method input_type
-	572, // [572:572] is the sub-list for extension type_name
-	572, // [572:572] is the sub-list for extension extendee
-	0,   // [0:572] is the sub-list for field type_name
+	427, // 190: immutable.activity.v1.Intent.create_ip_allowlists_intent:type_name -> immutable.activity.v1.CreateIpAllowlistsIntent
+	429, // 191: immutable.activity.v1.Intent.update_ip_allowlist_rules_intent:type_name -> immutable.activity.v1.UpdateIpAllowlistRulesIntent
+	431, // 192: immutable.activity.v1.Intent.set_ip_allowlist_enforcement_intent:type_name -> immutable.activity.v1.SetIpAllowlistEnforcementIntent
+	433, // 193: immutable.activity.v1.Intent.delete_ip_allowlists_intent:type_name -> immutable.activity.v1.DeleteIpAllowlistsIntent
+	113, // 194: immutable.activity.v1.UpdateAuthProxyConfigIntent.email_customization_params:type_name -> immutable.activity.v1.EmailCustomizationParams
+	116, // 195: immutable.activity.v1.UpdateAuthProxyConfigIntent.sms_customization_params:type_name -> immutable.activity.v1.SmsCustomizationParams
+	117, // 196: immutable.activity.v1.UpdateAuthProxyConfigIntent.wallet_kit_settings:type_name -> immutable.activity.v1.WalletKitSettingsParams
+	333, // 197: immutable.activity.v1.CreateOrganizationIntent.root_authenticator:type_name -> immutable.activity.v1.AuthenticatorParams
+	334, // 198: immutable.activity.v1.CreateOrganizationIntentV2.root_authenticator:type_name -> immutable.activity.v1.AuthenticatorParamsV2
+	333, // 199: immutable.activity.v1.CreateAuthenticatorsIntent.authenticators:type_name -> immutable.activity.v1.AuthenticatorParams
+	334, // 200: immutable.activity.v1.CreateAuthenticatorsIntentV2.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
+	441, // 201: immutable.activity.v1.CreateApiKeysIntent.api_keys:type_name -> immutable.activity.api.ApiKeyParams
+	328, // 202: immutable.activity.v1.CreateApiKeysIntentV2.api_keys:type_name -> immutable.activity.v1.ApiKeyParamsV2
+	329, // 203: immutable.activity.v1.CreateUsersIntent.users:type_name -> immutable.activity.v1.UserParams
+	330, // 204: immutable.activity.v1.CreateUsersIntentV2.users:type_name -> immutable.activity.v1.UserParamsV2
+	331, // 205: immutable.activity.v1.CreateUsersIntentV3.users:type_name -> immutable.activity.v1.UserParamsV3
+	332, // 206: immutable.activity.v1.CreateUsersIntentV4.users:type_name -> immutable.activity.v1.UserParamsV4
+	336, // 207: immutable.activity.v1.CreateInvitationsIntent.invitations:type_name -> immutable.activity.v1.InvitationParams
+	333, // 208: immutable.activity.v1.AcceptInvitationIntent.authenticator:type_name -> immutable.activity.v1.AuthenticatorParams
+	334, // 209: immutable.activity.v1.AcceptInvitationIntentV2.authenticator:type_name -> immutable.activity.v1.AuthenticatorParamsV2
+	337, // 210: immutable.activity.v1.CreateApiOnlyUsersIntent.api_only_users:type_name -> immutable.activity.v1.ApiOnlyUserParams
+	340, // 211: immutable.activity.v1.CreateWalletIntent.accounts:type_name -> immutable.activity.v1.WalletAccountParams
+	340, // 212: immutable.activity.v1.CreateWalletAccountsIntent.accounts:type_name -> immutable.activity.v1.WalletAccountParams
+	338, // 213: immutable.activity.v1.CreatePrivateKeysIntent.private_keys:type_name -> immutable.activity.v1.PrivateKeyParams
+	338, // 214: immutable.activity.v1.CreatePrivateKeysIntentV2.private_keys:type_name -> immutable.activity.v1.PrivateKeyParams
+	442, // 215: immutable.activity.v1.SignRawPayloadIntent.encoding:type_name -> immutable.common.v1.PayloadEncoding
+	443, // 216: immutable.activity.v1.SignRawPayloadIntent.hash_function:type_name -> immutable.common.v1.HashFunction
+	442, // 217: immutable.activity.v1.SignRawPayloadIntentV2.encoding:type_name -> immutable.common.v1.PayloadEncoding
+	443, // 218: immutable.activity.v1.SignRawPayloadIntentV2.hash_function:type_name -> immutable.common.v1.HashFunction
+	442, // 219: immutable.activity.v1.SignRawPayloadsIntent.encoding:type_name -> immutable.common.v1.PayloadEncoding
+	443, // 220: immutable.activity.v1.SignRawPayloadsIntent.hash_function:type_name -> immutable.common.v1.HashFunction
+	46,  // 221: immutable.activity.v1.CreatePolicyIntent.selectors:type_name -> immutable.activity.v1.Selector
+	444, // 222: immutable.activity.v1.CreatePolicyIntent.effect:type_name -> immutable.common.v1.Effect
+	47,  // 223: immutable.activity.v1.CreatePolicyIntentV2.selectors:type_name -> immutable.activity.v1.SelectorV2
+	444, // 224: immutable.activity.v1.CreatePolicyIntentV2.effect:type_name -> immutable.common.v1.Effect
+	444, // 225: immutable.activity.v1.CreatePolicyIntentV3.effect:type_name -> immutable.common.v1.Effect
+	41,  // 226: immutable.activity.v1.CreatePoliciesIntent.policies:type_name -> immutable.activity.v1.CreatePolicyIntentV3
+	445, // 227: immutable.activity.v1.Selector.operator:type_name -> immutable.common.v1.Operator
+	445, // 228: immutable.activity.v1.SelectorV2.operator:type_name -> immutable.common.v1.Operator
+	446, // 229: immutable.activity.v1.SignTransactionIntent.type:type_name -> immutable.common.v1.TransactionType
+	446, // 230: immutable.activity.v1.SignTransactionIntentV2.type:type_name -> immutable.common.v1.TransactionType
+	66,  // 231: immutable.activity.v1.EthSendTransactionIntentV2.calls:type_name -> immutable.activity.v1.EthCallParams
+	447, // 232: immutable.activity.v1.CreateSmartContractInterfaceIntent.type:type_name -> immutable.common.v1.SmartContractInterfaceType
+	334, // 233: immutable.activity.v1.CreateSubOrganizationIntent.root_authenticator:type_name -> immutable.activity.v1.AuthenticatorParamsV2
+	104, // 234: immutable.activity.v1.CreateSubOrganizationIntentV2.root_users:type_name -> immutable.activity.v1.RootUserParams
+	104, // 235: immutable.activity.v1.CreateSubOrganizationIntentV3.root_users:type_name -> immutable.activity.v1.RootUserParams
+	338, // 236: immutable.activity.v1.CreateSubOrganizationIntentV3.private_keys:type_name -> immutable.activity.v1.PrivateKeyParams
+	104, // 237: immutable.activity.v1.CreateSubOrganizationIntentV4.root_users:type_name -> immutable.activity.v1.RootUserParams
+	339, // 238: immutable.activity.v1.CreateSubOrganizationIntentV4.wallet:type_name -> immutable.activity.v1.WalletParams
+	105, // 239: immutable.activity.v1.CreateSubOrganizationIntentV5.root_users:type_name -> immutable.activity.v1.RootUserParamsV2
+	339, // 240: immutable.activity.v1.CreateSubOrganizationIntentV5.wallet:type_name -> immutable.activity.v1.WalletParams
+	106, // 241: immutable.activity.v1.CreateSubOrganizationIntentV6.root_users:type_name -> immutable.activity.v1.RootUserParamsV3
+	339, // 242: immutable.activity.v1.CreateSubOrganizationIntentV6.wallet:type_name -> immutable.activity.v1.WalletParams
+	107, // 243: immutable.activity.v1.CreateSubOrganizationIntentV7.root_users:type_name -> immutable.activity.v1.RootUserParamsV4
+	339, // 244: immutable.activity.v1.CreateSubOrganizationIntentV7.wallet:type_name -> immutable.activity.v1.WalletParams
+	391, // 245: immutable.activity.v1.CreateSubOrganizationIntentV7.client_signature:type_name -> immutable.activity.v1.ClientSignature
+	108, // 246: immutable.activity.v1.CreateSubOrganizationIntentV8.root_users:type_name -> immutable.activity.v1.RootUserParamsV5
+	339, // 247: immutable.activity.v1.CreateSubOrganizationIntentV8.wallet:type_name -> immutable.activity.v1.WalletParams
+	391, // 248: immutable.activity.v1.CreateSubOrganizationIntentV8.client_signature:type_name -> immutable.activity.v1.ClientSignature
+	109, // 249: immutable.activity.v1.CreateSubOrganizationIntentV9.root_users:type_name -> immutable.activity.v1.RootUserParamsV6
+	339, // 250: immutable.activity.v1.CreateSubOrganizationIntentV9.wallet:type_name -> immutable.activity.v1.WalletParams
+	391, // 251: immutable.activity.v1.CreateSubOrganizationIntentV9.client_signature:type_name -> immutable.activity.v1.ClientSignature
+	444, // 252: immutable.activity.v1.UpdatePolicyIntent.policy_effect:type_name -> immutable.common.v1.Effect
+	444, // 253: immutable.activity.v1.UpdatePolicyIntentV2.policy_effect:type_name -> immutable.common.v1.Effect
+	334, // 254: immutable.activity.v1.RecoverUserIntent.authenticator:type_name -> immutable.activity.v1.AuthenticatorParamsV2
+	448, // 255: immutable.activity.v1.SetOrganizationFeatureIntent.name:type_name -> immutable.common.v1.FeatureName
+	448, // 256: immutable.activity.v1.RemoveOrganizationFeatureIntent.name:type_name -> immutable.common.v1.FeatureName
+	449, // 257: immutable.activity.v1.ExportWalletIntent.language:type_name -> immutable.common.v1.MnemonicLanguage
+	400, // 258: immutable.activity.v1.CreateMfaPolicyIntent.required_authentication_methods:type_name -> immutable.activity.v1.RequiredAuthenticationMethodParams
+	400, // 259: immutable.activity.v1.UpdateMfaPolicyIntent.required_authentication_methods:type_name -> immutable.activity.v1.RequiredAuthenticationMethodParams
+	441, // 260: immutable.activity.v1.RootUserParams.api_keys:type_name -> immutable.activity.api.ApiKeyParams
+	334, // 261: immutable.activity.v1.RootUserParams.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
+	441, // 262: immutable.activity.v1.RootUserParamsV2.api_keys:type_name -> immutable.activity.api.ApiKeyParams
+	334, // 263: immutable.activity.v1.RootUserParamsV2.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
+	325, // 264: immutable.activity.v1.RootUserParamsV2.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParams
+	328, // 265: immutable.activity.v1.RootUserParamsV3.api_keys:type_name -> immutable.activity.v1.ApiKeyParamsV2
+	334, // 266: immutable.activity.v1.RootUserParamsV3.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
+	325, // 267: immutable.activity.v1.RootUserParamsV3.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParams
+	328, // 268: immutable.activity.v1.RootUserParamsV4.api_keys:type_name -> immutable.activity.v1.ApiKeyParamsV2
+	334, // 269: immutable.activity.v1.RootUserParamsV4.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
+	325, // 270: immutable.activity.v1.RootUserParamsV4.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParams
+	328, // 271: immutable.activity.v1.RootUserParamsV5.api_keys:type_name -> immutable.activity.v1.ApiKeyParamsV2
+	334, // 272: immutable.activity.v1.RootUserParamsV5.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
+	326, // 273: immutable.activity.v1.RootUserParamsV5.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParamsV2
+	328, // 274: immutable.activity.v1.RootUserParamsV6.api_keys:type_name -> immutable.activity.v1.ApiKeyParamsV2
+	334, // 275: immutable.activity.v1.RootUserParamsV6.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
+	326, // 276: immutable.activity.v1.RootUserParamsV6.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParamsV2
+	110, // 277: immutable.activity.v1.RootUserParamsV6.wallet_authenticators:type_name -> immutable.activity.v1.WalletAuthenticatorParams
+	450, // 278: immutable.activity.v1.WalletAuthenticatorParams.type:type_name -> immutable.common.v1.WalletAuthenticatorType
+	110, // 279: immutable.activity.v1.CreateWalletAuthenticatorsIntent.wallet_authenticators:type_name -> immutable.activity.v1.WalletAuthenticatorParams
+	435, // 280: immutable.activity.v1.WalletKitSettingsParams.oauth_client_ids:type_name -> immutable.activity.v1.WalletKitSettingsParams.OauthClientIdsEntry
+	113, // 281: immutable.activity.v1.InitUserEmailRecoveryIntent.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParams
+	115, // 282: immutable.activity.v1.InitUserEmailRecoveryIntentV2.email_customization:type_name -> immutable.activity.v1.EmailAuthCustomizationParams
+	391, // 283: immutable.activity.v1.OtpLoginIntent.client_signature:type_name -> immutable.activity.v1.ClientSignature
+	391, // 284: immutable.activity.v1.OtpLoginIntentV2.client_signature:type_name -> immutable.activity.v1.ClientSignature
+	113, // 285: immutable.activity.v1.InitOtpAuthIntent.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParams
+	116, // 286: immutable.activity.v1.InitOtpAuthIntent.sms_customization:type_name -> immutable.activity.v1.SmsCustomizationParams
+	113, // 287: immutable.activity.v1.InitOtpIntent.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParams
+	116, // 288: immutable.activity.v1.InitOtpIntent.sms_customization:type_name -> immutable.activity.v1.SmsCustomizationParams
+	114, // 289: immutable.activity.v1.InitOtpIntentV2.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParamsV2
+	116, // 290: immutable.activity.v1.InitOtpIntentV2.sms_customization:type_name -> immutable.activity.v1.SmsCustomizationParams
+	114, // 291: immutable.activity.v1.InitOtpIntentV3.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParamsV2
+	116, // 292: immutable.activity.v1.InitOtpIntentV3.sms_customization:type_name -> immutable.activity.v1.SmsCustomizationParams
+	113, // 293: immutable.activity.v1.InitOtpAuthIntentV2.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParams
+	116, // 294: immutable.activity.v1.InitOtpAuthIntentV2.sms_customization:type_name -> immutable.activity.v1.SmsCustomizationParams
+	114, // 295: immutable.activity.v1.InitOtpAuthIntentV3.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParamsV2
+	116, // 296: immutable.activity.v1.InitOtpAuthIntentV3.sms_customization:type_name -> immutable.activity.v1.SmsCustomizationParams
+	130, // 297: immutable.activity.v1.UpsertGasUsageConfigIntent.solana_config:type_name -> immutable.activity.v1.SolanaConfig
+	113, // 298: immutable.activity.v1.EmailAuthIntent.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParams
+	113, // 299: immutable.activity.v1.EmailAuthIntentV2.email_customization:type_name -> immutable.activity.v1.EmailCustomizationParams
+	115, // 300: immutable.activity.v1.EmailAuthIntentV3.email_customization:type_name -> immutable.activity.v1.EmailAuthCustomizationParams
+	451, // 301: immutable.activity.v1.InitFiatOnRampIntent.onramp_provider:type_name -> immutable.common.v1.FiatOnRampProvider
+	452, // 302: immutable.activity.v1.InitFiatOnRampIntent.network:type_name -> immutable.common.v1.FiatOnRampBlockchainNetwork
+	453, // 303: immutable.activity.v1.InitFiatOnRampIntent.crypto_currency_code:type_name -> immutable.common.v1.FiatOnRampCryptoCurrency
+	454, // 304: immutable.activity.v1.InitFiatOnRampIntent.fiat_currency_code:type_name -> immutable.common.v1.FiatOnRampCurrency
+	455, // 305: immutable.activity.v1.InitFiatOnRampIntent.payment_method:type_name -> immutable.common.v1.FiatOnRampPaymentMethod
+	340, // 306: immutable.activity.v1.ImportWalletIntent.accounts:type_name -> immutable.activity.v1.WalletAccountParams
+	456, // 307: immutable.activity.v1.ImportPrivateKeyIntent.curve:type_name -> immutable.common.v1.Curve
+	457, // 308: immutable.activity.v1.ImportPrivateKeyIntent.address_formats:type_name -> immutable.common.v1.AddressFormat
+	325, // 309: immutable.activity.v1.CreateOauthProvidersIntent.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParams
+	326, // 310: immutable.activity.v1.CreateOauthProvidersIntentV2.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParamsV2
+	458, // 311: immutable.activity.v1.CreateOauth2CredentialIntent.provider:type_name -> immutable.common.v1.Oauth2Provider
+	458, // 312: immutable.activity.v1.UpdateOauth2CredentialIntent.provider:type_name -> immutable.common.v1.Oauth2Provider
+	459, // 313: immutable.activity.v1.InitOauth2AuthenticateIntent.encryption_suite:type_name -> immutable.models.v1.TransportEncryptionSuite
+	451, // 314: immutable.activity.v1.CreateFiatOnRampCredentialIntent.onramp_provider:type_name -> immutable.common.v1.FiatOnRampProvider
+	460, // 315: immutable.activity.v1.CreateFiatRampCredentialIntent.provider:type_name -> immutable.common.v1.FiatRampProvider
+	451, // 316: immutable.activity.v1.UpdateFiatOnRampCredentialIntent.onramp_provider:type_name -> immutable.common.v1.FiatOnRampProvider
+	460, // 317: immutable.activity.v1.UpdateFiatRampCredentialIntent.provider:type_name -> immutable.common.v1.FiatRampProvider
+	169, // 318: immutable.activity.v1.CreateTvcAppIntent.manifest_set_params:type_name -> immutable.activity.v1.TvcOperatorSetParams
+	169, // 319: immutable.activity.v1.CreateTvcAppIntent.share_set_params:type_name -> immutable.activity.v1.TvcOperatorSetParams
+	170, // 320: immutable.activity.v1.TvcOperatorSetParams.new_operators:type_name -> immutable.activity.v1.TvcOperatorParams
+	461, // 321: immutable.activity.v1.CreateTvcDeploymentIntent.health_check_type:type_name -> immutable.common.v1.TvcHealthCheckType
+	173, // 322: immutable.activity.v1.CreateTvcManifestApprovalsIntent.approvals:type_name -> immutable.activity.v1.TvcManifestApproval
+	175, // 323: immutable.activity.v1.PostTvcQuorumKeyShareIntent.share_approval_bundle:type_name -> immutable.activity.v1.QuorumKeyShareApprovalBundle
+	314, // 324: immutable.activity.v1.CreateWebhookEndpointIntent.subscriptions:type_name -> immutable.activity.v1.WebhookSubscriptionParams
+	187, // 325: immutable.activity.v1.Result.create_organization_result:type_name -> immutable.activity.v1.CreateOrganizationResult
+	190, // 326: immutable.activity.v1.Result.create_authenticators_result:type_name -> immutable.activity.v1.CreateAuthenticatorsResult
+	192, // 327: immutable.activity.v1.Result.create_users_result:type_name -> immutable.activity.v1.CreateUsersResult
+	202, // 328: immutable.activity.v1.Result.create_private_keys_result:type_name -> immutable.activity.v1.CreatePrivateKeysResult
+	200, // 329: immutable.activity.v1.Result.create_invitations_result:type_name -> immutable.activity.v1.CreateInvitationsResult
+	201, // 330: immutable.activity.v1.Result.accept_invitation_result:type_name -> immutable.activity.v1.AcceptInvitationResult
+	207, // 331: immutable.activity.v1.Result.sign_raw_payload_result:type_name -> immutable.activity.v1.SignRawPayloadResult
+	232, // 332: immutable.activity.v1.Result.create_policy_result:type_name -> immutable.activity.v1.CreatePolicyResult
+	239, // 333: immutable.activity.v1.Result.disable_private_key_result:type_name -> immutable.activity.v1.DisablePrivateKeyResult
+	240, // 334: immutable.activity.v1.Result.delete_users_result:type_name -> immutable.activity.v1.DeleteUsersResult
+	242, // 335: immutable.activity.v1.Result.delete_authenticators_result:type_name -> immutable.activity.v1.DeleteAuthenticatorsResult
+	241, // 336: immutable.activity.v1.Result.delete_invitation_result:type_name -> immutable.activity.v1.DeleteInvitationResult
+	244, // 337: immutable.activity.v1.Result.delete_organization_result:type_name -> immutable.activity.v1.DeleteOrganizationResult
+	245, // 338: immutable.activity.v1.Result.delete_policy_result:type_name -> immutable.activity.v1.DeletePolicyResult
+	246, // 339: immutable.activity.v1.Result.create_user_tag_result:type_name -> immutable.activity.v1.CreateUserTagResult
+	248, // 340: immutable.activity.v1.Result.delete_user_tags_result:type_name -> immutable.activity.v1.DeleteUserTagsResult
+	253, // 341: immutable.activity.v1.Result.sign_transaction_result:type_name -> immutable.activity.v1.SignTransactionResult
+	243, // 342: immutable.activity.v1.Result.delete_api_keys_result:type_name -> immutable.activity.v1.DeleteApiKeysResult
+	191, // 343: immutable.activity.v1.Result.create_api_keys_result:type_name -> immutable.activity.v1.CreateApiKeysResult
+	249, // 344: immutable.activity.v1.Result.create_private_key_tag_result:type_name -> immutable.activity.v1.CreatePrivateKeyTagResult
+	251, // 345: immutable.activity.v1.Result.delete_private_key_tags_result:type_name -> immutable.activity.v1.DeletePrivateKeyTagsResult
+	462, // 346: immutable.activity.v1.Result.set_payment_method_result:type_name -> immutable.activity.billing.SetPaymentMethodResult
+	463, // 347: immutable.activity.v1.Result.activate_billing_tier_result:type_name -> immutable.activity.billing.ActivateBillingTierResult
+	464, // 348: immutable.activity.v1.Result.delete_payment_method_result:type_name -> immutable.activity.billing.DeletePaymentMethodResult
+	199, // 349: immutable.activity.v1.Result.create_api_only_users_result:type_name -> immutable.activity.v1.CreateApiOnlyUsersResult
+	256, // 350: immutable.activity.v1.Result.update_root_quorum_result:type_name -> immutable.activity.v1.UpdateRootQuorumResult
+	247, // 351: immutable.activity.v1.Result.update_user_tag_result:type_name -> immutable.activity.v1.UpdateUserTagResult
+	250, // 352: immutable.activity.v1.Result.update_private_key_tag_result:type_name -> immutable.activity.v1.UpdatePrivateKeyTagResult
+	258, // 353: immutable.activity.v1.Result.create_sub_organization_result:type_name -> immutable.activity.v1.CreateSubOrganizationResult
+	257, // 354: immutable.activity.v1.Result.update_allowed_origins_result:type_name -> immutable.activity.v1.UpdateAllowedOriginsResult
+	203, // 355: immutable.activity.v1.Result.create_private_keys_result_v2:type_name -> immutable.activity.v1.CreatePrivateKeysResultV2
+	193, // 356: immutable.activity.v1.Result.update_user_result:type_name -> immutable.activity.v1.UpdateUserResult
+	234, // 357: immutable.activity.v1.Result.update_policy_result:type_name -> immutable.activity.v1.UpdatePolicyResult
+	259, // 358: immutable.activity.v1.Result.create_sub_organization_result_v3:type_name -> immutable.activity.v1.CreateSubOrganizationResultV3
+	209, // 359: immutable.activity.v1.Result.create_wallet_result:type_name -> immutable.activity.v1.CreateWalletResult
+	210, // 360: immutable.activity.v1.Result.create_wallet_accounts_result:type_name -> immutable.activity.v1.CreateWalletAccountsResult
+	211, // 361: immutable.activity.v1.Result.init_user_email_recovery_result:type_name -> immutable.activity.v1.InitUserEmailRecoveryResult
+	267, // 362: immutable.activity.v1.Result.recover_user_result:type_name -> immutable.activity.v1.RecoverUserResult
+	268, // 363: immutable.activity.v1.Result.set_organization_feature_result:type_name -> immutable.activity.v1.SetOrganizationFeatureResult
+	269, // 364: immutable.activity.v1.Result.remove_organization_feature_result:type_name -> immutable.activity.v1.RemoveOrganizationFeatureResult
+	270, // 365: immutable.activity.v1.Result.export_private_key_result:type_name -> immutable.activity.v1.ExportPrivateKeyResult
+	271, // 366: immutable.activity.v1.Result.export_wallet_result:type_name -> immutable.activity.v1.ExportWalletResult
+	261, // 367: immutable.activity.v1.Result.create_sub_organization_result_v4:type_name -> immutable.activity.v1.CreateSubOrganizationResultV4
+	231, // 368: immutable.activity.v1.Result.email_auth_result:type_name -> immutable.activity.v1.EmailAuthResult
+	272, // 369: immutable.activity.v1.Result.export_wallet_account_result:type_name -> immutable.activity.v1.ExportWalletAccountResult
+	273, // 370: immutable.activity.v1.Result.init_import_wallet_result:type_name -> immutable.activity.v1.InitImportWalletResult
+	274, // 371: immutable.activity.v1.Result.import_wallet_result:type_name -> immutable.activity.v1.ImportWalletResult
+	275, // 372: immutable.activity.v1.Result.init_import_private_key_result:type_name -> immutable.activity.v1.InitImportPrivateKeyResult
+	276, // 373: immutable.activity.v1.Result.import_private_key_result:type_name -> immutable.activity.v1.ImportPrivateKeyResult
+	233, // 374: immutable.activity.v1.Result.create_policies_result:type_name -> immutable.activity.v1.CreatePoliciesResult
+	208, // 375: immutable.activity.v1.Result.sign_raw_payloads_result:type_name -> immutable.activity.v1.SignRawPayloadsResult
+	236, // 376: immutable.activity.v1.Result.create_read_only_session_result:type_name -> immutable.activity.v1.CreateReadOnlySessionResult
+	277, // 377: immutable.activity.v1.Result.create_oauth_providers_result:type_name -> immutable.activity.v1.CreateOauthProvidersResult
+	279, // 378: immutable.activity.v1.Result.delete_oauth_providers_result:type_name -> immutable.activity.v1.DeleteOauthProvidersResult
+	262, // 379: immutable.activity.v1.Result.create_sub_organization_result_v5:type_name -> immutable.activity.v1.CreateSubOrganizationResultV5
+	230, // 380: immutable.activity.v1.Result.oauth_result:type_name -> immutable.activity.v1.OauthResult
+	237, // 381: immutable.activity.v1.Result.create_read_write_session_result:type_name -> immutable.activity.v1.CreateReadWriteSessionResult
+	263, // 382: immutable.activity.v1.Result.create_sub_organization_result_v6:type_name -> immutable.activity.v1.CreateSubOrganizationResultV6
+	280, // 383: immutable.activity.v1.Result.delete_private_keys_result:type_name -> immutable.activity.v1.DeletePrivateKeysResult
+	281, // 384: immutable.activity.v1.Result.delete_wallets_result:type_name -> immutable.activity.v1.DeleteWalletsResult
+	238, // 385: immutable.activity.v1.Result.create_read_write_session_result_v2:type_name -> immutable.activity.v1.CreateReadWriteSessionResultV2
+	282, // 386: immutable.activity.v1.Result.delete_sub_organization_result:type_name -> immutable.activity.v1.DeleteSubOrganizationResult
+	224, // 387: immutable.activity.v1.Result.init_otp_auth_result:type_name -> immutable.activity.v1.InitOtpAuthResult
+	226, // 388: immutable.activity.v1.Result.otp_auth_result:type_name -> immutable.activity.v1.OtpAuthResult
+	264, // 389: immutable.activity.v1.Result.create_sub_organization_result_v7:type_name -> immutable.activity.v1.CreateSubOrganizationResultV7
+	197, // 390: immutable.activity.v1.Result.update_wallet_result:type_name -> immutable.activity.v1.UpdateWalletResult
+	235, // 391: immutable.activity.v1.Result.update_policy_result_v2:type_name -> immutable.activity.v1.UpdatePolicyResultV2
+	225, // 392: immutable.activity.v1.Result.init_otp_auth_result_v2:type_name -> immutable.activity.v1.InitOtpAuthResultV2
+	222, // 393: immutable.activity.v1.Result.init_otp_result:type_name -> immutable.activity.v1.InitOtpResult
+	229, // 394: immutable.activity.v1.Result.verify_otp_result:type_name -> immutable.activity.v1.VerifyOtpResult
+	221, // 395: immutable.activity.v1.Result.otp_login_result:type_name -> immutable.activity.v1.OtpLoginResult
+	220, // 396: immutable.activity.v1.Result.stamp_login_result:type_name -> immutable.activity.v1.StampLoginResult
+	212, // 397: immutable.activity.v1.Result.oauth_login_result:type_name -> immutable.activity.v1.OauthLoginResult
+	194, // 398: immutable.activity.v1.Result.update_user_name_result:type_name -> immutable.activity.v1.UpdateUserNameResult
+	195, // 399: immutable.activity.v1.Result.update_user_email_result:type_name -> immutable.activity.v1.UpdateUserEmailResult
+	196, // 400: immutable.activity.v1.Result.update_user_phone_number_result:type_name -> immutable.activity.v1.UpdateUserPhoneNumberResult
+	218, // 401: immutable.activity.v1.Result.init_fiat_on_ramp_result:type_name -> immutable.activity.v1.InitFiatOnRampResult
+	254, // 402: immutable.activity.v1.Result.create_smart_contract_interface_result:type_name -> immutable.activity.v1.CreateSmartContractInterfaceResult
+	255, // 403: immutable.activity.v1.Result.delete_smart_contract_interface_result:type_name -> immutable.activity.v1.DeleteSmartContractInterfaceResult
+	183, // 404: immutable.activity.v1.Result.enable_auth_proxy_result:type_name -> immutable.activity.v1.EnableAuthProxyResult
+	184, // 405: immutable.activity.v1.Result.disable_auth_proxy_result:type_name -> immutable.activity.v1.DisableAuthProxyResult
+	6,   // 406: immutable.activity.v1.Result.update_auth_proxy_config_result:type_name -> immutable.activity.v1.UpdateAuthProxyConfigResult
+	283, // 407: immutable.activity.v1.Result.create_oauth2_credential_result:type_name -> immutable.activity.v1.CreateOauth2CredentialResult
+	284, // 408: immutable.activity.v1.Result.update_oauth2_credential_result:type_name -> immutable.activity.v1.UpdateOauth2CredentialResult
+	285, // 409: immutable.activity.v1.Result.delete_oauth2_credential_result:type_name -> immutable.activity.v1.DeleteOauth2CredentialResult
+	287, // 410: immutable.activity.v1.Result.oauth2_authenticate_result:type_name -> immutable.activity.v1.Oauth2AuthenticateResult
+	288, // 411: immutable.activity.v1.Result.delete_wallet_accounts_result:type_name -> immutable.activity.v1.DeleteWalletAccountsResult
+	289, // 412: immutable.activity.v1.Result.delete_policies_result:type_name -> immutable.activity.v1.DeletePoliciesResult
+	297, // 413: immutable.activity.v1.Result.eth_send_raw_transaction_result:type_name -> immutable.activity.v1.EthSendRawTransactionResult
+	298, // 414: immutable.activity.v1.Result.create_fiat_on_ramp_credential_result:type_name -> immutable.activity.v1.CreateFiatOnRampCredentialResult
+	300, // 415: immutable.activity.v1.Result.update_fiat_on_ramp_credential_result:type_name -> immutable.activity.v1.UpdateFiatOnRampCredentialResult
+	302, // 416: immutable.activity.v1.Result.delete_fiat_on_ramp_credential_result:type_name -> immutable.activity.v1.DeleteFiatOnRampCredentialResult
+	303, // 417: immutable.activity.v1.Result.eth_send_transaction_result:type_name -> immutable.activity.v1.EthSendTransactionResult
+	182, // 418: immutable.activity.v1.Result.upsert_gas_usage_config_result:type_name -> immutable.activity.v1.UpsertGasUsageConfigResult
+	290, // 419: immutable.activity.v1.Result.create_tvc_app_result:type_name -> immutable.activity.v1.CreateTvcAppResult
+	291, // 420: immutable.activity.v1.Result.create_tvc_deployment_result:type_name -> immutable.activity.v1.CreateTvcDeploymentResult
+	292, // 421: immutable.activity.v1.Result.create_tvc_manifest_approvals_result:type_name -> immutable.activity.v1.CreateTvcManifestApprovalsResult
+	305, // 422: immutable.activity.v1.Result.sol_send_transaction_result:type_name -> immutable.activity.v1.SolSendTransactionResult
+	223, // 423: immutable.activity.v1.Result.init_otp_result_v2:type_name -> immutable.activity.v1.InitOtpResultV2
+	252, // 424: immutable.activity.v1.Result.update_organization_name_result:type_name -> immutable.activity.v1.UpdateOrganizationNameResult
+	265, // 425: immutable.activity.v1.Result.create_sub_organization_result_v8:type_name -> immutable.activity.v1.CreateSubOrganizationResultV8
+	278, // 426: immutable.activity.v1.Result.create_oauth_providers_result_v2:type_name -> immutable.activity.v1.CreateOauthProvidersResultV2
+	311, // 427: immutable.activity.v1.Result.create_webhook_endpoint_result:type_name -> immutable.activity.v1.CreateWebhookEndpointResult
+	312, // 428: immutable.activity.v1.Result.update_webhook_endpoint_result:type_name -> immutable.activity.v1.UpdateWebhookEndpointResult
+	313, // 429: immutable.activity.v1.Result.delete_webhook_endpoint_result:type_name -> immutable.activity.v1.DeleteWebhookEndpointResult
+	348, // 430: immutable.activity.v1.Result.set_ip_allowlist_result:type_name -> immutable.activity.v1.SetIpAllowlistResult
+	349, // 431: immutable.activity.v1.Result.remove_ip_allowlist_result:type_name -> immutable.activity.v1.RemoveIpAllowlistResult
+	393, // 432: immutable.activity.v1.Result.update_tvc_app_live_deployment_result:type_name -> immutable.activity.v1.UpdateTvcAppLiveDeploymentResult
+	395, // 433: immutable.activity.v1.Result.delete_tvc_deployment_result:type_name -> immutable.activity.v1.DeleteTvcDeploymentResult
+	397, // 434: immutable.activity.v1.Result.delete_tvc_app_and_deployments_result:type_name -> immutable.activity.v1.DeleteTvcAppAndDeploymentsResult
+	399, // 435: immutable.activity.v1.Result.restore_tvc_deployment_result:type_name -> immutable.activity.v1.RestoreTvcDeploymentResult
+	370, // 436: immutable.activity.v1.Result.spark_sign_frost_result:type_name -> immutable.activity.v1.SparkSignFrostResult
+	372, // 437: immutable.activity.v1.Result.spark_prepare_transfer_result:type_name -> immutable.activity.v1.SparkPrepareTransferResult
+	374, // 438: immutable.activity.v1.Result.spark_claim_transfer_result:type_name -> immutable.activity.v1.SparkClaimTransferResult
+	376, // 439: immutable.activity.v1.Result.spark_prepare_lightning_receive_result:type_name -> immutable.activity.v1.SparkPrepareLightningReceiveResult
+	293, // 440: immutable.activity.v1.Result.post_tvc_quorum_key_share_result:type_name -> immutable.activity.v1.PostTvcQuorumKeyShareResult
+	304, // 441: immutable.activity.v1.Result.eth_send_transaction_result_v2:type_name -> immutable.activity.v1.EthSendTransactionResultV2
+	315, // 442: immutable.activity.v1.Result.create_mfa_policy_result:type_name -> immutable.activity.v1.CreateMfaPolicyResult
+	316, // 443: immutable.activity.v1.Result.update_mfa_policy_result:type_name -> immutable.activity.v1.UpdateMfaPolicyResult
+	317, // 444: immutable.activity.v1.Result.delete_mfa_policy_result:type_name -> immutable.activity.v1.DeleteMfaPolicyResult
+	318, // 445: immutable.activity.v1.Result.create_session_profile_result:type_name -> immutable.activity.v1.CreateSessionProfileResult
+	319, // 446: immutable.activity.v1.Result.earn_deploy_wrapper_result:type_name -> immutable.activity.v1.EarnDeployWrapperResult
+	320, // 447: immutable.activity.v1.Result.earn_deposit_result:type_name -> immutable.activity.v1.EarnDepositResult
+	321, // 448: immutable.activity.v1.Result.earn_withdraw_result:type_name -> immutable.activity.v1.EarnWithdrawResult
+	307, // 449: immutable.activity.v1.Result.execute_swap_result:type_name -> immutable.activity.v1.ExecuteSwapResult
+	185, // 450: immutable.activity.v1.Result.upsert_swap_config_result:type_name -> immutable.activity.v1.UpsertSwapConfigResult
+	294, // 451: immutable.activity.v1.Result.create_tvc_operator_result:type_name -> immutable.activity.v1.CreateTvcOperatorResult
+	295, // 452: immutable.activity.v1.Result.create_tvc_quorum_key_result:type_name -> immutable.activity.v1.CreateTvcQuorumKeyResult
+	296, // 453: immutable.activity.v1.Result.re_encrypt_tvc_quorum_key_share_result:type_name -> immutable.activity.v1.ReEncryptTvcQuorumKeyShareResult
+	378, // 454: immutable.activity.v1.Result.init_import_secrets_result:type_name -> immutable.activity.v1.InitImportSecretsResult
+	306, // 455: immutable.activity.v1.Result.sol_send_transaction_result_v2:type_name -> immutable.activity.v1.SolSendTransactionResultV2
+	186, // 456: immutable.activity.v1.Result.claim_swap_fees_result:type_name -> immutable.activity.v1.ClaimSwapFeesResult
+	322, // 457: immutable.activity.v1.Result.earn_set_wrapper_state_result:type_name -> immutable.activity.v1.EarnSetWrapperStateResult
+	323, // 458: immutable.activity.v1.Result.claim_earn_fees_result:type_name -> immutable.activity.v1.ClaimEarnFeesResult
+	198, // 459: immutable.activity.v1.Result.update_wallet_account_name_result:type_name -> immutable.activity.v1.UpdateWalletAccountNameResult
+	409, // 460: immutable.activity.v1.Result.eth_undelegate7702_result:type_name -> immutable.activity.v1.EthUndelegate7702Result
+	309, // 461: immutable.activity.v1.Result.create_swap_quote_result:type_name -> immutable.activity.v1.CreateSwapQuoteResult
+	381, // 462: immutable.activity.v1.Result.import_secrets_result:type_name -> immutable.activity.v1.ImportSecretsResult
+	386, // 463: immutable.activity.v1.Result.export_secrets_result:type_name -> immutable.activity.v1.ExportSecretsResult
+	388, // 464: immutable.activity.v1.Result.create_usage_control_result:type_name -> immutable.activity.v1.CreateUsageControlResult
+	390, // 465: immutable.activity.v1.Result.delete_usage_controls_result:type_name -> immutable.activity.v1.DeleteUsageControlsResult
+	465, // 466: immutable.activity.v1.Result.update_payment_method_result:type_name -> immutable.activity.billing.UpdatePaymentMethodResult
+	383, // 467: immutable.activity.v1.Result.delete_secrets_result:type_name -> immutable.activity.v1.DeleteSecretsResult
+	324, // 468: immutable.activity.v1.Result.earn_claim_rewards_result:type_name -> immutable.activity.v1.EarnClaimRewardsResult
+	418, // 469: immutable.activity.v1.Result.create_swap_quote_result_v2:type_name -> immutable.activity.v1.CreateSwapQuoteResultV2
+	266, // 470: immutable.activity.v1.Result.create_sub_organization_result_v9:type_name -> immutable.activity.v1.CreateSubOrganizationResultV9
+	228, // 471: immutable.activity.v1.Result.verify_wallet_authenticator_result:type_name -> immutable.activity.v1.VerifyWalletAuthenticatorResult
+	132, // 472: immutable.activity.v1.Result.upsert_swap_fee_sponsorship_limit_config_result:type_name -> immutable.activity.v1.UpsertSwapFeeSponsorshipLimitConfigResult
+	134, // 473: immutable.activity.v1.Result.upsert_swap_fixed_rate_limit_config_result:type_name -> immutable.activity.v1.UpsertSwapFixedRateLimitConfigResult
+	219, // 474: immutable.activity.v1.Result.create_fiat_on_ramp_session_result:type_name -> immutable.activity.v1.CreateFiatOnRampSessionResult
+	214, // 475: immutable.activity.v1.Result.create_fiat_off_ramp_session_result:type_name -> immutable.activity.v1.CreateFiatOffRampSessionResult
+	188, // 476: immutable.activity.v1.Result.create_wallet_authenticators_result:type_name -> immutable.activity.v1.CreateWalletAuthenticatorsResult
+	189, // 477: immutable.activity.v1.Result.delete_wallet_authenticators_result:type_name -> immutable.activity.v1.DeleteWalletAuthenticatorsResult
+	352, // 478: immutable.activity.v1.Result.enable_sms_for_countries_result:type_name -> immutable.activity.v1.EnableSmsForCountriesResult
+	353, // 479: immutable.activity.v1.Result.disable_sms_for_countries_result:type_name -> immutable.activity.v1.DisableSmsForCountriesResult
+	299, // 480: immutable.activity.v1.Result.create_fiat_ramp_credential_result:type_name -> immutable.activity.v1.CreateFiatRampCredentialResult
+	301, // 481: immutable.activity.v1.Result.update_fiat_ramp_credential_result:type_name -> immutable.activity.v1.UpdateFiatRampCredentialResult
+	423, // 482: immutable.activity.v1.Result.create_external_signer_result_v1:type_name -> immutable.activity.v1.CreateExternalSignerResultV1
+	425, // 483: immutable.activity.v1.Result.delete_external_signer_result_v1:type_name -> immutable.activity.v1.DeleteExternalSignerResultV1
+	217, // 484: immutable.activity.v1.Result.mint_jwt_result:type_name -> immutable.activity.v1.MintJwtResult
+	356, // 485: immutable.activity.v1.Result.add_notification_domains_result:type_name -> immutable.activity.v1.AddNotificationDomainsResult
+	357, // 486: immutable.activity.v1.Result.delete_notification_domains_result:type_name -> immutable.activity.v1.DeleteNotificationDomainsResult
+	286, // 487: immutable.activity.v1.Result.init_oauth2_authenticate_result:type_name -> immutable.activity.v1.InitOauth2AuthenticateResult
+	428, // 488: immutable.activity.v1.Result.create_ip_allowlists_result:type_name -> immutable.activity.v1.CreateIpAllowlistsResult
+	430, // 489: immutable.activity.v1.Result.update_ip_allowlist_rules_result:type_name -> immutable.activity.v1.UpdateIpAllowlistRulesResult
+	432, // 490: immutable.activity.v1.Result.set_ip_allowlist_enforcement_result:type_name -> immutable.activity.v1.SetIpAllowlistEnforcementResult
+	434, // 491: immutable.activity.v1.Result.delete_ip_allowlists_result:type_name -> immutable.activity.v1.DeleteIpAllowlistsResult
+	205, // 492: immutable.activity.v1.CreatePrivateKeysResultV2.private_keys:type_name -> immutable.activity.v1.PrivateKeyResult
+	204, // 493: immutable.activity.v1.CreatePrivateKeysResultV2.external_signer_encrypted_private_keys:type_name -> immutable.activity.v1.ExternalSignerEncryptedPrivateKey
+	466, // 494: immutable.activity.v1.ExternalSignerEncryptedPrivateKey.signed_key_record:type_name -> immutable.models.v1.Signature
+	206, // 495: immutable.activity.v1.PrivateKeyResult.addresses:type_name -> immutable.activity.v1.Address
+	457, // 496: immutable.activity.v1.Address.format:type_name -> immutable.common.v1.AddressFormat
+	207, // 497: immutable.activity.v1.SignRawPayloadsResult.signatures:type_name -> immutable.activity.v1.SignRawPayloadResult
+	467, // 498: immutable.activity.v1.MintJwtIntent.profile:type_name -> immutable.common.v1.JwtProfile
+	216, // 499: immutable.activity.v1.MintJwtIntent.http_authz_v1:type_name -> immutable.activity.v1.HttpAuthzV1Inputs
+	205, // 500: immutable.activity.v1.CreateSubOrganizationResultV3.private_keys:type_name -> immutable.activity.v1.PrivateKeyResult
+	260, // 501: immutable.activity.v1.CreateSubOrganizationResultV4.wallet:type_name -> immutable.activity.v1.WalletResult
+	260, // 502: immutable.activity.v1.CreateSubOrganizationResultV5.wallet:type_name -> immutable.activity.v1.WalletResult
+	260, // 503: immutable.activity.v1.CreateSubOrganizationResultV6.wallet:type_name -> immutable.activity.v1.WalletResult
+	260, // 504: immutable.activity.v1.CreateSubOrganizationResultV7.wallet:type_name -> immutable.activity.v1.WalletResult
+	260, // 505: immutable.activity.v1.CreateSubOrganizationResultV8.wallet:type_name -> immutable.activity.v1.WalletResult
+	260, // 506: immutable.activity.v1.CreateSubOrganizationResultV9.wallet:type_name -> immutable.activity.v1.WalletResult
+	468, // 507: immutable.activity.v1.SetOrganizationFeatureResult.features:type_name -> immutable.data.v1.Feature
+	468, // 508: immutable.activity.v1.RemoveOrganizationFeatureResult.features:type_name -> immutable.data.v1.Feature
+	206, // 509: immutable.activity.v1.ImportPrivateKeyResult.addresses:type_name -> immutable.activity.v1.Address
+	417, // 510: immutable.activity.v1.ExecuteSwapResult.estimated_charges:type_name -> immutable.activity.v1.SwapCharges
+	308, // 511: immutable.activity.v1.CreateSwapQuoteResult.quotes:type_name -> immutable.activity.v1.SwapQuote
+	314, // 512: immutable.activity.v1.WebhookEndpointData.subscriptions:type_name -> immutable.activity.v1.WebhookSubscriptionParams
+	310, // 513: immutable.activity.v1.CreateWebhookEndpointResult.webhook_endpoint:type_name -> immutable.activity.v1.WebhookEndpointData
+	310, // 514: immutable.activity.v1.UpdateWebhookEndpointResult.webhook_endpoint:type_name -> immutable.activity.v1.WebhookEndpointData
+	327, // 515: immutable.activity.v1.OauthProviderParamsV2.oidc_claims:type_name -> immutable.activity.v1.OidcClaims
+	469, // 516: immutable.activity.v1.ApiKeyParamsV2.curve_type:type_name -> immutable.common.v1.ApiKeyCurve
+	470, // 517: immutable.activity.v1.UserParams.access_type:type_name -> immutable.common.v1.AccessType
+	441, // 518: immutable.activity.v1.UserParams.api_keys:type_name -> immutable.activity.api.ApiKeyParams
+	333, // 519: immutable.activity.v1.UserParams.authenticators:type_name -> immutable.activity.v1.AuthenticatorParams
+	441, // 520: immutable.activity.v1.UserParamsV2.api_keys:type_name -> immutable.activity.api.ApiKeyParams
+	334, // 521: immutable.activity.v1.UserParamsV2.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
+	328, // 522: immutable.activity.v1.UserParamsV3.api_keys:type_name -> immutable.activity.v1.ApiKeyParamsV2
+	334, // 523: immutable.activity.v1.UserParamsV3.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
+	325, // 524: immutable.activity.v1.UserParamsV3.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParams
+	328, // 525: immutable.activity.v1.UserParamsV4.api_keys:type_name -> immutable.activity.v1.ApiKeyParamsV2
+	334, // 526: immutable.activity.v1.UserParamsV4.authenticators:type_name -> immutable.activity.v1.AuthenticatorParamsV2
+	326, // 527: immutable.activity.v1.UserParamsV4.oauth_providers:type_name -> immutable.activity.v1.OauthProviderParamsV2
+	471, // 528: immutable.activity.v1.AuthenticatorParams.attestation:type_name -> immutable.webauthn.v1.PublicKeyCredentialWithAttestation
+	335, // 529: immutable.activity.v1.AuthenticatorParamsV2.attestation:type_name -> immutable.activity.v1.Attestation
+	472, // 530: immutable.activity.v1.Attestation.transports:type_name -> immutable.webauthn.v1.AuthenticatorTransport
+	470, // 531: immutable.activity.v1.InvitationParams.access_type:type_name -> immutable.common.v1.AccessType
+	441, // 532: immutable.activity.v1.ApiOnlyUserParams.api_keys:type_name -> immutable.activity.api.ApiKeyParams
+	456, // 533: immutable.activity.v1.PrivateKeyParams.curve:type_name -> immutable.common.v1.Curve
+	457, // 534: immutable.activity.v1.PrivateKeyParams.address_formats:type_name -> immutable.common.v1.AddressFormat
+	340, // 535: immutable.activity.v1.WalletParams.accounts:type_name -> immutable.activity.v1.WalletAccountParams
+	456, // 536: immutable.activity.v1.WalletAccountParams.curve:type_name -> immutable.common.v1.Curve
+	473, // 537: immutable.activity.v1.WalletAccountParams.path_format:type_name -> immutable.common.v1.PathFormat
+	457, // 538: immutable.activity.v1.WalletAccountParams.address_format:type_name -> immutable.common.v1.AddressFormat
+	345, // 539: immutable.activity.v1.SetIpAllowlistIntent.rules:type_name -> immutable.activity.v1.IpAllowlistIntentRule
+	402, // 540: immutable.activity.v1.SparkTransferLeaf.old_leaf_derivation:type_name -> immutable.activity.v1.SparkKeyDerivation
+	402, // 541: immutable.activity.v1.SparkTransferLeaf.new_leaf_derivation:type_name -> immutable.activity.v1.SparkKeyDerivation
+	360, // 542: immutable.activity.v1.SparkTransferPackage.leaves:type_name -> immutable.activity.v1.SparkTransferLeaf
+	359, // 543: immutable.activity.v1.SparkTransferPackage.operator_recipients:type_name -> immutable.activity.v1.SparkOperatorRecipient
+	361, // 544: immutable.activity.v1.SparkClaimPackage.leaves:type_name -> immutable.activity.v1.SparkClaimLeaf
+	359, // 545: immutable.activity.v1.SparkClaimPackage.operator_recipients:type_name -> immutable.activity.v1.SparkOperatorRecipient
+	359, // 546: immutable.activity.v1.SparkLightningReceivePackage.operator_recipients:type_name -> immutable.activity.v1.SparkOperatorRecipient
+	402, // 547: immutable.activity.v1.SparkSignatureRequest.derivation:type_name -> immutable.activity.v1.SparkKeyDerivation
+	358, // 548: immutable.activity.v1.SparkSignatureRequest.operator_commitments:type_name -> immutable.activity.v1.SparkFrostCommitment
+	366, // 549: immutable.activity.v1.SparkSignFrostIntent.signatures:type_name -> immutable.activity.v1.SparkSignatureRequest
+	367, // 550: immutable.activity.v1.SparkSignFrostResult.signatures:type_name -> immutable.activity.v1.SparkPartialSignature
+	362, // 551: immutable.activity.v1.SparkPrepareTransferIntent.transfer:type_name -> immutable.activity.v1.SparkTransferPackage
+	365, // 552: immutable.activity.v1.SparkPrepareTransferResult.operator_packages:type_name -> immutable.activity.v1.SparkEncryptedOperatorPackage
+	368, // 553: immutable.activity.v1.SparkPrepareTransferResult.new_leaf_public_keys:type_name -> immutable.activity.v1.SparkLeafPublicKey
+	363, // 554: immutable.activity.v1.SparkClaimTransferIntent.claim:type_name -> immutable.activity.v1.SparkClaimPackage
+	365, // 555: immutable.activity.v1.SparkClaimTransferResult.operator_packages:type_name -> immutable.activity.v1.SparkEncryptedOperatorPackage
+	368, // 556: immutable.activity.v1.SparkClaimTransferResult.new_leaf_public_keys:type_name -> immutable.activity.v1.SparkLeafPublicKey
+	364, // 557: immutable.activity.v1.SparkPrepareLightningReceiveIntent.lightning_receive:type_name -> immutable.activity.v1.SparkLightningReceivePackage
+	365, // 558: immutable.activity.v1.SparkPrepareLightningReceiveResult.operator_packages:type_name -> immutable.activity.v1.SparkEncryptedOperatorPackage
+	459, // 559: immutable.activity.v1.InitImportSecretsIntent.encryption_suite:type_name -> immutable.models.v1.TransportEncryptionSuite
+	380, // 560: immutable.activity.v1.ImportSecretsIntent.secrets:type_name -> immutable.activity.v1.ImportSecretParams
+	459, // 561: immutable.activity.v1.ImportSecretParams.encryption_suite:type_name -> immutable.models.v1.TransportEncryptionSuite
+	474, // 562: immutable.activity.v1.ImportSecretParams.static_properties:type_name -> immutable.models.v1.KeyValue
+	385, // 563: immutable.activity.v1.ExportSecretsIntent.secrets:type_name -> immutable.activity.v1.ExportSecretParams
+	459, // 564: immutable.activity.v1.ExportSecretParams.encryption_suite:type_name -> immutable.models.v1.TransportEncryptionSuite
+	474, // 565: immutable.activity.v1.ExportSecretParams.request_context:type_name -> immutable.models.v1.KeyValue
+	475, // 566: immutable.activity.v1.CreateUsageControlIntent.data_source:type_name -> external.data.v1.UsageControlDataSource
+	476, // 567: immutable.activity.v1.CreateUsageControlIntent.budget:type_name -> external.data.v1.UsageControlBudget
+	477, // 568: immutable.activity.v1.CreateUsageControlIntent.applies_to:type_name -> external.data.v1.UsageControlScope
+	478, // 569: immutable.activity.v1.ClientSignature.scheme:type_name -> immutable.common.v1.ClientSignatureScheme
+	401, // 570: immutable.activity.v1.RequiredAuthenticationMethodParams.any:type_name -> immutable.activity.v1.AuthenticationMethodParams
+	479, // 571: immutable.activity.v1.AuthenticationMethodParams.type:type_name -> immutable.common.v1.AuthenticationType
+	403, // 572: immutable.activity.v1.SparkKeyDerivation.identity:type_name -> immutable.activity.v1.SparkIdentityDerivation
+	404, // 573: immutable.activity.v1.SparkKeyDerivation.signing_leaf:type_name -> immutable.activity.v1.SparkSigningLeafDerivation
+	405, // 574: immutable.activity.v1.SparkKeyDerivation.deposit:type_name -> immutable.activity.v1.SparkDepositDerivation
+	406, // 575: immutable.activity.v1.SparkKeyDerivation.static_deposit:type_name -> immutable.activity.v1.SparkStaticDepositDerivation
+	407, // 576: immutable.activity.v1.SparkKeyDerivation.htlc_preimage:type_name -> immutable.activity.v1.SparkHtlcPreimageDerivation
+	417, // 577: immutable.activity.v1.SwapQuoteV2.estimated_charges:type_name -> immutable.activity.v1.SwapCharges
+	416, // 578: immutable.activity.v1.SwapQuoteV2.transactions:type_name -> immutable.activity.v1.SwapExecutionCall
+	415, // 579: immutable.activity.v1.CreateSwapQuoteResultV2.quotes:type_name -> immutable.activity.v1.SwapQuoteV2
+	420, // 580: immutable.activity.v1.ExecuteSwapIntentV4.bound_quote:type_name -> immutable.activity.v1.ExecuteSwapBoundQuote
+	421, // 581: immutable.activity.v1.ExecuteSwapIntentV4.market:type_name -> immutable.activity.v1.ExecuteSwapMarketTerms
+	345, // 582: immutable.activity.v1.IpAllowlistParams.rules:type_name -> immutable.activity.v1.IpAllowlistIntentRule
+	426, // 583: immutable.activity.v1.CreateIpAllowlistsIntent.allowlists:type_name -> immutable.activity.v1.IpAllowlistParams
+	345, // 584: immutable.activity.v1.UpdateIpAllowlistRulesIntent.add_rules:type_name -> immutable.activity.v1.IpAllowlistIntentRule
+	585, // [585:585] is the sub-list for method output_type
+	585, // [585:585] is the sub-list for method input_type
+	585, // [585:585] is the sub-list for extension type_name
+	585, // [585:585] is the sub-list for extension extendee
+	0,   // [0:585] is the sub-list for field type_name
 }
 
 func init() { file_immutable_activity_v1_activity_proto_init() }
@@ -35620,6 +36323,10 @@ func file_immutable_activity_v1_activity_proto_init() {
 		(*Intent_DeleteNotificationDomainsIntent)(nil),
 		(*Intent_InitOauth2AuthenticateIntent)(nil),
 		(*Intent_Oauth2AuthenticateIntentV2)(nil),
+		(*Intent_CreateIpAllowlistsIntent)(nil),
+		(*Intent_UpdateIpAllowlistRulesIntent)(nil),
+		(*Intent_SetIpAllowlistEnforcementIntent)(nil),
+		(*Intent_DeleteIpAllowlistsIntent)(nil),
 	}
 	file_immutable_activity_v1_activity_proto_msgTypes[1].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[5].OneofWrappers = []any{}
@@ -35872,72 +36579,77 @@ func file_immutable_activity_v1_activity_proto_init() {
 		(*Result_AddNotificationDomainsResult)(nil),
 		(*Result_DeleteNotificationDomainsResult)(nil),
 		(*Result_InitOauth2AuthenticateResult)(nil),
+		(*Result_CreateIpAllowlistsResult)(nil),
+		(*Result_UpdateIpAllowlistRulesResult)(nil),
+		(*Result_SetIpAllowlistEnforcementResult)(nil),
+		(*Result_DeleteIpAllowlistsResult)(nil),
 	}
 	file_immutable_activity_v1_activity_proto_msgTypes[181].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[208].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[210].OneofWrappers = []any{
+	file_immutable_activity_v1_activity_proto_msgTypes[209].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[211].OneofWrappers = []any{
 		(*MintJwtIntent_HttpAuthzV1)(nil),
 	}
-	file_immutable_activity_v1_activity_proto_msgTypes[256].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[257].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[258].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[259].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[260].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[261].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[302].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[262].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[303].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[309].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[321].OneofWrappers = []any{
+	file_immutable_activity_v1_activity_proto_msgTypes[304].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[310].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[322].OneofWrappers = []any{
 		(*OauthProviderParamsV2_OidcToken)(nil),
 		(*OauthProviderParamsV2_OidcClaims)(nil),
 	}
-	file_immutable_activity_v1_activity_proto_msgTypes[323].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[324].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[325].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[326].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[327].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[332].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[334].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[328].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[333].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[335].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[336].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[337].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[338].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[340].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[339].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[341].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[342].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[355].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[361].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[375].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[382].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[396].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[397].OneofWrappers = []any{
+	file_immutable_activity_v1_activity_proto_msgTypes[343].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[356].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[362].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[376].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[383].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[397].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[398].OneofWrappers = []any{
 		(*SparkKeyDerivation_Identity)(nil),
 		(*SparkKeyDerivation_SigningLeaf)(nil),
 		(*SparkKeyDerivation_Deposit)(nil),
 		(*SparkKeyDerivation_StaticDeposit)(nil),
 		(*SparkKeyDerivation_HtlcPreimage)(nil),
 	}
-	file_immutable_activity_v1_activity_proto_msgTypes[403].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[405].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[404].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[406].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[407].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[408].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[409].OneofWrappers = []any{}
 	file_immutable_activity_v1_activity_proto_msgTypes[410].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[412].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[414].OneofWrappers = []any{
+	file_immutable_activity_v1_activity_proto_msgTypes[411].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[413].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[415].OneofWrappers = []any{
 		(*ExecuteSwapIntentV4_BoundQuote)(nil),
 		(*ExecuteSwapIntentV4_Market)(nil),
 	}
-	file_immutable_activity_v1_activity_proto_msgTypes[416].OneofWrappers = []any{}
-	file_immutable_activity_v1_activity_proto_msgTypes[419].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[417].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[420].OneofWrappers = []any{}
+	file_immutable_activity_v1_activity_proto_msgTypes[422].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_immutable_activity_v1_activity_proto_rawDesc), len(file_immutable_activity_v1_activity_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   422,
+			NumMessages:   432,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
