@@ -1,6 +1,2 @@
-# CI workflows.
-/.github/workflows/ @tkhq/dependency-reviewers
-/.github/CODEOWNERS @tkhq/dependency-reviewers
-
-# Lint config that CI runs.
-/.golangci.yml @tkhq/dependency-reviewers
+# CI workflows and this file.
+/.github/ @tkhq/sdk-prod-reviewers

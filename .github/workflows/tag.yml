@@ -25,9 +25,16 @@ jobs:
         run: |
           set -euo pipefail
           head_ref=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" --jq '
-            [.[] | select(.merged_at != null and .merge_commit_sha == env.GITHUB_SHA and
-              .base.ref == env.GITHUB_REF_NAME and .head.repo.full_name == env.GITHUB_REPOSITORY and
-              (.head.ref | startswith("release/v")))] | first | .head.ref // ""')
+            # Array with all PRs which have the pushed SHA in their commits
+            .[]
+            # Check that PRs have a merge commit matching the pushed SHA
+            | select(.merge_commit_sha == env.GITHUB_SHA)
+            # Check that the branch is from this repo, not a fork
+            | select(.head.repo.full_name == env.GITHUB_REPOSITORY)
+            # Ensure the branch is a release branch
+            | select(.head.ref | startswith("release/v"))
+            # Output the branch name, or nothing if there is no match
+            | .head.ref')
           if [[ -z "${head_ref}" ]]; then
             echo "No merged release PR for ${GITHUB_SHA}; nothing to release."
           else
