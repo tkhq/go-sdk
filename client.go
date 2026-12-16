@@ -619,9 +619,7 @@ func (c *Client) activityEnvelope(input activityTyper) (map[string]any, error) {
 		timestampMs = v
 	}
 
-	if timestampMs == "" {
-		timestampMs = fmt.Sprintf("%d", time.Now().UnixMilli())
-	}
+	timestampMs = timestampOrNow(timestampMs)
 
 	delete(body, "organizationId")
 	delete(body, "timestampMs")
@@ -633,6 +631,15 @@ func (c *Client) activityEnvelope(input activityTyper) (map[string]any, error) {
 		"organizationId": organizationID,
 		"parameters":     body,
 	}, nil
+}
+
+// timestampOrNow returns the request timestamp, or the current time in Unix milliseconds when it is unset.
+func timestampOrNow(timestampMs string) string {
+	if timestampMs != "" {
+		return timestampMs
+	}
+
+	return fmt.Sprintf("%d", time.Now().UnixMilli())
 }
 
 // topMap converts a struct to a map[string]any by JSON-marshaling and unmarshaling it.

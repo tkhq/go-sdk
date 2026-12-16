@@ -94,7 +94,7 @@ func DecodePublicECDSAKey(encodedPublicKey string, scheme SignatureScheme) (*ecd
 
 	// Derive the public key
 	switch scheme {
-	case SchemeP256:
+	case SchemeP256, SchemeExternalSignerP256:
 		curve = elliptic.P256()
 		x, y = elliptic.UnmarshalCompressed(curve, bytes)
 	case SchemeSECP256K1:
@@ -124,7 +124,7 @@ func newECDSAKey(scheme SignatureScheme) (*APIKey, error) {
 	var curve elliptic.Curve
 
 	switch scheme {
-	case SchemeP256:
+	case SchemeP256, SchemeExternalSignerP256:
 		curve = elliptic.P256()
 	case SchemeSECP256K1:
 		curve = dcrec.S256()
@@ -160,7 +160,7 @@ func fromECDSAKey(encodedPrivateKey string, scheme SignatureScheme) (*APIKey, er
 
 	// Derive the public key
 	switch scheme {
-	case SchemeP256:
+	case SchemeP256, SchemeExternalSignerP256:
 		curve = elliptic.P256()
 	case SchemeSECP256K1:
 		curve = dcrec.S256()

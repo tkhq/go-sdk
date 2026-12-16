@@ -10,6 +10,22 @@ const (
 	ExternalDataV1SignatureSchemeSignatureSchemeEphemeralKeyP256 ExternalDataV1SignatureScheme = "SIGNATURE_SCHEME_EPHEMERAL_KEY_P256"
 )
 
+type SignatureScheme string
+
+const (
+	SignatureSchemeTkApip256              SignatureScheme = "SIGNATURE_SCHEME_TK_API_P256"
+	SignatureSchemeTkWebauthn             SignatureScheme = "SIGNATURE_SCHEME_TK_WEBAUTHN"
+	SignatureSchemeTkQuorumP256           SignatureScheme = "SIGNATURE_SCHEME_TK_QUORUM_P256"
+	SignatureSchemeTkAPISecp256K1         SignatureScheme = "SIGNATURE_SCHEME_TK_API_SECP256K1"
+	SignatureSchemeTkAPIEd25519           SignatureScheme = "SIGNATURE_SCHEME_TK_API_ED25519"
+	SignatureSchemeTkAPISecp256K1Eip191   SignatureScheme = "SIGNATURE_SCHEME_TK_API_SECP256K1_EIP191"
+	SignatureSchemeTkAttestedP256         SignatureScheme = "SIGNATURE_SCHEME_TK_ATTESTED_P256"
+	SignatureSchemeTkQuorumP256SigningKey SignatureScheme = "SIGNATURE_SCHEME_TK_QUORUM_P256_SIGNING_KEY"
+	SignatureSchemeTkSignedBlobP256       SignatureScheme = "SIGNATURE_SCHEME_TK_SIGNED_BLOB_P256"
+	SignatureSchemeTkAPIMlDsa44           SignatureScheme = "SIGNATURE_SCHEME_TK_API_ML_DSA_44"
+	SignatureSchemeExternalSignerP256     SignatureScheme = "SIGNATURE_SCHEME_EXTERNAL_SIGNER_P256"
+)
+
 type AccessType string
 
 const (
@@ -223,6 +239,12 @@ const (
 	ActivityTypeDeleteNotificationDomains           ActivityType = "ACTIVITY_TYPE_DELETE_NOTIFICATION_DOMAINS"
 	ActivityTypeInitOAuth2Authenticate              ActivityType = "ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE"
 	ActivityTypeOAuth2AuthenticateV2                ActivityType = "ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2"
+	ActivityTypeCreateIPAllowlists                  ActivityType = "ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS"
+	ActivityTypeUpdateIPAllowlistRules              ActivityType = "ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES"
+	ActivityTypeSetIPAllowlistEnforcement           ActivityType = "ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT"
+	ActivityTypeDeleteIPAllowlists                  ActivityType = "ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS"
+	ActivityTypeVerifyOtpv3                         ActivityType = "ACTIVITY_TYPE_VERIFY_OTP_V3"
+	ActivityTypeTronSendTransaction                 ActivityType = "ACTIVITY_TYPE_TRON_SEND_TRANSACTION"
 )
 
 type AddressFormat string
@@ -274,18 +296,20 @@ const (
 	APIKeyCurveP256      APIKeyCurve = "API_KEY_CURVE_P256"
 	APIKeyCurveSecp256K1 APIKeyCurve = "API_KEY_CURVE_SECP256K1"
 	APIKeyCurveEd25519   APIKeyCurve = "API_KEY_CURVE_ED25519"
+	APIKeyCurveMlDsa44   APIKeyCurve = "API_KEY_CURVE_ML_DSA_44"
 )
 
 type AuthenticationType string
 
 const (
-	AuthenticationTypeEmailOTP AuthenticationType = "AUTHENTICATION_TYPE_EMAIL_OTP"
-	AuthenticationTypeSmsOTP   AuthenticationType = "AUTHENTICATION_TYPE_SMS_OTP"
-	AuthenticationTypePasskey  AuthenticationType = "AUTHENTICATION_TYPE_PASSKEY"
-	AuthenticationTypeAPIKey   AuthenticationType = "AUTHENTICATION_TYPE_API_KEY"
-	AuthenticationTypeOAuth    AuthenticationType = "AUTHENTICATION_TYPE_OAUTH"
-	AuthenticationTypeSession  AuthenticationType = "AUTHENTICATION_TYPE_SESSION"
-	AuthenticationTypeWallet   AuthenticationType = "AUTHENTICATION_TYPE_WALLET"
+	AuthenticationTypeEmailOTP       AuthenticationType = "AUTHENTICATION_TYPE_EMAIL_OTP"
+	AuthenticationTypeSmsOTP         AuthenticationType = "AUTHENTICATION_TYPE_SMS_OTP"
+	AuthenticationTypePasskey        AuthenticationType = "AUTHENTICATION_TYPE_PASSKEY"
+	AuthenticationTypeAPIKey         AuthenticationType = "AUTHENTICATION_TYPE_API_KEY"
+	AuthenticationTypeOAuth          AuthenticationType = "AUTHENTICATION_TYPE_OAUTH"
+	AuthenticationTypeSession        AuthenticationType = "AUTHENTICATION_TYPE_SESSION"
+	AuthenticationTypeWallet         AuthenticationType = "AUTHENTICATION_TYPE_WALLET"
+	AuthenticationTypeExternalSigner AuthenticationType = "AUTHENTICATION_TYPE_EXTERNAL_SIGNER"
 )
 
 type AuthenticatorTransport string
@@ -318,6 +342,7 @@ const (
 	CredentialTypeReadWriteSessionKeyP256 CredentialType = "CREDENTIAL_TYPE_READ_WRITE_SESSION_KEY_P256"
 	CredentialTypeOAuthKeyP256            CredentialType = "CREDENTIAL_TYPE_OAUTH_KEY_P256"
 	CredentialTypeLogin                   CredentialType = "CREDENTIAL_TYPE_LOGIN"
+	CredentialTypeAPIKeyMlDsa44           CredentialType = "CREDENTIAL_TYPE_API_KEY_ML_DSA_44"
 )
 
 type Curve string
@@ -510,6 +535,13 @@ const (
 	HashFunctionNotApplicable HashFunction = "HASH_FUNCTION_NOT_APPLICABLE"
 )
 
+type IPAllowlistType string
+
+const (
+	IPAllowlistTypeOrganization IPAllowlistType = "IP_ALLOWLIST_TYPE_ORGANIZATION"
+	IPAllowlistTypeAPIKey       IPAllowlistType = "IP_ALLOWLIST_TYPE_API_KEY"
+)
+
 type JWTProfile string
 
 const (
@@ -587,20 +619,6 @@ const (
 	ProvisioningStatePending           ProvisioningState = "PROVISIONING_STATE_PENDING"
 	ProvisioningStateAwaitingProvision ProvisioningState = "PROVISIONING_STATE_AWAITING_PROVISION"
 	ProvisioningStateProvisioned       ProvisioningState = "PROVISIONING_STATE_PROVISIONED"
-)
-
-type SignatureScheme string
-
-const (
-	SignatureSchemeTkApip256              SignatureScheme = "SIGNATURE_SCHEME_TK_API_P256"
-	SignatureSchemeTkWebauthn             SignatureScheme = "SIGNATURE_SCHEME_TK_WEBAUTHN"
-	SignatureSchemeTkQuorumP256           SignatureScheme = "SIGNATURE_SCHEME_TK_QUORUM_P256"
-	SignatureSchemeTkAPISecp256K1         SignatureScheme = "SIGNATURE_SCHEME_TK_API_SECP256K1"
-	SignatureSchemeTkAPIEd25519           SignatureScheme = "SIGNATURE_SCHEME_TK_API_ED25519"
-	SignatureSchemeTkAPISecp256K1Eip191   SignatureScheme = "SIGNATURE_SCHEME_TK_API_SECP256K1_EIP191"
-	SignatureSchemeTkAttestedP256         SignatureScheme = "SIGNATURE_SCHEME_TK_ATTESTED_P256"
-	SignatureSchemeTkQuorumP256SigningKey SignatureScheme = "SIGNATURE_SCHEME_TK_QUORUM_P256_SIGNING_KEY"
-	SignatureSchemeTkSignedBlobP256       SignatureScheme = "SIGNATURE_SCHEME_TK_SIGNED_BLOB_P256"
 )
 
 type SmartContractInterfaceType string
@@ -1216,6 +1234,11 @@ type Config struct {
 	Quorum   *ExternalDataV1Quorum `json:"quorum,omitempty"`
 }
 
+type Confirmation struct {
+	// Ephemeral P-256 public key.
+	Jwk JSONWebKey `json:"jwk"`
+}
+
 type CreateAPIKeysIntent struct {
 	// A list of API Keys.
 	APIKeys []APIKeyParams `json:"apiKeys"`
@@ -1350,6 +1373,16 @@ type CreateInvitationsIntent struct {
 type CreateInvitationsResult struct {
 	// A list of Invitation IDs
 	InvitationIds []string `json:"invitationIds"`
+}
+
+type CreateIPAllowlistsIntent struct {
+	// Policies to create.
+	Allowlists []IPAllowlistParams `json:"allowlists"`
+}
+
+type CreateIPAllowlistsResult struct {
+	// Identifiers of the created policies.
+	AllowlistIds []string `json:"allowlistIds"`
 }
 
 type CreateMfaPolicyIntent struct {
@@ -1521,6 +1554,8 @@ type CreatePrivateKeysResult struct {
 }
 
 type CreatePrivateKeysResultV2 struct {
+	// For keys created by an external signer, the encrypted private keys the signer returned, in the same order as private_keys, so the signer's operator can back them up. Empty for keys Turnkey creates.
+	ExternalSignerEncryptedPrivateKeys []ExternalSignerEncryptedPrivateKey `json:"externalSignerEncryptedPrivateKeys,omitempty"`
 	// A list of Private Key IDs and addresses.
 	PrivateKeys []PrivateKeyResult `json:"privateKeys"`
 }
@@ -1849,6 +1884,8 @@ type CreateSwapQuoteIntentV2 struct {
 type CreateSwapQuoteIntentV3 struct {
 	// Raw public address that receives the output asset. Required for cross-protocol swaps. The address must match the output token protocol. Wallet account IDs, private key IDs, and CAIP account or asset identifiers are not supported.
 	DestinationAddress *string `json:"destinationAddress,omitempty"`
+	// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code), exactly one schema 0 suffix with a 0x prefix. Turnkey quotes the swap through the Relay Depository, which adds a solver execution fee, and places the suffix at the end of the deposit transaction input. If the route swaps your input token before the deposit and the fill fails, you may receive a refund in the deposited token, less gas costs. Valid only for swaps whose input asset is on an EVM chain.
+	EvmDataSuffix *string `json:"evmDataSuffix,omitempty"`
 	// When true, Turnkey pays the execution costs for this swap and invoices them to the billing parent organization as Swap Execution. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.
 	FeeSponsorship *bool `json:"feeSponsorship,omitempty"`
 	// When true, requests a 1:1 conversion before fees between supported stablecoins. Requires the FEATURE_NAME_SWAP_FIXED_RATE organization feature. Defaults to false.
@@ -2188,6 +2225,13 @@ type DeleteInvitationResult struct {
 	InvitationID string `json:"invitationId"`
 }
 
+type DeleteIPAllowlistsIntent struct {
+	// Policies to delete, with their CIDRs.
+	AllowlistIds []string `json:"allowlistIds"`
+}
+
+type DeleteIPAllowlistsResult map[string]any
+
 type DeleteMfaPolicyIntent struct {
 	// Unique identifier for a given MFA Policy.
 	MfaPolicyID string `json:"mfaPolicyId"`
@@ -2448,6 +2492,8 @@ type DisableSmsForCountriesResult map[string]any
 type EarnClaimRewardsIntent struct {
 	// CAIP-2 chain to claim rewards on (e.g. 'eip155:8453'). Rewards accrue per chain; see ListEarnRewards.
 	Caip2 string `json:"caip2"`
+	// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.
+	EvmDataSuffix *string `json:"evmDataSuffix,omitempty"`
 	// A Turnkey-managed wallet address the rewards are attributed to. The claim transaction is signed by this wallet and the Merkl Distributor transfers every reward token to it.
 	SignWith string `json:"signWith"`
 	// Whether to sponsor this transaction via Gas Station.
@@ -2484,6 +2530,14 @@ type EarnDepositIntent struct {
 	Assets string `json:"assets"`
 	// CAIP-2 chain ID the vault lives on (e.g., 'eip155:8453' for Base).
 	Caip2 string `json:"caip2"`
+	// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.
+	EvmDataSuffix *string `json:"evmDataSuffix,omitempty"`
+	// Exact EVM sender (EOA account) nonce. Valid only for a non-sponsored EVM deposit. Omit to auto-fetch.
+	EvmNonce *string `json:"evmNonce,omitempty"`
+	// Exact gas station delegate contract nonce used in the BatchExecution EIP-712 message. Valid only for an EVM deposit. Use the nonces endpoint to fetch it. Omit to auto-fetch.
+	GasStationNonce *string `json:"gasStationNonce,omitempty"`
+	// Exact Solana recent blockhash. Valid only for a Solana deposit, including sponsored ones. Omit to auto-fetch.
+	RecentBlockhash *string `json:"recentBlockhash,omitempty"`
 	// A Wallet account address or Private Key address to deposit from and sign with. Must be an on-chain address; Private Key identifiers are not supported.
 	SignWith string `json:"signWith"`
 	// Whether to sponsor this transaction via Gas Station.
@@ -2692,6 +2746,14 @@ type EarnWithdrawIntent struct {
 	AmountValue string `json:"amountValue"`
 	// CAIP-2 chain ID the vault lives on (e.g., 'eip155:8453' for Base).
 	Caip2 string `json:"caip2"`
+	// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.
+	EvmDataSuffix *string `json:"evmDataSuffix,omitempty"`
+	// Exact EVM sender (EOA account) nonce. Valid only for a non-sponsored EVM withdrawal. Omit to auto-fetch.
+	EvmNonce *string `json:"evmNonce,omitempty"`
+	// Exact gas station delegate contract nonce used in the Execution EIP-712 message. Valid only for a sponsored EVM withdrawal. Use the nonces endpoint to fetch it. Omit to auto-fetch.
+	GasStationNonce *string `json:"gasStationNonce,omitempty"`
+	// Exact Solana recent blockhash. Valid only for a Solana withdrawal, including sponsored ones. Omit to auto-fetch.
+	RecentBlockhash *string `json:"recentBlockhash,omitempty"`
 	// A Wallet account address or Private Key address to withdraw to and sign with. Must be an on-chain address; Private Key identifiers are not supported.
 	SignWith string `json:"signWith"`
 	// Whether to sponsor this transaction via Gas Station.
@@ -3113,6 +3175,8 @@ type ExecuteSwapIntentV4 struct {
 }
 
 type ExecuteSwapMarketTerms struct {
+	// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code), exactly one schema 0 suffix with a 0x prefix. Turnkey quotes the swap through the Relay Depository, which adds a solver execution fee, and places the suffix at the end of the deposit transaction input. If the route swaps your input token before the deposit and the fill fails, you may receive a refund in the deposited token, less gas costs. Valid only for swaps whose input asset is on an EVM chain.
+	EvmDataSuffix *string `json:"evmDataSuffix,omitempty"`
 	// When true, Turnkey pays the execution costs for this swap and invoices them to the billing parent organization as Swap Execution. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.
 	FeeSponsorship *bool `json:"feeSponsorship,omitempty"`
 	// When true, requests a 1:1 conversion before fees between supported stablecoins. Requires the FEATURE_NAME_SWAP_FIXED_RATE organization feature. Defaults to false.
@@ -3209,6 +3273,21 @@ type ExportWalletResult struct {
 	WalletID string `json:"walletId"`
 }
 
+type ExternalSignerCreatePrivateKeysResult struct {
+	KeyRecordSignatures []Signature `json:"keyRecordSignatures,omitempty"`
+}
+
+type ExternalSignerEncryptedPrivateKey struct {
+	// Unique identifier for the Private Key.
+	PrivateKeyID string `json:"privateKeyId"`
+	// The key record signed by the external signer, which holds the wrapping key ID and the wrapped private key. Verify it with the signer's public key before trusting the plain fields.
+	SignedKeyRecord Signature `json:"signedKeyRecord"`
+	// The private key, encrypted under the wrapping key, as the external signer encoded it.
+	WrappedPrivateKey string `json:"wrappedPrivateKey"`
+	// Identifier of the external signer's key that wraps the private key.
+	WrappingKeyID string `json:"wrappingKeyId"`
+}
+
 type ExternalSignerETHTransaction struct {
 	ConstructedTransaction *string `json:"constructedTransaction,omitempty"`
 }
@@ -3235,6 +3314,33 @@ type ExternalSignerSolanaTransaction struct {
 	ConstructedMessage *string `json:"constructedMessage,omitempty"`
 	FeePayer           *string `json:"feePayer,omitempty"`
 	RecentBlockhash    *string `json:"recentBlockhash,omitempty"`
+}
+
+type ExternalSignerTaskFailure struct {
+	Message    *string `json:"message,omitempty"`
+	ResultCode *int    `json:"resultCode,omitempty"`
+}
+
+type ExternalSignerTaskResult struct {
+	// ExternalSignerTaskResultPayloadV1.
+	Payload ExternalSignerTaskResultPayloadV1 `json:"payload"`
+	// External signer signature over the payload.
+	Signature Signature `json:"signature"`
+}
+
+type ExternalSignerTaskResultPayloadV1 struct {
+	ExternalSignerPubkey *string                    `json:"externalSignerPubkey,omitempty"`
+	Failure              *ExternalSignerTaskFailure `json:"failure,omitempty"`
+	OrganizationID       *string                    `json:"organizationId,omitempty"`
+	Success              *ExternalSignerTaskSuccess `json:"success,omitempty"`
+	TaskID               *string                    `json:"taskId,omitempty"`
+	Timestamp            *string                    `json:"timestamp,omitempty"`
+}
+
+type ExternalSignerTaskSuccess struct {
+	CreatePrivateKeys *ExternalSignerCreatePrivateKeysResult `json:"createPrivateKeys,omitempty"`
+	SignRawPayload    *SignRawPayloadResult                  `json:"signRawPayload,omitempty"`
+	SignRawPayloads   *SignRawPayloadsResult                 `json:"signRawPayloads,omitempty"`
 }
 
 type Feature struct {
@@ -3315,7 +3421,7 @@ type FiatRampAmount struct {
 }
 
 type AuthProxyGetAccountRequest struct {
-	// Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'NAME', 'USERNAME', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'PUBLIC_KEY', or 'WALLET_AUTH_TOKEN'
+	// Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'PUBLIC_KEY', or 'WALLET_AUTH_TOKEN'
 	FilterType string `json:"filterType"`
 	// The value of the filter to apply for the specified type. For example, a specific email or name string.
 	FilterValue string `json:"filterValue"`
@@ -3533,6 +3639,8 @@ type GetExternalSignerTasksRequest struct {
 	MaxTasks int64 `json:"maxTasks"`
 	// Unique identifier for a given organization.
 	OrganizationID string `json:"organizationId"`
+	// Timestamp (in milliseconds) of the request, used to verify liveness of the request.
+	TimestampMs string `json:"timestampMs"`
 }
 
 type GetExternalSignerTasksResponse struct {
@@ -3643,9 +3751,11 @@ type GetIndicativeSwapQuoteResponse struct {
 }
 
 type GetIPAllowlistRequest struct {
+	// An organization policy applies to that organization only. An API key policy applies to the organization family.
+	AllowlistType IPAllowlistType `json:"allowlistType"`
 	// Unique identifier for a given Organization.
 	OrganizationID string `json:"organizationId"`
-	// If provided, return only the allowlist for this specific API key.
+	// Required for an API key policy. Absent for an organization policy.
 	PublicKey *string `json:"publicKey,omitempty"`
 }
 
@@ -4659,6 +4769,7 @@ type Intent struct {
 	CreateFiatOnRampSessionIntent             *CreateFiatOnRampSessionIntent             `json:"createFiatOnRampSessionIntent,omitempty"`
 	CreateFiatRampCredentialIntent            *CreateFiatRampCredentialIntent            `json:"createFiatRampCredentialIntent,omitempty"`
 	CreateInvitationsIntent                   *CreateInvitationsIntent                   `json:"createInvitationsIntent,omitempty"`
+	CreateIPAllowlistsIntent                  *CreateIPAllowlistsIntent                  `json:"createIpAllowlistsIntent,omitempty"`
 	CreateMfaPolicyIntent                     *CreateMfaPolicyIntent                     `json:"createMfaPolicyIntent,omitempty"`
 	CreateOAuth2CredentialIntent              *CreateOAuth2CredentialIntent              `json:"createOauth2CredentialIntent,omitempty"`
 	CreateOAuthProvidersIntent                *CreateOAuthProvidersIntent                `json:"createOauthProvidersIntent,omitempty"`
@@ -4709,6 +4820,7 @@ type Intent struct {
 	DeleteExternalSignerIntentV1              *DeleteExternalSignerIntentV1              `json:"deleteExternalSignerIntentV1,omitempty"`
 	DeleteFiatOnRampCredentialIntent          *DeleteFiatOnRampCredentialIntent          `json:"deleteFiatOnRampCredentialIntent,omitempty"`
 	DeleteInvitationIntent                    *DeleteInvitationIntent                    `json:"deleteInvitationIntent,omitempty"`
+	DeleteIPAllowlistsIntent                  *DeleteIPAllowlistsIntent                  `json:"deleteIpAllowlistsIntent,omitempty"`
 	DeleteMfaPolicyIntent                     *DeleteMfaPolicyIntent                     `json:"deleteMfaPolicyIntent,omitempty"`
 	DeleteNotificationDomainsIntent           *DeleteNotificationDomainsIntent           `json:"deleteNotificationDomainsIntent,omitempty"`
 	DeleteOAuth2CredentialIntent              *DeleteOAuth2CredentialIntent              `json:"deleteOauth2CredentialIntent,omitempty"`
@@ -4787,6 +4899,7 @@ type Intent struct {
 	RemoveIPAllowlistIntent                   *RemoveIPAllowlistIntent                   `json:"removeIpAllowlistIntent,omitempty"`
 	RemoveOrganizationFeatureIntent           *RemoveOrganizationFeatureIntent           `json:"removeOrganizationFeatureIntent,omitempty"`
 	RestoreTVCDeploymentIntent                *RestoreTVCDeploymentIntent                `json:"restoreTvcDeploymentIntent,omitempty"`
+	SetIPAllowlistEnforcementIntent           *SetIPAllowlistEnforcementIntent           `json:"setIpAllowlistEnforcementIntent,omitempty"`
 	SetIPAllowlistIntent                      *SetIPAllowlistIntent                      `json:"setIpAllowlistIntent,omitempty"`
 	SetOrganizationFeatureIntent              *SetOrganizationFeatureIntent              `json:"setOrganizationFeatureIntent,omitempty"`
 	SetPaymentMethodIntent                    *BillingSetPaymentMethodIntent             `json:"setPaymentMethodIntent,omitempty"`
@@ -4803,10 +4916,12 @@ type Intent struct {
 	SparkPrepareTransferIntent                *SparkPrepareTransferIntent                `json:"sparkPrepareTransferIntent,omitempty"`
 	SparkSignFrostIntent                      *SparkSignFrostIntent                      `json:"sparkSignFrostIntent,omitempty"`
 	StampLoginIntent                          *StampLoginIntent                          `json:"stampLoginIntent,omitempty"`
+	TronSendTransactionIntent                 *TronSendTransactionIntent                 `json:"tronSendTransactionIntent,omitempty"`
 	UpdateAllowedOriginsIntent                *UpdateAllowedOriginsIntent                `json:"updateAllowedOriginsIntent,omitempty"`
 	UpdateAuthProxyConfigIntent               *UpdateAuthProxyConfigIntent               `json:"updateAuthProxyConfigIntent,omitempty"`
 	UpdateFiatOnRampCredentialIntent          *UpdateFiatOnRampCredentialIntent          `json:"updateFiatOnRampCredentialIntent,omitempty"`
 	UpdateFiatRampCredentialIntent            *UpdateFiatRampCredentialIntent            `json:"updateFiatRampCredentialIntent,omitempty"`
+	UpdateIPAllowlistRulesIntent              *UpdateIPAllowlistRulesIntent              `json:"updateIpAllowlistRulesIntent,omitempty"`
 	UpdateMfaPolicyIntent                     *UpdateMfaPolicyIntent                     `json:"updateMfaPolicyIntent,omitempty"`
 	UpdateOAuth2CredentialIntent              *UpdateOAuth2CredentialIntent              `json:"updateOauth2CredentialIntent,omitempty"`
 	UpdateOrganizationNameIntent              *UpdateOrganizationNameIntent              `json:"updateOrganizationNameIntent,omitempty"`
@@ -4830,6 +4945,7 @@ type Intent struct {
 	UpsertSwapFixedRateLimitConfigIntent      *UpsertSwapFixedRateLimitConfigIntent      `json:"upsertSwapFixedRateLimitConfigIntent,omitempty"`
 	VerifyOTPIntent                           *VerifyOTPIntent                           `json:"verifyOtpIntent,omitempty"`
 	VerifyOTPIntentV2                         *VerifyOTPIntentV2                         `json:"verifyOtpIntentV2,omitempty"`
+	VerifyOTPIntentV3                         *VerifyOTPIntentV3                         `json:"verifyOtpIntentV3,omitempty"`
 	VerifyWalletAuthenticatorIntent           *VerifyWalletAuthenticatorIntent           `json:"verifyWalletAuthenticatorIntent,omitempty"`
 }
 
@@ -4847,16 +4963,22 @@ type InvitationParams struct {
 }
 
 type IPAllowlist struct {
-	// Whether the IP allowlist is enabled. Only present for organization-level allowlists. Null for API key-level allowlists (presence of the allowlist implies enablement).
-	Enabled *bool `json:"enabled,omitempty"`
-	// Behavior when an error occurs during IP allowlist evaluation. Valid values: ALLOW, DENY. Defaults to DENY.
-	OnEvaluationError *string `json:"onEvaluationError,omitempty"`
-	// Unique identifier for the organization this allowlist belongs to.
+	// An organization policy applies to that organization only. An API key policy applies to the organization family.
+	AllowlistType IPAllowlistType `json:"allowlistType"`
+	// Creation timestamp as a millisecond epoch string.
+	CreatedAt string `json:"createdAt"`
+	// Whether the policy is enforced.
+	Enforced bool `json:"enforced"`
+	// Policy identifier.
+	ID string `json:"id"`
+	// Unique identifier for a given Organization.
 	OrganizationID string `json:"organizationId"`
-	// Public key of the API key this allowlist applies to. Null means the allowlist applies to the entire organization.
+	// Set for an API key policy. Absent for an organization policy.
 	PublicKey *string `json:"publicKey,omitempty"`
-	// List of IP allowlist rules with their metadata.
+	// CIDRs for this policy.
 	Rules []IPAllowlistRule `json:"rules"`
+	// Update timestamp as a millisecond epoch string.
+	UpdatedAt string `json:"updatedAt"`
 }
 
 type IPAllowlistIntentRule struct {
@@ -4866,13 +4988,35 @@ type IPAllowlistIntentRule struct {
 	Label *string `json:"label,omitempty"`
 }
 
+type IPAllowlistParams struct {
+	// An organization policy applies to that organization only. An API key policy applies to the organization family.
+	AllowlistType string `json:"allowlistType"`
+	// Whether the policy is enforced.
+	Enforced bool `json:"enforced"`
+	// Set for an API key policy. Absent for an organization policy.
+	PublicKey *string `json:"publicKey,omitempty"`
+	// CIDRs for this policy.
+	Rules []IPAllowlistIntentRule `json:"rules"`
+}
+
 type IPAllowlistRule struct {
-	// CIDR block (e.g., '192.168.1.0/24').
+	// CIDR block.
 	Cidr string `json:"cidr"`
-	// Creation timestamp as millisecond epoch string.
-	CreatedAt *string `json:"createdAt,omitempty"`
-	// Optional human-readable label for this rule.
-	Label *string `json:"label,omitempty"`
+	// Creation timestamp as a millisecond epoch string.
+	CreatedAt string `json:"createdAt"`
+	// Human-readable label for this CIDR.
+	Label string `json:"label"`
+}
+
+type JSONWebKey struct {
+	// Curve. P-256.
+	Crv string `json:"crv"`
+	// Key type. EC.
+	Kty string `json:"kty"`
+	// Base64url-encoded X coordinate.
+	X string `json:"x"`
+	// Base64url-encoded Y coordinate.
+	Y string `json:"y"`
 }
 
 type KeyValue struct {
@@ -4980,6 +5124,17 @@ type ListFiatOnRampCredentialsRequest struct {
 
 type ListFiatOnRampCredentialsResponse struct {
 	FiatOnRampCredentials []FiatOnRampCredential `json:"fiatOnRampCredentials"`
+}
+
+type ListIPAllowlistsRequest struct {
+	// Omitted, the list returns both.
+	AllowlistType *IPAllowlistType `json:"allowlistType,omitempty"`
+	// Unique identifier for a given Organization.
+	OrganizationID string `json:"organizationId"`
+}
+
+type ListIPAllowlistsResponse struct {
+	Allowlists []IPAllowlist `json:"allowlists"`
 }
 
 type ListOAuth2CredentialsRequest struct {
@@ -5120,8 +5275,9 @@ type MintJWTResult struct {
 }
 
 type NoopCodegenAnchorResponse struct {
-	Stamp      WebAuthnStamp `json:"stamp"`
-	TokenUsage *TokenUsage   `json:"tokenUsage,omitempty"`
+	Stamp              WebAuthnStamp       `json:"stamp"`
+	TokenUsage         *TokenUsage         `json:"tokenUsage,omitempty"`
+	VerificationClaims *VerificationClaims `json:"verificationClaims,omitempty"`
 }
 
 type NativeRevertError struct {
@@ -5424,6 +5580,20 @@ type Policy struct {
 	UpdatedAt ExternalDataV1Timestamp `json:"updatedAt"`
 }
 
+type PostExternalSignerTaskResultRequest struct {
+	// Unique identifier for a given organization.
+	OrganizationID string `json:"organizationId"`
+	// Signed result of the external signer task.
+	Result ExternalSignerTaskResult `json:"result"`
+}
+
+type PostExternalSignerTaskResultResponse struct {
+	// Unique identifier of the activity the task belongs to.
+	ActivityID string `json:"activityId"`
+	// Unique identifier of the finalized task.
+	TaskID string `json:"taskId"`
+}
+
 type PostTVCQuorumKeyShareIntent struct {
 	// Unique identifier of the TVC deployment receiving quorum key share
 	DeploymentID string `json:"deploymentId"`
@@ -5587,6 +5757,7 @@ type Result struct {
 	CreateFiatOnRampSessionResult             *CreateFiatOnRampSessionResult             `json:"createFiatOnRampSessionResult,omitempty"`
 	CreateFiatRampCredentialResult            *CreateFiatRampCredentialResult            `json:"createFiatRampCredentialResult,omitempty"`
 	CreateInvitationsResult                   *CreateInvitationsResult                   `json:"createInvitationsResult,omitempty"`
+	CreateIPAllowlistsResult                  *CreateIPAllowlistsResult                  `json:"createIpAllowlistsResult,omitempty"`
 	CreateMfaPolicyResult                     *CreateMfaPolicyResult                     `json:"createMfaPolicyResult,omitempty"`
 	CreateOAuth2CredentialResult              *CreateOAuth2CredentialResult              `json:"createOauth2CredentialResult,omitempty"`
 	CreateOAuthProvidersResult                *CreateOAuthProvidersResult                `json:"createOauthProvidersResult,omitempty"`
@@ -5629,6 +5800,7 @@ type Result struct {
 	DeleteExternalSignerResultV1              *DeleteExternalSignerResultV1              `json:"deleteExternalSignerResultV1,omitempty"`
 	DeleteFiatOnRampCredentialResult          *DeleteFiatOnRampCredentialResult          `json:"deleteFiatOnRampCredentialResult,omitempty"`
 	DeleteInvitationResult                    *DeleteInvitationResult                    `json:"deleteInvitationResult,omitempty"`
+	DeleteIPAllowlistsResult                  *DeleteIPAllowlistsResult                  `json:"deleteIpAllowlistsResult,omitempty"`
 	DeleteMfaPolicyResult                     *DeleteMfaPolicyResult                     `json:"deleteMfaPolicyResult,omitempty"`
 	DeleteNotificationDomainsResult           *DeleteNotificationDomainsResult           `json:"deleteNotificationDomainsResult,omitempty"`
 	DeleteOAuth2CredentialResult              *DeleteOAuth2CredentialResult              `json:"deleteOauth2CredentialResult,omitempty"`
@@ -5696,6 +5868,7 @@ type Result struct {
 	RemoveIPAllowlistResult                   *RemoveIPAllowlistResult                   `json:"removeIpAllowlistResult,omitempty"`
 	RemoveOrganizationFeatureResult           *RemoveOrganizationFeatureResult           `json:"removeOrganizationFeatureResult,omitempty"`
 	RestoreTVCDeploymentResult                *RestoreTVCDeploymentResult                `json:"restoreTvcDeploymentResult,omitempty"`
+	SetIPAllowlistEnforcementResult           *SetIPAllowlistEnforcementResult           `json:"setIpAllowlistEnforcementResult,omitempty"`
 	SetIPAllowlistResult                      *SetIPAllowlistResult                      `json:"setIpAllowlistResult,omitempty"`
 	SetOrganizationFeatureResult              *SetOrganizationFeatureResult              `json:"setOrganizationFeatureResult,omitempty"`
 	SetPaymentMethodResult                    *BillingSetPaymentMethodResult             `json:"setPaymentMethodResult,omitempty"`
@@ -5709,10 +5882,12 @@ type Result struct {
 	SparkPrepareTransferResult                *SparkPrepareTransferResult                `json:"sparkPrepareTransferResult,omitempty"`
 	SparkSignFrostResult                      *SparkSignFrostResult                      `json:"sparkSignFrostResult,omitempty"`
 	StampLoginResult                          *StampLoginResult                          `json:"stampLoginResult,omitempty"`
+	TronSendTransactionResult                 *TronSendTransactionResult                 `json:"tronSendTransactionResult,omitempty"`
 	UpdateAllowedOriginsResult                *UpdateAllowedOriginsResult                `json:"updateAllowedOriginsResult,omitempty"`
 	UpdateAuthProxyConfigResult               *UpdateAuthProxyConfigResult               `json:"updateAuthProxyConfigResult,omitempty"`
 	UpdateFiatOnRampCredentialResult          *UpdateFiatOnRampCredentialResult          `json:"updateFiatOnRampCredentialResult,omitempty"`
 	UpdateFiatRampCredentialResult            *UpdateFiatRampCredentialResult            `json:"updateFiatRampCredentialResult,omitempty"`
+	UpdateIPAllowlistRulesResult              *UpdateIPAllowlistRulesResult              `json:"updateIpAllowlistRulesResult,omitempty"`
 	UpdateMfaPolicyResult                     *UpdateMfaPolicyResult                     `json:"updateMfaPolicyResult,omitempty"`
 	UpdateOAuth2CredentialResult              *UpdateOAuth2CredentialResult              `json:"updateOauth2CredentialResult,omitempty"`
 	UpdateOrganizationNameResult              *UpdateOrganizationNameResult              `json:"updateOrganizationNameResult,omitempty"`
@@ -5874,6 +6049,15 @@ type SessionProfile struct {
 	SessionProfileName string                  `json:"sessionProfileName"`
 	UpdatedAt          ExternalDataV1Timestamp `json:"updatedAt"`
 }
+
+type SetIPAllowlistEnforcementIntent struct {
+	// Policy to update.
+	AllowlistID string `json:"allowlistId"`
+	// Whether the policy is enforced.
+	Enforced bool `json:"enforced"`
+}
+
+type SetIPAllowlistEnforcementResult map[string]any
 
 type SetIPAllowlistIntent struct {
 	// Whether the IP allowlist is enabled. Only meaningful for organization-level allowlists. Omit for API key-level allowlists.
@@ -6424,6 +6608,22 @@ type StampLoginResult struct {
 	Session string `json:"session"`
 }
 
+type SubjectIdentifier struct {
+	Address      *string `json:"address,omitempty"`
+	Aud          *string `json:"aud,omitempty"`
+	CredentialID *string `json:"credential_id,omitempty"`
+	Domain       *string `json:"domain,omitempty"`
+	Email        *string `json:"email,omitempty"`
+	// Subject shape.
+	Format      string      `json:"format"`
+	Iss         *string     `json:"iss,omitempty"`
+	Jwk         *JSONWebKey `json:"jwk,omitempty"`
+	PhoneNumber *string     `json:"phone_number,omitempty"`
+	RpID        *string     `json:"rp_id,omitempty"`
+	Sub         *string     `json:"sub,omitempty"`
+	TypeValue   *string     `json:"type,omitempty"`
+}
+
 type SwapCharges struct {
 	// Swap Execution: the provider's execution costs Turnkey pays, including DEX fees and price impact, the provider's fixed cost, destination gas, and provider fees. Present when fee_sponsorship is true.
 	ExecutionUsd *string `json:"executionUsd,omitempty"`
@@ -6597,6 +6797,34 @@ type TransactionHistoryTurnkey struct {
 	Sponsored bool `json:"sponsored"`
 	// Timestamp when Turnkey submitted the transaction, in RFC 3339 format.
 	SubmittedAt *string `json:"submittedAt,omitempty"`
+}
+
+type TronSendTransactionIntent struct {
+	// CAIP-2 chain ID (e.g., 'tron:728126428' for Tron mainnet). The reference is the decimal chain id.
+	Caip2 string `json:"caip2"`
+	// Hex-encoded call data. When set, the transaction is a contract call to 'to'.
+	Data *string `json:"data,omitempty"`
+	// Milliseconds since the Unix epoch after which the transaction is invalid. Must be after timestamp; the network rejects one more than 24 hours past its latest block. Omit to have it expire 5 minutes after the newest approval, so the send must follow that approval within 5 minutes.
+	Expiration *string `json:"expiration,omitempty"`
+	// Maximum TRX, in SUN, a contract call may burn to pay for Energy (Tron's equivalent of gas). A cap, not a price: only the Energy used is charged, and staked Energy is used first. A call that needs more fails with OUT_OF_ENERGY. Only valid with data. Omit to have Turnkey estimate it.
+	FeeLimit *string `json:"feeLimit,omitempty"`
+	// A wallet or private key Tron address (base58, starting with T) to send from. This does not support private key IDs.
+	From string `json:"from"`
+	// Hex ID (32 bytes) of the block the transaction references, as blockID in a node's getblock or getnowblock response. The transaction is only valid on the network that has this block, until about two days after it. Omit to have Turnkey reference the latest block when it sends.
+	RefBlockID *string `json:"refBlockId,omitempty"`
+	// Whether Turnkey pays this transaction's fees. Not supported yet: must be false or unset.
+	Sponsor *bool `json:"sponsor,omitempty"`
+	// Milliseconds since the Unix epoch recorded as the transaction's creation time. Omit to use the activity's timestamp.
+	Timestamp *string `json:"timestamp,omitempty"`
+	// Recipient Tron address (base58, starting with T). For a contract call, the contract address.
+	To string `json:"to"`
+	// Amount of TRX to send, in SUN (1 TRX = 1,000,000 SUN). Required and positive for a transfer; optional call value for a contract call.
+	Value *string `json:"value,omitempty"`
+}
+
+type TronSendTransactionResult struct {
+	// The send_transaction_status ID associated with the transaction submission
+	SendTransactionStatusID string `json:"sendTransactionStatusId"`
 }
 
 type TVCApp struct {
@@ -6877,6 +7105,17 @@ type UpdateFiatRampCredentialResult struct {
 	// Unique identifier of the fiat ramp credential that was updated
 	CredentialID string `json:"credentialId"`
 }
+
+type UpdateIPAllowlistRulesIntent struct {
+	// CIDRs to add. May be empty.
+	AddRules []IPAllowlistIntentRule `json:"addRules"`
+	// Policy to update.
+	AllowlistID string `json:"allowlistId"`
+	// CIDRs to remove. May be empty.
+	RemoveRules []string `json:"removeRules"`
+}
+
+type UpdateIPAllowlistRulesResult map[string]any
 
 type UpdateMfaPolicyIntent struct {
 	// A condition expression that evaluates to true or false, determining when this MFA policy applies.
@@ -7364,6 +7603,29 @@ type ValidateTVCImageResponse struct {
 	ResolvedImageDigest *string `json:"resolvedImageDigest,omitempty"`
 }
 
+type VerificationClaims struct {
+	// Audience. urn:turnkey:org:<organization id>, urn:turnkey:org:<parent organization id>:suborgs, or urn:turnkey:parent-orgs.
+	Aud string `json:"aud"`
+	// Authentication method that was verified.
+	AuthMethod string `json:"auth_method"`
+	// Ephemeral P-256 key that signs the attested stamp.
+	Cnf Confirmation `json:"cnf"`
+	// Expiration time, in seconds since the epoch.
+	Exp string `json:"exp"`
+	// Issued-at time, in seconds since the epoch.
+	Iat string `json:"iat"`
+	// Issuer. https://id.turnkey.com.
+	Iss string `json:"iss"`
+	// Unique identifier for this verification.
+	Jti string `json:"jti"`
+	// Hex SHA-256 of the ephemeral P-256 key.
+	Nonce string `json:"nonce"`
+	// session_profile:<uuid>. The nil UUID is used when no session profile is set.
+	Scope string `json:"scope"`
+	// Subject of the verified authentication method. format selects which fields are set.
+	SubID SubjectIdentifier `json:"sub_id"`
+}
+
 type VerifyOTPIntent struct {
 	// Expiration window (in seconds) indicating how long the verification token is valid for. If not provided, a default of 1 hour will be used. Maximum value is 86400 seconds (24 hours)
 	ExpirationSeconds *string `json:"expirationSeconds,omitempty"`
@@ -7377,6 +7639,15 @@ type VerifyOTPIntent struct {
 
 type VerifyOTPIntentV2 struct {
 	// Encrypted bundle containing the OTP code and a client-generated public key. Turnkey's secure enclaves will decrypt this bundle, verify the OTP code, and issue a new Verification Token. Encrypted using the target encryption key provided in the INIT_OTP activity result.
+	EncryptedOTPBundle string `json:"encryptedOtpBundle"`
+	// Expiration window (in seconds) indicating how long the verification token is valid for. If not provided, a default of 1 hour will be used. Maximum value is 86400 seconds (24 hours)
+	ExpirationSeconds *string `json:"expirationSeconds,omitempty"`
+	// UUID representing an OTP flow. A new UUID is created for each init OTP activity.
+	OTPID string `json:"otpId"`
+}
+
+type VerifyOTPIntentV3 struct {
+	// Encrypted bundle containing the OTP code and a client-generated public key. Turnkey's secure enclaves will decrypt this bundle, verify the OTP code, and issue a verification token. Encrypted using the target encryption key provided in the INIT_OTP activity result.
 	EncryptedOTPBundle string `json:"encryptedOtpBundle"`
 	// Expiration window (in seconds) indicating how long the verification token is valid for. If not provided, a default of 1 hour will be used. Maximum value is 86400 seconds (24 hours)
 	ExpirationSeconds *string `json:"expirationSeconds,omitempty"`
@@ -7403,6 +7674,18 @@ type AuthProxyVerifyOTPV2Request struct {
 
 type AuthProxyVerifyOTPV2Response struct {
 	// Verification Token containing a unique id, expiry, verification type, contact signed by Turnkey's enclaves. Verification status of a user is updated when the token is consumed (in OTP_LOGIN requests)
+	VerificationToken string `json:"verificationToken"`
+}
+
+type AuthProxyVerifyOTPV3Request struct {
+	// Encrypted bundle containing the OTP code and a client-generated public key. Turnkey's secure enclaves will decrypt this bundle, verify the OTP code, and issue a verification token. Encrypted using the target encryption key provided in the INIT_OTP activity result.
+	EncryptedOTPBundle string `json:"encryptedOtpBundle"`
+	// ID representing the result of an init OTP activity.
+	OTPID string `json:"otpId"`
+}
+
+type AuthProxyVerifyOTPV3Response struct {
+	// Enclave-signed verification token for the verified email or phone number.
 	VerificationToken string `json:"verificationToken"`
 }
 
@@ -7781,6 +8064,22 @@ type CreateFiatRampCredentialResponse struct {
 	CreateFiatRampCredentialResult
 }
 
+type CreateIPAllowlistsRequest struct {
+	// OrganizationID defaults to the client's organization ID. Override only when targeting a sub-organization.
+	OrganizationID string `json:"organizationId,omitempty"`
+	// TimestampMs is set automatically to the current time. Override only if you need a specific timestamp.
+	TimestampMs string `json:"timestampMs,omitempty"`
+	// Policies to create.
+	Allowlists []IPAllowlistParams `json:"allowlists"`
+}
+
+func (CreateIPAllowlistsRequest) ActivityType() string { return "ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS" }
+
+type CreateIPAllowlistsResponse struct {
+	Activity Activity `json:"activity"`
+	CreateIPAllowlistsResult
+}
+
 type CreateInvitationsRequest struct {
 	// OrganizationID defaults to the client's organization ID. Override only when targeting a sub-organization.
 	OrganizationID string `json:"organizationId,omitempty"`
@@ -8081,6 +8380,8 @@ type CreateSwapQuoteRequest struct {
 	TimestampMs string `json:"timestampMs,omitempty"`
 	// Raw public address that receives the output asset. Required for cross-protocol swaps. The address must match the output token protocol. Wallet account IDs, private key IDs, and CAIP account or asset identifiers are not supported.
 	DestinationAddress *string `json:"destinationAddress,omitempty"`
+	// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code), exactly one schema 0 suffix with a 0x prefix. Turnkey quotes the swap through the Relay Depository, which adds a solver execution fee, and places the suffix at the end of the deposit transaction input. If the route swaps your input token before the deposit and the fill fails, you may receive a refund in the deposited token, less gas costs. Valid only for swaps whose input asset is on an EVM chain.
+	EvmDataSuffix *string `json:"evmDataSuffix,omitempty"`
 	// When true, Turnkey pays the execution costs for this swap and invoices them to the billing parent organization as Swap Execution. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.
 	FeeSponsorship *bool `json:"feeSponsorship,omitempty"`
 	// When true, requests a 1:1 conversion before fees between supported stablecoins. Requires the FEATURE_NAME_SWAP_FIXED_RATE organization feature. Defaults to false.
@@ -8436,6 +8737,22 @@ func (DeleteFiatOnRampCredentialRequest) ActivityType() string {
 type DeleteFiatOnRampCredentialResponse struct {
 	Activity Activity `json:"activity"`
 	DeleteFiatOnRampCredentialResult
+}
+
+type DeleteIPAllowlistsRequest struct {
+	// OrganizationID defaults to the client's organization ID. Override only when targeting a sub-organization.
+	OrganizationID string `json:"organizationId,omitempty"`
+	// TimestampMs is set automatically to the current time. Override only if you need a specific timestamp.
+	TimestampMs string `json:"timestampMs,omitempty"`
+	// Policies to delete, with their CIDRs.
+	AllowlistIds []string `json:"allowlistIds"`
+}
+
+func (DeleteIPAllowlistsRequest) ActivityType() string { return "ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS" }
+
+type DeleteIPAllowlistsResponse struct {
+	Activity Activity `json:"activity"`
+	DeleteIPAllowlistsResult
 }
 
 type DeleteInvitationRequest struct {
@@ -8843,6 +9160,8 @@ type EarnClaimRewardsRequest struct {
 	TimestampMs string `json:"timestampMs,omitempty"`
 	// CAIP-2 chain to claim rewards on (e.g. 'eip155:8453'). Rewards accrue per chain; see ListEarnRewards.
 	Caip2 string `json:"caip2"`
+	// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.
+	EvmDataSuffix *string `json:"evmDataSuffix,omitempty"`
 	// A Turnkey-managed wallet address the rewards are attributed to. The claim transaction is signed by this wallet and the Merkl Distributor transfers every reward token to it.
 	SignWith string `json:"signWith"`
 	// Whether to sponsor this transaction via Gas Station.
@@ -8887,6 +9206,14 @@ type EarnDepositRequest struct {
 	Assets string `json:"assets"`
 	// CAIP-2 chain ID the vault lives on (e.g., 'eip155:8453' for Base).
 	Caip2 string `json:"caip2"`
+	// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.
+	EvmDataSuffix *string `json:"evmDataSuffix,omitempty"`
+	// Exact EVM sender (EOA account) nonce. Valid only for a non-sponsored EVM deposit. Omit to auto-fetch.
+	EvmNonce *string `json:"evmNonce,omitempty"`
+	// Exact gas station delegate contract nonce used in the BatchExecution EIP-712 message. Valid only for an EVM deposit. Use the nonces endpoint to fetch it. Omit to auto-fetch.
+	GasStationNonce *string `json:"gasStationNonce,omitempty"`
+	// Exact Solana recent blockhash. Valid only for a Solana deposit, including sponsored ones. Omit to auto-fetch.
+	RecentBlockhash *string `json:"recentBlockhash,omitempty"`
 	// A Wallet account address or Private Key address to deposit from and sign with. Must be an on-chain address; Private Key identifiers are not supported.
 	SignWith string `json:"signWith"`
 	// Whether to sponsor this transaction via Gas Station.
@@ -8931,6 +9258,14 @@ type EarnWithdrawRequest struct {
 	AmountValue string `json:"amountValue"`
 	// CAIP-2 chain ID the vault lives on (e.g., 'eip155:8453' for Base).
 	Caip2 string `json:"caip2"`
+	// Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.
+	EvmDataSuffix *string `json:"evmDataSuffix,omitempty"`
+	// Exact EVM sender (EOA account) nonce. Valid only for a non-sponsored EVM withdrawal. Omit to auto-fetch.
+	EvmNonce *string `json:"evmNonce,omitempty"`
+	// Exact gas station delegate contract nonce used in the Execution EIP-712 message. Valid only for a sponsored EVM withdrawal. Use the nonces endpoint to fetch it. Omit to auto-fetch.
+	GasStationNonce *string `json:"gasStationNonce,omitempty"`
+	// Exact Solana recent blockhash. Valid only for a Solana withdrawal, including sponsored ones. Omit to auto-fetch.
+	RecentBlockhash *string `json:"recentBlockhash,omitempty"`
 	// A Wallet account address or Private Key address to withdraw to and sign with. Must be an on-chain address; Private Key identifiers are not supported.
 	SignWith string `json:"signWith"`
 	// Whether to sponsor this transaction via Gas Station.
@@ -9657,6 +9992,26 @@ type SetIPAllowlistResponse struct {
 	SetIPAllowlistResult
 }
 
+type SetIPAllowlistEnforcementRequest struct {
+	// OrganizationID defaults to the client's organization ID. Override only when targeting a sub-organization.
+	OrganizationID string `json:"organizationId,omitempty"`
+	// TimestampMs is set automatically to the current time. Override only if you need a specific timestamp.
+	TimestampMs string `json:"timestampMs,omitempty"`
+	// Policy to update.
+	AllowlistID string `json:"allowlistId"`
+	// Whether the policy is enforced.
+	Enforced bool `json:"enforced"`
+}
+
+func (SetIPAllowlistEnforcementRequest) ActivityType() string {
+	return "ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT"
+}
+
+type SetIPAllowlistEnforcementResponse struct {
+	Activity Activity `json:"activity"`
+	SetIPAllowlistEnforcementResult
+}
+
 type SetOrganizationFeatureRequest struct {
 	// OrganizationID defaults to the client's organization ID. Override only when targeting a sub-organization.
 	OrganizationID string `json:"organizationId,omitempty"`
@@ -9922,6 +10277,28 @@ func (UpdateFiatRampCredentialRequest) ActivityType() string {
 type UpdateFiatRampCredentialResponse struct {
 	Activity Activity `json:"activity"`
 	UpdateFiatRampCredentialResult
+}
+
+type UpdateIPAllowlistRulesRequest struct {
+	// OrganizationID defaults to the client's organization ID. Override only when targeting a sub-organization.
+	OrganizationID string `json:"organizationId,omitempty"`
+	// TimestampMs is set automatically to the current time. Override only if you need a specific timestamp.
+	TimestampMs string `json:"timestampMs,omitempty"`
+	// CIDRs to add. May be empty.
+	AddRules []IPAllowlistIntentRule `json:"addRules"`
+	// Policy to update.
+	AllowlistID string `json:"allowlistId"`
+	// CIDRs to remove. May be empty.
+	RemoveRules []string `json:"removeRules"`
+}
+
+func (UpdateIPAllowlistRulesRequest) ActivityType() string {
+	return "ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES"
+}
+
+type UpdateIPAllowlistRulesResponse struct {
+	Activity Activity `json:"activity"`
+	UpdateIPAllowlistRulesResult
 }
 
 type UpdateMfaPolicyRequest struct {
