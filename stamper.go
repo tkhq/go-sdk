@@ -76,7 +76,7 @@ func (s *APIKeyStamper) Stamp(_ context.Context, body []byte) (*Stamp, error) {
 	}
 
 	apiStamp := apiStamp{
-		PublicKey: s.key.GetPublicKey(),
+		PublicKey: s.key.StampPublicKey(),
 		Signature: signature,
 		Scheme:    string(s.key.GetScheme()),
 	}

@@ -91,10 +91,14 @@ func (g *generator) writeClientMethod(b *strings.Builder, op operationInfo) {
 
 		fmt.Fprintf(b, "func (c *Client) %s(ctx context.Context, input %s) (*%s, error) {\n", op.MethodName, inputType, responseType)
 
-		if op.RequestDef != "" && hasOrganizationID(g.definitions[op.RequestDef]) {
+		if hasProperty(g.definitions[op.RequestDef], "organizationId") {
 			fmt.Fprint(b, "\torganizationID, err := c.organizationID(input.OrganizationID)\n")
 			fmt.Fprint(b, "\tif err != nil { return nil, err }\n")
 			fmt.Fprint(b, "\tinput.OrganizationID = organizationID\n")
+		}
+
+		if hasProperty(g.definitions[op.RequestDef], "timestampMs") {
+			fmt.Fprint(b, "\tinput.TimestampMs = timestampOrNow(input.TimestampMs)\n")
 		}
 
 		fmt.Fprintf(b, "\tout := new(%s)\n", responseType)
@@ -104,12 +108,12 @@ func (g *generator) writeClientMethod(b *strings.Builder, op operationInfo) {
 	}
 }
 
-func hasOrganizationID(def *schema) bool {
+func hasProperty(def *schema, name string) bool {
 	if def == nil {
 		return false
 	}
 
-	_, ok := def.Properties["organizationId"]
+	_, ok := def.Properties[name]
 
 	return ok
 }

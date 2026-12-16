@@ -74,6 +74,7 @@ const (
 	ApiKeyCurve_API_KEY_CURVE_P256        ApiKeyCurve = 2
 	ApiKeyCurve_API_KEY_CURVE_SECP256K1   ApiKeyCurve = 3
 	ApiKeyCurve_API_KEY_CURVE_ED25519     ApiKeyCurve = 4
+	ApiKeyCurve_API_KEY_CURVE_ML_DSA_44   ApiKeyCurve = 5
 )
 
 // Enum value maps for ApiKeyCurve.
@@ -83,12 +84,14 @@ var (
 		2: "API_KEY_CURVE_P256",
 		3: "API_KEY_CURVE_SECP256K1",
 		4: "API_KEY_CURVE_ED25519",
+		5: "API_KEY_CURVE_ML_DSA_44",
 	}
 	ApiKeyCurve_value = map[string]int32{
 		"API_KEY_CURVE_UNSPECIFIED": 0,
 		"API_KEY_CURVE_P256":        2,
 		"API_KEY_CURVE_SECP256K1":   3,
 		"API_KEY_CURVE_ED25519":     4,
+		"API_KEY_CURVE_ML_DSA_44":   5,
 	}
 )
 
@@ -669,6 +672,7 @@ const (
 	CredentialType_CREDENTIAL_TYPE_READ_WRITE_SESSION_KEY_P256 CredentialType = 8
 	CredentialType_CREDENTIAL_TYPE_OAUTH_KEY_P256              CredentialType = 9
 	CredentialType_CREDENTIAL_TYPE_LOGIN                       CredentialType = 10
+	CredentialType_CREDENTIAL_TYPE_API_KEY_ML_DSA_44           CredentialType = 11
 )
 
 // Enum value maps for CredentialType.
@@ -685,6 +689,7 @@ var (
 		8:  "CREDENTIAL_TYPE_READ_WRITE_SESSION_KEY_P256",
 		9:  "CREDENTIAL_TYPE_OAUTH_KEY_P256",
 		10: "CREDENTIAL_TYPE_LOGIN",
+		11: "CREDENTIAL_TYPE_API_KEY_ML_DSA_44",
 	}
 	CredentialType_value = map[string]int32{
 		"CREDENTIAL_TYPE_UNSPECIFIED":                 0,
@@ -698,6 +703,7 @@ var (
 		"CREDENTIAL_TYPE_READ_WRITE_SESSION_KEY_P256": 8,
 		"CREDENTIAL_TYPE_OAUTH_KEY_P256":              9,
 		"CREDENTIAL_TYPE_LOGIN":                       10,
+		"CREDENTIAL_TYPE_API_KEY_ML_DSA_44":           11,
 	}
 )
 
@@ -1857,14 +1863,15 @@ func (WalletAuthenticatorType) EnumDescriptor() ([]byte, []int) {
 type AuthenticationType int32
 
 const (
-	AuthenticationType_AUTHENTICATION_TYPE_UNSPECIFIED AuthenticationType = 0
-	AuthenticationType_AUTHENTICATION_TYPE_EMAIL_OTP   AuthenticationType = 1
-	AuthenticationType_AUTHENTICATION_TYPE_SMS_OTP     AuthenticationType = 2
-	AuthenticationType_AUTHENTICATION_TYPE_PASSKEY     AuthenticationType = 3
-	AuthenticationType_AUTHENTICATION_TYPE_API_KEY     AuthenticationType = 4
-	AuthenticationType_AUTHENTICATION_TYPE_OAUTH       AuthenticationType = 5
-	AuthenticationType_AUTHENTICATION_TYPE_SESSION     AuthenticationType = 6
-	AuthenticationType_AUTHENTICATION_TYPE_WALLET      AuthenticationType = 7
+	AuthenticationType_AUTHENTICATION_TYPE_UNSPECIFIED     AuthenticationType = 0
+	AuthenticationType_AUTHENTICATION_TYPE_EMAIL_OTP       AuthenticationType = 1
+	AuthenticationType_AUTHENTICATION_TYPE_SMS_OTP         AuthenticationType = 2
+	AuthenticationType_AUTHENTICATION_TYPE_PASSKEY         AuthenticationType = 3
+	AuthenticationType_AUTHENTICATION_TYPE_API_KEY         AuthenticationType = 4
+	AuthenticationType_AUTHENTICATION_TYPE_OAUTH           AuthenticationType = 5
+	AuthenticationType_AUTHENTICATION_TYPE_SESSION         AuthenticationType = 6
+	AuthenticationType_AUTHENTICATION_TYPE_WALLET          AuthenticationType = 7
+	AuthenticationType_AUTHENTICATION_TYPE_EXTERNAL_SIGNER AuthenticationType = 8
 )
 
 // Enum value maps for AuthenticationType.
@@ -1878,16 +1885,18 @@ var (
 		5: "AUTHENTICATION_TYPE_OAUTH",
 		6: "AUTHENTICATION_TYPE_SESSION",
 		7: "AUTHENTICATION_TYPE_WALLET",
+		8: "AUTHENTICATION_TYPE_EXTERNAL_SIGNER",
 	}
 	AuthenticationType_value = map[string]int32{
-		"AUTHENTICATION_TYPE_UNSPECIFIED": 0,
-		"AUTHENTICATION_TYPE_EMAIL_OTP":   1,
-		"AUTHENTICATION_TYPE_SMS_OTP":     2,
-		"AUTHENTICATION_TYPE_PASSKEY":     3,
-		"AUTHENTICATION_TYPE_API_KEY":     4,
-		"AUTHENTICATION_TYPE_OAUTH":       5,
-		"AUTHENTICATION_TYPE_SESSION":     6,
-		"AUTHENTICATION_TYPE_WALLET":      7,
+		"AUTHENTICATION_TYPE_UNSPECIFIED":     0,
+		"AUTHENTICATION_TYPE_EMAIL_OTP":       1,
+		"AUTHENTICATION_TYPE_SMS_OTP":         2,
+		"AUTHENTICATION_TYPE_PASSKEY":         3,
+		"AUTHENTICATION_TYPE_API_KEY":         4,
+		"AUTHENTICATION_TYPE_OAUTH":           5,
+		"AUTHENTICATION_TYPE_SESSION":         6,
+		"AUTHENTICATION_TYPE_WALLET":          7,
+		"AUTHENTICATION_TYPE_EXTERNAL_SIGNER": 8,
 	}
 )
 
@@ -1964,6 +1973,55 @@ func (JwtProfile) EnumDescriptor() ([]byte, []int) {
 	return file_immutable_common_v1_common_proto_rawDescGZIP(), []int{28}
 }
 
+type IpAllowlistType int32
+
+const (
+	IpAllowlistType_IP_ALLOWLIST_TYPE_UNSPECIFIED  IpAllowlistType = 0
+	IpAllowlistType_IP_ALLOWLIST_TYPE_ORGANIZATION IpAllowlistType = 1
+	IpAllowlistType_IP_ALLOWLIST_TYPE_API_KEY      IpAllowlistType = 2
+)
+
+// Enum value maps for IpAllowlistType.
+var (
+	IpAllowlistType_name = map[int32]string{
+		0: "IP_ALLOWLIST_TYPE_UNSPECIFIED",
+		1: "IP_ALLOWLIST_TYPE_ORGANIZATION",
+		2: "IP_ALLOWLIST_TYPE_API_KEY",
+	}
+	IpAllowlistType_value = map[string]int32{
+		"IP_ALLOWLIST_TYPE_UNSPECIFIED":  0,
+		"IP_ALLOWLIST_TYPE_ORGANIZATION": 1,
+		"IP_ALLOWLIST_TYPE_API_KEY":      2,
+	}
+)
+
+func (x IpAllowlistType) Enum() *IpAllowlistType {
+	p := new(IpAllowlistType)
+	*p = x
+	return p
+}
+
+func (x IpAllowlistType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (IpAllowlistType) Descriptor() protoreflect.EnumDescriptor {
+	return file_immutable_common_v1_common_proto_enumTypes[29].Descriptor()
+}
+
+func (IpAllowlistType) Type() protoreflect.EnumType {
+	return &file_immutable_common_v1_common_proto_enumTypes[29]
+}
+
+func (x IpAllowlistType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use IpAllowlistType.Descriptor instead.
+func (IpAllowlistType) EnumDescriptor() ([]byte, []int) {
+	return file_immutable_common_v1_common_proto_rawDescGZIP(), []int{29}
+}
+
 type PolicyEvaluation struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PolicyId      string                 `protobuf:"bytes,1,opt,name=policy_id,json=policyId,proto3" json:"policy_id,omitempty"`
@@ -2027,12 +2085,13 @@ const file_immutable_common_v1_common_proto_rawDesc = "" +
 	"\n" +
 	"PathFormat\x12\x1b\n" +
 	"\x17PATH_FORMAT_UNSPECIFIED\x10\x00\x12\x15\n" +
-	"\x11PATH_FORMAT_BIP32\x10\x01*|\n" +
+	"\x11PATH_FORMAT_BIP32\x10\x01*\x99\x01\n" +
 	"\vApiKeyCurve\x12\x1d\n" +
 	"\x19API_KEY_CURVE_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12API_KEY_CURVE_P256\x10\x02\x12\x1b\n" +
 	"\x17API_KEY_CURVE_SECP256K1\x10\x03\x12\x19\n" +
-	"\x15API_KEY_CURVE_ED25519\x10\x04*f\n" +
+	"\x15API_KEY_CURVE_ED25519\x10\x04\x12\x1b\n" +
+	"\x17API_KEY_CURVE_ML_DSA_44\x10\x05*f\n" +
 	"\x15ClientSignatureScheme\x12'\n" +
 	"#CLIENT_SIGNATURE_SCHEME_UNSPECIFIED\x10\x00\x12$\n" +
 	" CLIENT_SIGNATURE_SCHEME_API_P256\x10\x01*V\n" +
@@ -2116,7 +2175,7 @@ const file_immutable_common_v1_common_proto_rawDesc = "" +
 	"\x17ACCESS_TYPE_UNSPECIFIED\x10\x00\x12\x13\n" +
 	"\x0fACCESS_TYPE_WEB\x10\x01\x12\x13\n" +
 	"\x0fACCESS_TYPE_API\x10\x02\x12\x13\n" +
-	"\x0fACCESS_TYPE_ALL\x10\x03*\xb6\x03\n" +
+	"\x0fACCESS_TYPE_ALL\x10\x03*\xdd\x03\n" +
 	"\x0eCredentialType\x12\x1f\n" +
 	"\x1bCREDENTIAL_TYPE_UNSPECIFIED\x10\x00\x12*\n" +
 	"&CREDENTIAL_TYPE_WEBAUTHN_AUTHENTICATOR\x10\x01\x12 \n" +
@@ -2129,7 +2188,8 @@ const file_immutable_common_v1_common_proto_rawDesc = "" +
 	"+CREDENTIAL_TYPE_READ_WRITE_SESSION_KEY_P256\x10\b\x12\"\n" +
 	"\x1eCREDENTIAL_TYPE_OAUTH_KEY_P256\x10\t\x12\x19\n" +
 	"\x15CREDENTIAL_TYPE_LOGIN\x10\n" +
-	"*\xdd\x03\n" +
+	"\x12%\n" +
+	"!CREDENTIAL_TYPE_API_KEY_ML_DSA_44\x10\v*\xdd\x03\n" +
 	"\vFeatureName\x12\x1c\n" +
 	"\x18FEATURE_NAME_UNSPECIFIED\x10\x00\x12)\n" +
 	"%FEATURE_NAME_ROOT_USER_EMAIL_RECOVERY\x10\x01\x12!\n" +
@@ -2311,7 +2371,7 @@ const file_immutable_common_v1_common_proto_rawDesc = "" +
 	"\x17WalletAuthenticatorType\x12)\n" +
 	"%WALLET_AUTHENTICATOR_TYPE_UNSPECIFIED\x10\x00\x12&\n" +
 	"\"WALLET_AUTHENTICATOR_TYPE_ETHEREUM\x10\x01\x12$\n" +
-	" WALLET_AUTHENTICATOR_TYPE_SOLANA\x10\x02*\x9f\x02\n" +
+	" WALLET_AUTHENTICATOR_TYPE_SOLANA\x10\x02*\xc8\x02\n" +
 	"\x12AuthenticationType\x12#\n" +
 	"\x1fAUTHENTICATION_TYPE_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dAUTHENTICATION_TYPE_EMAIL_OTP\x10\x01\x12\x1f\n" +
@@ -2320,11 +2380,16 @@ const file_immutable_common_v1_common_proto_rawDesc = "" +
 	"\x1bAUTHENTICATION_TYPE_API_KEY\x10\x04\x12\x1d\n" +
 	"\x19AUTHENTICATION_TYPE_OAUTH\x10\x05\x12\x1f\n" +
 	"\x1bAUTHENTICATION_TYPE_SESSION\x10\x06\x12\x1e\n" +
-	"\x1aAUTHENTICATION_TYPE_WALLET\x10\a*H\n" +
+	"\x1aAUTHENTICATION_TYPE_WALLET\x10\a\x12'\n" +
+	"#AUTHENTICATION_TYPE_EXTERNAL_SIGNER\x10\b*H\n" +
 	"\n" +
 	"JwtProfile\x12\x1b\n" +
 	"\x17JWT_PROFILE_UNSPECIFIED\x10\x00\x12\x1d\n" +
-	"\x19JWT_PROFILE_HTTP_AUTHZ_V1\x10\x01B6Z4github.com/tkhq/go-sdk/proto/gen/immutable/common/v1b\x06proto3"
+	"\x19JWT_PROFILE_HTTP_AUTHZ_V1\x10\x01*w\n" +
+	"\x0fIpAllowlistType\x12!\n" +
+	"\x1dIP_ALLOWLIST_TYPE_UNSPECIFIED\x10\x00\x12\"\n" +
+	"\x1eIP_ALLOWLIST_TYPE_ORGANIZATION\x10\x01\x12\x1d\n" +
+	"\x19IP_ALLOWLIST_TYPE_API_KEY\x10\x02B6Z4github.com/tkhq/go-sdk/proto/gen/immutable/common/v1b\x06proto3"
 
 var (
 	file_immutable_common_v1_common_proto_rawDescOnce sync.Once
@@ -2338,7 +2403,7 @@ func file_immutable_common_v1_common_proto_rawDescGZIP() []byte {
 	return file_immutable_common_v1_common_proto_rawDescData
 }
 
-var file_immutable_common_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 29)
+var file_immutable_common_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 30)
 var file_immutable_common_v1_common_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_immutable_common_v1_common_proto_goTypes = []any{
 	(PathFormat)(0),                  // 0: immutable.common.v1.PathFormat
@@ -2370,7 +2435,8 @@ var file_immutable_common_v1_common_proto_goTypes = []any{
 	(WalletAuthenticatorType)(0),     // 26: immutable.common.v1.WalletAuthenticatorType
 	(AuthenticationType)(0),          // 27: immutable.common.v1.AuthenticationType
 	(JwtProfile)(0),                  // 28: immutable.common.v1.JwtProfile
-	(*PolicyEvaluation)(nil),         // 29: immutable.common.v1.PolicyEvaluation
+	(IpAllowlistType)(0),             // 29: immutable.common.v1.IpAllowlistType
+	(*PolicyEvaluation)(nil),         // 30: immutable.common.v1.PolicyEvaluation
 }
 var file_immutable_common_v1_common_proto_depIdxs = []int32{
 	22, // 0: immutable.common.v1.PolicyEvaluation.outcome:type_name -> immutable.common.v1.Outcome
@@ -2391,7 +2457,7 @@ func file_immutable_common_v1_common_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_immutable_common_v1_common_proto_rawDesc), len(file_immutable_common_v1_common_proto_rawDesc)),
-			NumEnums:      29,
+			NumEnums:      30,
 			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,
